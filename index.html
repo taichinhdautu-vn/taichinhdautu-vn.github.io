@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trợ lý đầu tư</title>
+<meta name="description" content="Bảng theo dõi vàng bạc, chứng khoán, tiền ảo và sổ theo dõi giá đất có bản đồ.">
+<meta name="theme-color" content="#00463c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1614);--ink:light-dark(#10201c,#e6efe9);--mut:light-dark(#5b6b66,#9fb1ab);--line:light-dark(#dfe7e3,#24332f);--card:light-dark(#f4f8f5,#13211e);--g:#00463c;--lime:#e6f5c8;--up:light-dark(#0a8a4a,#5fd68f);--down:#ff6f59;--acc:light-dark(#00463c,#b9e57a);--btn:light-dark(#00463c,#b9e57a);--btnink:light-dark(#fff,#0c1614)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:10px;border:0;padding:0 16px;cursor:pointer;font-weight:600;background:var(--btn);color:var(--btnink)}
+button.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+button.sm{min-height:38px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #b9e57a;outline-offset:2px}
+a{color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.up{color:var(--up)}.down{color:var(--down)}.mut{color:var(--mut)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--g);color:#fff;padding:20px 0 0}
+header h1{font-size:clamp(30px,6vw,44px);color:#fff}
+header p{margin:6px 0 14px;color:var(--lime);font-size:15px}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#d7ead0;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{padding:20px 0 40px}
+section.tab{display:none}section.tab.on{display:block}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bar h2{font-size:clamp(24px,4.5vw,34px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-bottom:18px}
+.tile{background:var(--card);border-radius:14px;padding:14px}
+.tile small{display:block;color:var(--mut);font-size:13px}
+.tile b{display:block;font:700 clamp(22px,3.5vw,30px)/1.15 "Inter Tight",sans-serif;margin:4px 0}
+.tile span{font-size:14px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+.box h3{font-size:19px;margin-bottom:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.seg button{min-height:36px;padding:0 12px;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+svg.chart{width:100%;height:240px;display:block}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.pick{cursor:pointer}tr.pick:hover,tr.pick.sel{background:var(--card)}
+ul.sig{list-style:none;margin:0;padding:0}
+ul.sig li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+ul.sig li:last-child{border:0}
+ul.sig i{font-style:normal;font-weight:700;flex:none;width:1.2em;text-align:center}
+.note{font-size:13px;color:var(--mut)}
+.empty{color:var(--mut);padding:18px;background:var(--card);border-radius:14px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:12px}
+.form .wide{grid-column:1/-1}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.lst{background:var(--card);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.lst .p{font:700 22px/1.2 "Inter Tight",sans-serif;color:var(--acc)}
+.lst .m{font-size:14px;color:var(--mut)}
+#map{height:min(60vh,460px);border-radius:14px;border:1px solid var(--line);margin-bottom:10px;z-index:0}
+#map.picking{outline:3px solid #b9e57a;cursor:crosshair}
+.status{font-size:14px;color:var(--mut);margin:6px 0}
+.status.err{color:var(--down)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Trợ lý đầu tư</h1>
+    <p id="upd">Đang tải dữ liệu…</p>
+    <nav id="nav">
+      <a href="#vang-bac">Vàng bạc</a>
+      <a href="#chung-khoan">Chứng khoán</a>
+      <a href="#tien-ao">Tiền ảo</a>
+      <a href="#bds">Bất động sản</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="tab" id="t-vang-bac">
+  <div class="bar"><h2>Vàng bạc</h2></div>
+  <div class="grid" id="v-tiles"></div>
+  <div class="two">
+    <div>
+      <div class="box"><h3>Diễn biến giá</h3>
+        <div class="seg" id="v-which"><button data-v="bar" aria-pressed="true">SJC miếng (VN)</button><button data-v="ring" aria-pressed="false">Nhẫn 9999 (VN)</button><button data-v="world" aria-pressed="false">Thế giới</button><button data-v="silver" aria-pressed="false">Bạc thế giới</button></div>
+        <svg class="chart" id="v-chart"></svg><p class="note" id="v-cnote"></p></div>
+      <div class="box"><h3>Bảng giá trong nước (triệu đồng/lượng)</h3><div id="v-table"></div></div>
+    </div>
+    <div><div class="box"><h3>Tín hiệu</h3><ul class="sig" id="v-sig"></ul></div></div>
+  </div>
+</section>
+
+<section class="tab" id="t-chung-khoan">
+  <div class="bar"><h2>Chứng khoán</h2></div>
+  <div class="grid" id="c-tiles"></div>
+  <div class="two">
+    <div>
+      <div class="box"><h3 id="c-title">VN-Index</h3>
+        <div class="seg" id="c-range"><button data-r="22" aria-pressed="false">1 tháng</button><button data-r="66" aria-pressed="true">3 tháng</button><button data-r="999" aria-pressed="false">6 tháng</button></div>
+        <svg class="chart" id="c-chart"></svg><p class="note">Đường đậm: giá đóng cửa. Đường mảnh: trung bình 20 phiên (MA20).</p></div>
+      <div class="box"><h3>Mã theo dõi</h3><p class="note" style="margin-top:-6px">Bấm một dòng để xem biểu đồ và tín hiệu của mã đó.</p><div id="c-table"></div></div>
+    </div>
+    <div><div class="box"><h3 id="c-sigt">Tín hiệu</h3><ul class="sig" id="c-sig"></ul></div></div>
+  </div>
+</section>
+
+<section class="tab" id="t-tien-ao">
+  <div class="bar"><h2>Tiền ảo</h2></div>
+  <div class="grid" id="t-tiles"></div>
+  <div class="two">
+    <div>
+      <div class="box"><h3 id="t-title">Bitcoin</h3>
+        <div class="seg" id="t-range"><button data-r="30" aria-pressed="false">1 tháng</button><button data-r="90" aria-pressed="true">3 tháng</button><button data-r="999" aria-pressed="false">6 tháng</button></div>
+        <svg class="chart" id="t-chart"></svg><p class="note">Giá USD. Đường mảnh: trung bình 20 ngày.</p></div>
+      <div class="box"><h3>Bảng giá</h3><div id="t-table"></div></div>
+    </div>
+    <div>
+      <div class="box"><h3 id="t-sigt">Tín hiệu</h3><ul class="sig" id="t-sig"></ul></div>
+      <div class="box"><h3>Sợ hãi – tham lam (60 ngày)</h3><svg class="chart" id="t-fg" style="height:160px"></svg><p class="note">0 = cực kỳ sợ hãi, 100 = cực kỳ tham lam.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="t-bds">
+  <div class="bar"><h2>Sổ theo dõi giá đất</h2><button id="p-add">+ Thêm vị trí</button></div>
+  <div class="box" id="auth"></div>
+  <div id="map" role="application" aria-label="Bản đồ vị trí các mảnh đất"></div>
+  <p class="note" id="map-note">Chấm xanh: giá tăng so với lần ghi đầu; đỏ: giảm; xám: chưa đủ dữ liệu.</p>
+
+  <form id="p-form" class="box" hidden>
+    <h3>Thêm vị trí</h3>
+    <div class="form">
+      <div><label for="p-ten">Tên gợi nhớ</label><input id="p-ten" required placeholder="Lô đất Đằng Lâm 80 m²"></div>
+      <div class="wide"><label for="p-dc">Địa chỉ</label><input id="p-dc" required placeholder="Ngõ…, đường…, phường…, Hải Phòng"></div>
+      <div class="wide"><label>Ghim vị trí</label>
+        <div class="row"><button type="button" class="ghost sm" id="g-addr">Tìm theo địa chỉ</button><button type="button" class="ghost sm" id="g-map">Chọn trên bản đồ</button><button type="button" class="ghost sm" id="g-me">Vị trí tôi đang đứng</button></div>
+        <input id="p-td" style="margin-top:8px" placeholder="Hoặc dán tọa độ / link Google Maps đầy đủ">
+        <p class="status" id="g-st"></p></div>
+      <div><label for="p-dt">Diện tích (m²)</label><input id="p-dt" type="number" inputmode="decimal" step="0.1"></div>
+      <div><label for="p-loai">Loại</label><select id="p-loai"><option>Đất nền / thổ cư</option><option>Nhà riêng</option><option>Nhà mặt phố</option><option>Căn hộ chung cư</option><option>Đất kho xưởng</option></select></div>
+      <div><label for="p-gia">Giá ghi nhận (tỷ)</label><input id="p-gia" type="number" inputmode="decimal" step="0.01"></div>
+      <div><label for="p-ngay">Ngày</label><input id="p-ngay" type="date"></div>
+      <div class="wide"><label for="p-ng">Nguồn / ghi chú</label><input id="p-ng" placeholder="Môi giới báo, tin rao, giá chủ chào…"></div>
+    </div>
+    <div class="row"><button type="submit">Lưu vị trí</button><button class="ghost" type="button" id="p-cancel">Hủy</button></div>
+  </form>
+
+  <div id="o-plot"></div>
+
+  <div class="box" style="margin-top:18px"><h3>Tìm tin rao nhanh</h3>
+    <div class="form">
+      <div><label for="q-kv">Khu vực</label><input id="q-kv" value="Hải An, Hải Phòng"></div>
+      <div><label for="q-loai">Loại</label><input id="q-loai" value="bán đất"></div>
+      <div><label for="q-gia">Giá</label><input id="q-gia" value="2-5 tỷ"></div>
+    </div>
+    <div class="row" id="q-links"></div>
+    <p class="note">Mở trang tìm kiếm ở tab mới. Tìm thấy lô ưng ý thì bấm “+ Thêm vị trí” để ghim và theo dõi giá.</p>
+  </div>
+</section>
+
+<p class="note" style="border-top:1px solid var(--line);padding-top:14px">Giá tự cập nhật khoảng 30 phút một lần trong giờ hành chính, từ SJC, DOJI, PNJ, Bảo Tín Minh Châu, Yahoo Finance, VNDirect, CoinGecko, Binance. Tín hiệu là chỉ báo kỹ thuật tính tự động, chỉ để tham khảo, không phải khuyến nghị mua bán. <span id="src-st"></span></p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

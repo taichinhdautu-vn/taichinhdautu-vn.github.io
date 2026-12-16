@@ -1,0 +1,40 @@
+name: Cập nhật dữ liệu giá
+
+on:
+  schedule:
+    # Giờ UTC. Thứ 2–6: mỗi 30 phút từ 8h đến 18h giờ VN; mỗi ngày thêm 1 lần lúc 6h và 22h giờ VN.
+    - cron: '7,37 1-11 * * 1-5'
+    - cron: '17 23,15 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/**'
+      - 'data/config.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Lấy dữ liệu
+        run: node scripts/fetch.mjs
+      - name: Lưu vào repo
+        run: |
+          git config user.name "tt-dautu-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Không có gì mới"; exit 0; fi
+          git commit -m "Cập nhật dữ liệu $(TZ=Asia/Ho_Chi_Minh date '+%d/%m %H:%M')"
+          git pull --rebase
+          git push

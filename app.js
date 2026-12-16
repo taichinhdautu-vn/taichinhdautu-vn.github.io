@@ -1,0 +1,349 @@
+'use strict';
+{
+// ====== Cấu hình ======
+const REPO = 'xetaihaidang-boop/tt-dautu';
+const SUPABASE_URL = 'https://sbdgwfervhijmwldtsar.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_T00BX_VCDF5hzlcH3ywL0A_exENhjPZ';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (v, d = 2) => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('vi-VN', { maximumFractionDigits: d });
+const pct = v => v == null || isNaN(v) ? '<span class="mut">—</span>' : `<span class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '▲ +' : '▼ '}${num(v)}%</span>`;
+const sgn = (v, u = '') => v == null || isNaN(v) ? '' : `<span class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${num(v)}${u}</span>`;
+const dmy = d => { const [y, m, dd] = String(d).split('-'); return dd && m ? `${dd}/${m}` : String(d); };
+const today10 = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+// ====== Chỉ báo kỹ thuật ======
+const sma = (a, n) => a.map((_, i) => i + 1 < n ? null : a.slice(i + 1 - n, i + 1).reduce((s, x) => s + x, 0) / n);
+function rsi(a, n = 14) {
+  if (a.length <= n) return null;
+  let g = 0, l = 0;
+  for (let i = 1; i <= n; i++) { const d = a[i] - a[i - 1]; d > 0 ? g += d : l -= d; }
+  g /= n; l /= n;
+  for (let i = n + 1; i < a.length; i++) { const d = a[i] - a[i - 1]; g = (g * (n - 1) + Math.max(d, 0)) / n; l = (l * (n - 1) + Math.max(-d, 0)) / n; }
+  return l === 0 ? 100 : 100 - 100 / (1 + g / l);
+}
+const chgN = (a, n) => a.length > n ? (a.at(-1) / a.at(-1 - n) - 1) * 100 : null;
+function signals(series, { unit = '', step = 'phiên' } = {}) {
+  const c = series.map(p => p.c).filter(x => x != null);
+  if (c.length < 25) return [{ t: 'Chưa đủ dữ liệu để tính tín hiệu.', k: 0 }];
+  const last = c.at(-1), m20 = sma(c, 20), m50 = sma(c, 50), r = rsi(c), out = [];
+  const a20 = m20.at(-1), a50 = m50.at(-1);
+  out.push({ k: last >= a20 ? 1 : -1, t: `Giá ${last >= a20 ? 'trên' : 'dưới'} đường trung bình 20 ${step} (${num(a20)}${unit}): xu hướng ngắn hạn ${last >= a20 ? 'tăng' : 'yếu'}.` });
+  if (a50 != null) {
+    out.push({ k: last >= a50 ? 1 : -1, t: `Giá ${last >= a50 ? 'trên' : 'dưới'} trung bình 50 ${step} (${num(a50)}${unit}): xu hướng trung hạn ${last >= a50 ? 'tăng' : 'giảm'}.` });
+    for (let i = 1; i <= 5 && m50.at(-1 - i) != null; i++) {
+      const up = m20.at(-i) > m50.at(-i), was = m20.at(-1 - i) > m50.at(-1 - i);
+      if (up !== was) { out.push({ k: up ? 1 : -1, t: `MA20 vừa cắt ${up ? 'lên trên' : 'xuống dưới'} MA50 cách đây ${i} ${step}: thường gặp khi xu hướng ${up ? 'chuyển sang tăng' : 'chuyển sang giảm'}.` }); break; }
+    }
+  }
+  if (r != null) out.push({ k: r > 70 ? -1 : r < 30 ? 1 : 0, t: `RSI 14 = ${num(r, 0)}: ${r > 70 ? 'vùng quá mua, dễ điều chỉnh' : r < 30 ? 'vùng quá bán, dễ hồi lại' : 'trung tính'}.` });
+  const w = chgN(c, 5), m = chgN(c, 21), q = chgN(c, 63);
+  out.push({ k: 0, t: `Thay đổi: 1 tuần ${w == null ? '—' : (w >= 0 ? '+' : '') + num(w) + '%'}, 1 tháng ${m == null ? '—' : (m >= 0 ? '+' : '') + num(m) + '%'}, 3 tháng ${q == null ? '—' : (q >= 0 ? '+' : '') + num(q) + '%'}.` });
+  const hi = Math.max(...c), lo = Math.min(...c);
+  out.push({ k: 0, t: `Đang cách đỉnh ${c.length} ${step} gần nhất ${num((last / hi - 1) * 100)}% và cao hơn đáy ${num((last / lo - 1) * 100)}%.` });
+  const v = series.map(p => p.v).filter(x => x);
+  if (v.length > 21) { const av = v.slice(-21, -1).reduce((s, x) => s + x, 0) / 20, ratio = v.at(-1) / av; if (ratio > 1.5 || ratio < 0.5) out.push({ k: 0, t: `Khối lượng phiên gần nhất bằng ${num(ratio, 1)} lần trung bình 20 phiên: ${ratio > 1.5 ? 'dòng tiền vào mạnh bất thường' : 'giao dịch thưa'}.` }); }
+  return out;
+}
+const sigHTML = a => a.map(s => `<li><i class="${s.k > 0 ? 'up' : s.k < 0 ? 'down' : 'mut'}">${s.k > 0 ? '↑' : s.k < 0 ? '↓' : '•'}</i><span>${esc(s.t)}</span></li>`).join('');
+
+// ====== Biểu đồ SVG ======
+const charts = new Map();
+function chart(svg, lines) { charts.set(svg, lines); draw(svg); }
+function draw(svg) {
+  const lines = charts.get(svg); if (!lines || !svg.isConnected) return;
+  const W = svg.clientWidth || 600, H = svg.clientHeight || 240, L = 6, R = 64, T = 12, B = 26;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const main = lines[0].pts;
+  const all = lines.flatMap(l => l.pts.map(p => p.v)).filter(v => v != null && !isNaN(v));
+  if (main.filter(p => p.v != null).length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">Chưa đủ dữ liệu để vẽ</text>`; return; }
+  const mn = Math.min(...all), mx = Math.max(...all), sp = mx - mn || 1, N = main.length;
+  const x = i => L + i * (W - L - R) / Math.max(1, N - 1), y = v => T + (1 - (v - mn) / sp) * (H - T - B);
+  const path = pts => { let d = '', pen = false; pts.forEach((p, i) => { if (p.v == null || isNaN(p.v)) { pen = false; return; } d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`; pen = true; }); return d; };
+  const step = Math.max(1, Math.ceil(N / Math.max(2, Math.floor(W / 70))));
+  let lab = ''; main.forEach((p, i) => { if (i % step === 0) lab += `<text x="${x(i)}" y="${H - 7}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${esc(p.l)}</text>`; });
+  const ticks = [mx, (mx + mn) / 2, mn].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".1"/><text x="${W - R + 6}" y="${y(v) + 4}" font-size="11" fill="currentColor" opacity=".6">${esc(num(v, v > 100 ? 0 : 2))}</text>`).join('');
+  const lastI = main.map(p => p.v).lastIndexOf(main.filter(p => p.v != null).at(-1).v);
+  const d0 = path(main);
+  svg.innerHTML = ticks + `<path d="${d0}L${x(lastI)},${H - B}L${x(main.findIndex(p => p.v != null))},${H - B}Z" fill="${lines[0].color}" opacity=".1"/>` +
+    lines.map((l, j) => `<path d="${path(l.pts)}" fill="none" stroke="${l.color}" stroke-width="${j ? 1.5 : 2.5}" ${j ? 'stroke-dasharray="4 3"' : ''} stroke-linejoin="round"/>`).join('') +
+    `<circle cx="${x(lastI)}" cy="${y(main[lastI].v)}" r="4.5" fill="${lines[0].color}"/>` + lab;
+}
+new ResizeObserver(() => { for (const s of charts.keys()) draw(s); }).observe(document.body);
+function withMA(series, range, color, lbl = dmy) {
+  const c = series.map(p => p.c), m = sma(c, 20), s = series.slice(-range), mm = m.slice(-range);
+  return [{ pts: s.map(p => ({ l: lbl(p.d), v: p.c })), color }, { pts: mm.map((v, i) => ({ l: '', v })), color: 'currentColor' }];
+}
+function segPick(el, attr, fn) {
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; for (const x of el.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); fn(b.dataset[attr]); });
+}
+
+// ====== Điều hướng ======
+const tabs = ['vang-bac', 'chung-khoan', 'tien-ao', 'bds'];
+function route() {
+  const k = tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'vang-bac';
+  for (const t of tabs) $('t-' + t).classList.toggle('on', t === k);
+  for (const a of $('nav').querySelectorAll('a')) a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  for (const s of charts.keys()) draw(s);
+  if (k === 'bds') initMap();
+}
+addEventListener('hashchange', route);
+
+// ====== Dữ liệu ======
+let D = null;
+async function loadData() {
+  const urls = [`https://raw.githubusercontent.com/${REPO}/main/data/latest.json?t=${Date.now()}`, `data/latest.json?t=${Date.now()}`];
+  for (const u of urls) { try { const r = await fetch(u, { cache: 'no-store' }); if (r.ok) return await r.json(); } catch {} }
+  return null;
+}
+
+// ---- Vàng ----
+let vWhich = 'bar';
+function renderVang() {
+  const w = D.world || {}, g = D.gold || [], h = D.goldHistory || [];
+  const bar = g.find(r => r.kind === 'mieng' && r.src === 'SJC') || g.find(r => r.kind === 'mieng');
+  const ring = g.find(r => r.kind === 'nhan');
+  const prev = h.length > 1 ? h.at(-2) : null;
+  const gap = bar?.sell && w.goldVnd ? bar.sell - w.goldVnd : null;
+  $('v-tiles').innerHTML = `
+   <div class="tile"><small>SJC miếng · bán ra</small><b>${num(bar?.sell)}</b>${prev?.barSell && bar?.sell ? sgn(bar.sell - prev.barSell, ' tr') + ' ' : ''}<small>triệu đồng/lượng · mua ${num(bar?.buy)}</small></div>
+   <div class="tile"><small>Nhẫn 9999 · bán ra (${esc(ring?.src || '')})</small><b>${num(ring?.sell)}</b>${prev?.ringSell && ring?.sell ? sgn(ring.sell - prev.ringSell, ' tr') + ' ' : ''}<small>triệu đồng/lượng · mua ${num(ring?.buy)}</small></div>
+   <div class="tile"><small>Vàng thế giới</small><b>${num(w.gold, 1)}</b>${pct(w.goldPct)}<small>USD/ounce · quy đổi ${num(w.goldVnd)} tr/lượng</small></div>
+   <div class="tile"><small>SJC cao hơn thế giới</small><b>${num(gap)}</b><small>triệu đồng/lượng${gap != null && w.goldVnd ? ' · ' + num(gap / w.goldVnd * 100, 1) + '%' : ''}</small></div>
+   <div class="tile"><small>Bạc thế giới</small><b>${num(w.silver)}</b>${pct(w.silverPct)}<small>USD/ounce</small></div>
+   <div class="tile"><small>Tỷ giá USD/VND</small><b>${num(w.usdvnd, 0)}</b><small>đồng</small></div>`;
+  const kinds = { mieng: 'Vàng miếng', nhan: 'Nhẫn 9999', bac: 'Bạc' };
+  $('v-table').innerHTML = g.length ? `<table class="stack"><thead><tr><th>Loại</th><th>Nơi</th><th class="n">Mua vào</th><th class="n">Bán ra</th><th class="n">Chênh mua–bán</th></tr></thead><tbody>${g.map(r => `<tr><td>${esc(r.name)}<br><small class="mut">${esc(kinds[r.kind] || '')}</small></td><td>${esc(r.src)}</td><td class="n">${num(r.buy)}</td><td class="n">${num(r.sell)}</td><td class="n">${r.buy && r.sell ? num(r.sell - r.buy) : '—'}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Chưa lấy được giá trong nước.</div>';
+  drawVang();
+  // tín hiệu: theo giá thế giới + chênh lệch trong nước
+  const s = signals(w.goldSeries || [], { unit: ' USD', step: 'phiên' });
+  if (gap != null && w.goldVnd) { const p = gap / w.goldVnd * 100; s.unshift({ k: p > 8 ? -1 : 0, t: `SJC đang đắt hơn giá thế giới quy đổi ${num(gap)} triệu/lượng (${num(p, 1)}%). ${p > 8 ? 'Mức chênh cao: nếu Nhà nước tăng cung, giá SJC có thể giảm dù thế giới đứng yên.' : 'Mức chênh vừa phải.'}` }); }
+  if (bar?.buy && bar?.sell) s.push({ k: 0, t: `Mua rồi bán lại ngay SJC mất ${num(bar.sell - bar.buy)} triệu/lượng (${num((bar.sell - bar.buy) / bar.sell * 100, 1)}%): cần giá tăng hơn mức này mới có lãi.` });
+  $('v-sig').innerHTML = sigHTML(s);
+}
+function drawVang() {
+  const w = D.world || {}, h = D.goldHistory || [];
+  let pts, note = '', color = '#d9a31c';
+  if (vWhich === 'world') { chart($('v-chart'), withMA(w.goldSeries || [], 999, color)); note = 'USD/ounce, giá đóng cửa hằng ngày.'; }
+  else if (vWhich === 'silver') { chart($('v-chart'), withMA(w.silverSeries || [], 999, '#8a9aa6')); note = 'USD/ounce.'; }
+  else {
+    const key = vWhich === 'bar' ? 'barSell' : 'ringSell';
+    pts = h.map(p => ({ l: dmy(p.d), v: p[key] }));
+    chart($('v-chart'), [{ pts, color }, { pts: h.map(p => ({ l: '', v: p.world })), color: 'currentColor' }]);
+    note = 'Triệu đồng/lượng, giá bán ra mỗi ngày (app bắt đầu ghi từ ngày chạy đầu tiên). Đường mảnh: giá thế giới quy đổi.';
+  }
+  $('v-cnote').textContent = note;
+}
+segPick($('v-which'), 'v', v => { vWhich = v; drawVang(); });
+
+// ---- Chứng khoán ----
+let cSel = null, cRange = 66;
+function renderCK() {
+  const ix = D.indices || [];
+  $('c-tiles').innerHTML = ix.map(i => { const c = i.series.map(p => p.c); return `<div class="tile" style="cursor:pointer" data-sym="${esc(i.sym)}"><small>${esc(i.ten)}</small><b>${num(c.at(-1))}</b>${sgn(c.at(-1) - c.at(-2))} ${pct(chgN(c, 1))}<small>${i.series.length ? 'phiên ' + esc(dmy(i.series.at(-1).d)) : 'chưa có dữ liệu'}</small></div>`; }).join('');
+  const st = D.stocks || [];
+  $('c-table').innerHTML = `<table class="stack"><thead><tr><th>Mã</th><th class="n">Giá (nghìn đ)</th><th class="n">Hôm nay</th><th class="n">1 tuần</th><th class="n">1 tháng</th><th class="n">RSI</th><th>Xu hướng</th></tr></thead><tbody>${st.map(s => {
+    const c = s.series.map(p => p.c), m20 = sma(c, 20).at(-1), r = rsi(c);
+    return `<tr class="pick" data-sym="${esc(s.sym)}" tabindex="0"><td><b>${esc(s.sym)}</b></td><td class="n">${num(c.at(-1))}</td><td class="n">${pct(chgN(c, 1))}</td><td class="n">${pct(chgN(c, 5))}</td><td class="n">${pct(chgN(c, 21))}</td><td class="n ${r > 70 ? 'down' : r < 30 ? 'up' : ''}">${num(r, 0)}</td><td>${m20 == null ? '—' : c.at(-1) >= m20 ? '<span class="up">Trên MA20</span>' : '<span class="down">Dưới MA20</span>'}</td></tr>`; }).join('')}</tbody></table><p class="note">Muốn đổi danh sách mã, sửa tệp data/config.json trong repo (hoặc nhắn Claude).</p>`;
+  selCK(cSel || 'VNINDEX');
+}
+function selCK(sym) {
+  cSel = sym;
+  const it = (D.indices || []).find(i => i.sym === sym) || (D.stocks || []).find(s => s.sym === sym); if (!it) return;
+  $('c-title').textContent = it.ten || sym; $('c-sigt').textContent = 'Tín hiệu · ' + (it.ten || sym);
+  chart($('c-chart'), withMA(it.series, cRange, '#0a8a4a'));
+  $('c-sig').innerHTML = sigHTML(signals(it.series, { step: 'phiên' }));
+  for (const r of $('c-table').querySelectorAll('tr.pick')) r.classList.toggle('sel', r.dataset.sym === sym);
+}
+for (const id of ['c-tiles', 'c-table']) {
+  $(id).addEventListener('click', e => { const t = e.target.closest('[data-sym]'); if (t) { selCK(t.dataset.sym); if (id === 'c-table') $('c-title').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+  $(id).addEventListener('keydown', e => { const t = e.target.closest('[data-sym]'); if (t && e.key === 'Enter') selCK(t.dataset.sym); });
+}
+segPick($('c-range'), 'r', r => { cRange = +r; selCK(cSel); });
+
+// ---- Tiền ảo ----
+let tSel = 'BTC', tRange = 90;
+function renderCoin() {
+  const cs = D.coins || [], fg = D.fearGreed || [];
+  const f = fg.at(-1);
+  const viFG = { 'Extreme Fear': 'Cực kỳ sợ hãi', Fear: 'Sợ hãi', Neutral: 'Trung lập', Greed: 'Tham lam', 'Extreme Greed': 'Cực kỳ tham lam' };
+  $('t-tiles').innerHTML = cs.slice(0, 4).map(c => `<div class="tile" style="cursor:pointer" data-ma="${esc(c.ma)}"><small>${esc(c.ma)} · ${esc(c.ten)}</small><b>$${num(c.price, c.price < 10 ? 4 : 0)}</b>${pct(c.pct24)}<small>24 giờ</small></div>`).join('') +
+    `<div class="tile"><small>Sợ hãi – tham lam</small><b>${num(f?.v, 0)}</b><span>${esc(viFG[f?.label] || f?.label || '')}</span></div>`;
+  $('t-table').innerHTML = `<table class="stack"><thead><tr><th>Đồng</th><th class="n">Giá (USD)</th><th class="n">≈ VND</th><th class="n">24 giờ</th><th class="n">7 ngày</th><th class="n">RSI</th></tr></thead><tbody>${cs.map(c => `<tr class="pick" data-ma="${esc(c.ma)}" tabindex="0"><td><b>${esc(c.ma)}</b> ${esc(c.ten)}</td><td class="n">${num(c.price, c.price < 10 ? 4 : 2)}</td><td class="n">${num(c.price * (D.world?.usdvnd || 0), 0)}</td><td class="n">${pct(c.pct24)}</td><td class="n">${pct(c.pct7)}</td><td class="n">${num(rsi(c.series.map(p => p.c)), 0)}</td></tr>`).join('')}</tbody></table>`;
+  chart($('t-fg'), [{ pts: fg.map(p => ({ l: dmy(p.d), v: p.v })), color: '#f7931a' }]);
+  selCoin(tSel);
+}
+function selCoin(ma) {
+  tSel = ma; const c = (D.coins || []).find(x => x.ma === ma); if (!c) return;
+  $('t-title').textContent = c.ten; $('t-sigt').textContent = 'Tín hiệu · ' + c.ma;
+  chart($('t-chart'), withMA(c.series, tRange, '#f7931a'));
+  $('t-sig').innerHTML = sigHTML(signals(c.series, { unit: ' USD', step: 'ngày' }));
+  for (const r of $('t-table').querySelectorAll('tr.pick')) r.classList.toggle('sel', r.dataset.ma === ma);
+}
+for (const id of ['t-tiles', 't-table']) {
+  $(id).addEventListener('click', e => { const t = e.target.closest('[data-ma]'); if (t) selCoin(t.dataset.ma); });
+  $(id).addEventListener('keydown', e => { const t = e.target.closest('[data-ma]'); if (t && e.key === 'Enter') selCoin(t.dataset.ma); });
+}
+segPick($('t-range'), 'r', r => { tRange = +r; selCoin(tSel); });
+
+// ====== Bất động sản ======
+let sb = null, user = null, plots = [], map = null, layer = null, picking = false;
+if (window.supabase && !SUPABASE_URL.startsWith('__')) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const dg = (o, p) => o.don_gia != null && o.don_gia !== '' ? +o.don_gia : (o.gia_ty != null && o.gia_ty !== '' && p.dt ? o.gia_ty * 1000 / p.dt : null);
+function coords(s) { const m = String(s || '').match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/); return m ? { lat: +m[1], lng: +m[2] } : null; }
+const mapUrl = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.lat != null ? `${p.lat},${p.lng}` : p.dia_chi || '');
+
+function renderAuth() {
+  const a = $('auth');
+  if (!sb) { a.innerHTML = '<p class="note" style="margin:0">Đang lưu trong trình duyệt này.</p>'; return; }
+  if (user) { a.innerHTML = `<div class="row" style="justify-content:space-between"><span>Đã đăng nhập: <b>${esc(user.email)}</b> · dữ liệu lưu trên mây, xem được ở mọi máy.</span><button class="ghost sm" id="a-out">Đăng xuất</button></div>`; $('a-out').onclick = () => sb.auth.signOut(); return; }
+  a.innerHTML = `<h3>Đăng nhập để lưu sổ lên mây</h3><p class="note" style="margin-top:-4px">Chưa đăng nhập thì sổ chỉ nằm trong trình duyệt này.</p>
+   <form id="a-f" class="form" style="margin:0"><div><label for="a-em">Email</label><input id="a-em" type="email" autocomplete="email" required></div><div><label for="a-pw">Mật khẩu</label><input id="a-pw" type="password" autocomplete="current-password" minlength="6" required></div>
+   <div class="row" style="align-self:end"><button type="submit">Đăng nhập</button><button type="button" class="ghost" id="a-up">Tạo tài khoản</button></div></form><p class="status" id="a-st"></p>`;
+  const st = $('a-st');
+  $('a-f').onsubmit = async e => { e.preventDefault(); st.className = 'status'; st.textContent = 'Đang đăng nhập…'; const { error } = await sb.auth.signInWithPassword({ email: $('a-em').value, password: $('a-pw').value }); if (error) { st.className = 'status err'; st.textContent = error.message === 'Invalid login credentials' ? 'Sai email hoặc mật khẩu.' : error.message === 'Email not confirmed' ? 'Email chưa xác nhận: mở hộp thư, bấm link xác nhận rồi đăng nhập lại.' : error.message; } };
+  $('a-up').onclick = async () => { if (!$('a-f').reportValidity()) return; st.className = 'status'; st.textContent = 'Đang tạo…'; const { data, error } = await sb.auth.signUp({ email: $('a-em').value, password: $('a-pw').value, options: { emailRedirectTo: location.origin + location.pathname } }); st.className = error ? 'status err' : 'status'; st.textContent = error ? error.message : data.session ? 'Đã tạo và đăng nhập.' : 'Đã tạo. Mở email, bấm link xác nhận, rồi quay lại đăng nhập.'; };
+}
+async function loadPlots() {
+  if (sb && user) {
+    const { data, error } = await sb.from('dt_plots').select('id,data').order('created_at');
+    if (!error) {
+      plots = data.map(r => ({ ...r.data, id: r.id }));
+      const local = store.get('plots', []);
+      if (local.length) { for (const p of local) { const { id, ...rest } = p; const { data: ins } = await sb.from('dt_plots').insert({ data: rest }).select('id').single(); if (ins) plots.push({ ...rest, id: ins.id }); } store.set('plots', []); }
+    }
+  } else plots = store.get('plots', []);
+  renderPlots();
+}
+async function savePlot(p) {
+  if (sb && user) {
+    const { id, ...rest } = p;
+    if (id && !String(id).startsWith('l')) await sb.from('dt_plots').update({ data: rest, updated_at: new Date().toISOString() }).eq('id', id);
+    else { const { data } = await sb.from('dt_plots').insert({ data: rest }).select('id').single(); if (data) p.id = data.id; }
+  } else { if (!p.id) p.id = 'l' + Date.now(); store.set('plots', plots); }
+}
+async function delPlot(p) { plots = plots.filter(x => x !== p); if (sb && user && !String(p.id).startsWith('l')) await sb.from('dt_plots').delete().eq('id', p.id); else store.set('plots', plots); }
+
+function initMap() {
+  if (map || !window.L) return;
+  map = L.map('map', { zoomControl: true }).setView([20.84, 106.72], 12);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(map);
+  layer = L.layerGroup().addTo(map);
+  map.on('click', e => { if (!picking) return; setPick(e.latlng.lat, e.latlng.lng, 'chọn trên bản đồ'); picking = false; $('map').classList.remove('picking'); $('p-form').scrollIntoView({ behavior: 'smooth' }); });
+  drawPins();
+}
+let pickMarker = null;
+function setPick(lat, lng, how) {
+  $('p-td').value = `${lat.toFixed(6)}, ${lng.toFixed(6)}`; $('g-st').className = 'status'; $('g-st').textContent = 'Đã ghim: ' + how + '.';
+  if (map) { pickMarker?.remove(); pickMarker = L.circleMarker([lat, lng], { radius: 10, color: '#b9e57a', weight: 3, fillOpacity: .4 }).addTo(map); }
+}
+function drawPins() {
+  if (!map) return; layer.clearLayers(); const b = [];
+  for (const p of plots) {
+    if (p.lat == null) continue;
+    const ob = [...(p.obs || [])].sort((a, z) => a.d < z.d ? -1 : 1).filter(o => dg(o, p) != null);
+    const ch = ob.length > 1 ? dg(ob.at(-1), p) / dg(ob[0], p) - 1 : null;
+    const col = ch == null ? '#8a9aa6' : ch >= 0 ? '#0a8a4a' : '#ff6f59';
+    const m = L.circleMarker([p.lat, p.lng], { radius: 9, color: '#fff', weight: 2, fillColor: col, fillOpacity: 1 }).addTo(layer);
+    const el = document.createElement('div');
+    const h = document.createElement('b'); h.textContent = p.ten; el.append(h);
+    const t = document.createElement('div'); t.textContent = ob.length ? `${num(dg(ob.at(-1), p), 1)} tr/m²${ch != null ? ` (${ch >= 0 ? '+' : ''}${num(ch * 100, 1)}%)` : ''}` : 'Chưa có giá'; el.append(t);
+    m.bindPopup(el); b.push([p.lat, p.lng]);
+  }
+  if (b.length) map.fitBounds(b, { padding: [40, 40], maxZoom: 16 });
+}
+
+$('p-ngay').value = today10();
+$('p-add').onclick = () => { $('p-form').hidden = false; $('p-ten').focus(); };
+$('p-cancel').onclick = () => { $('p-form').hidden = true; pickMarker?.remove(); };
+$('g-map').onclick = () => { initMap(); picking = true; $('map').classList.add('picking'); $('g-st').textContent = 'Bấm vào đúng vị trí trên bản đồ phía trên.'; $('map').scrollIntoView({ behavior: 'smooth' }); };
+$('g-me').onclick = () => { if (!navigator.geolocation) return; $('g-st').textContent = 'Đang lấy vị trí…'; navigator.geolocation.getCurrentPosition(p => { setPick(p.coords.latitude, p.coords.longitude, 'vị trí hiện tại (sai số ~' + Math.round(p.coords.accuracy) + ' m)'); map?.setView([p.coords.latitude, p.coords.longitude], 17); }, e => { $('g-st').className = 'status err'; $('g-st').textContent = 'Không lấy được vị trí: ' + e.message; }, { enableHighAccuracy: true, timeout: 15000 }); };
+async function geocode(q) {
+  const tries = [q, q.replace(/^(số\s*)?\d+[^,]*,\s*/i, ''), q.split(',').slice(-3).join(',')];
+  for (const t of tries) {
+    const r = await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=vn&accept-language=vi&q=' + encodeURIComponent(t));
+    const j = await r.json(); if (j[0]) return { lat: +j[0].lat, lng: +j[0].lon, how: t === q ? 'theo địa chỉ' : 'gần đúng theo “' + t.trim() + '”', name: j[0].display_name };
+    await new Promise(r => setTimeout(r, 1100));
+  }
+  return null;
+}
+$('g-addr').onclick = async () => {
+  const q = $('p-dc').value.trim(); if (!q) { $('p-dc').focus(); return; }
+  $('g-st').className = 'status'; $('g-st').textContent = 'Đang tìm…';
+  try { const g = await geocode(q); if (!g) throw new Error('không thấy địa chỉ'); setPick(g.lat, g.lng, g.how); map?.setView([g.lat, g.lng], 16); }
+  catch (e) { $('g-st').className = 'status err'; $('g-st').textContent = 'Không tìm được (' + e.message + '). Thử “Chọn trên bản đồ”.'; }
+};
+$('p-form').onsubmit = async e => {
+  e.preventDefault();
+  let c = coords($('p-td').value);
+  if (!c) { try { const g = await geocode($('p-dc').value.trim()); if (g) c = g; } catch {} }
+  const g = parseFloat($('p-gia').value);
+  const p = { ten: $('p-ten').value.trim(), dia_chi: $('p-dc').value.trim(), lat: c?.lat ?? null, lng: c?.lng ?? null, dt: parseFloat($('p-dt').value) || null, loai: $('p-loai').value, obs: [] };
+  if (!isNaN(g)) p.obs.push({ d: $('p-ngay').value || today10(), gia_ty: g, don_gia: null, nguon: $('p-ng').value.trim() });
+  plots.push(p); await savePlot(p);
+  $('p-form').reset(); $('p-ngay').value = today10(); $('p-form').hidden = true; $('g-st').textContent = ''; pickMarker?.remove();
+  renderPlots();
+};
+function renderPlots() {
+  const o = $('o-plot'); drawPins();
+  if (!plots.length) { o.innerHTML = '<div class="empty">Chưa có vị trí nào. Bấm “+ Thêm vị trí”: nhập địa chỉ rồi ghim bằng địa chỉ, bằng bản đồ hoặc bằng vị trí anh đang đứng.</div>'; return; }
+  const rows = plots.map(p => { const ob = [...(p.obs || [])].sort((a, z) => a.d < z.d ? -1 : 1).filter(x => dg(x, p) != null); const f = ob[0], l = ob.at(-1); return { p, f, l, ch: f && l && f !== l ? (dg(l, p) / dg(f, p) - 1) * 100 : null }; });
+  o.innerHTML = `<div class="box"><h3>So sánh nhanh (triệu đồng/m²)</h3><table class="stack"><thead><tr><th>Vị trí</th><th class="n">Lần đầu</th><th class="n">Gần nhất</th><th class="n">Thay đổi</th><th class="n">Số lần ghi</th></tr></thead><tbody>
+  ${rows.map(r => `<tr><td><b>${esc(r.p.ten)}</b></td><td class="n">${r.f ? num(dg(r.f, r.p), 1) + ` <small class="mut">${esc(dmy(r.f.d))}</small>` : '—'}</td><td class="n">${r.l ? num(dg(r.l, r.p), 1) + ` <small class="mut">${esc(dmy(r.l.d))}</small>` : '—'}</td><td class="n">${r.ch != null ? pct(r.ch) : '—'}</td><td class="n">${(r.p.obs || []).length}</td></tr>`).join('')}</tbody></table></div>
+  <div class="cards">${plots.map((p, i) => { const ob = [...(p.obs || [])].sort((a, z) => a.d < z.d ? -1 : 1); const l = ob.filter(x => dg(x, p) != null).at(-1);
+   return `<div class="lst" data-i="${i}"><h4>${esc(p.ten)}</h4><div class="m">${esc(p.dia_chi)}${p.dt ? ' · ' + num(p.dt, 1) + ' m²' : ''}${p.loai ? ' · ' + esc(p.loai) : ''}</div>
+   <div class="m">${p.lat != null ? `Đã ghim: ${num(p.lat, 5)}, ${num(p.lng, 5)} · <a href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Google Maps</a>` : '<span class="down">Chưa ghim vị trí</span>'}</div>
+   <div class="p">${l ? num(dg(l, p), 1) + ' tr/m²' : 'Chưa có giá'}</div>
+   <svg class="chart" id="pc-${i}" style="height:150px"></svg>
+   <table><thead><tr><th>Ngày</th><th class="n">Giá (tỷ)</th><th class="n">tr/m²</th><th>Nguồn</th></tr></thead><tbody>${ob.map(x => `<tr><td>${esc(dmy(x.d))}/${esc(String(x.d).slice(2, 4))}</td><td class="n">${num(x.gia_ty)}</td><td class="n">${num(dg(x, p), 1)}</td><td>${esc(x.nguon)}</td></tr>`).join('')}</tbody></table>
+   <form class="obsf form" hidden><div><label>Ngày</label><input name="d" type="date" value="${today10()}"></div><div><label>Giá (tỷ)</label><input name="g" type="number" step="0.01" inputmode="decimal"></div><div><label>Hoặc tr/m²</label><input name="u" type="number" step="0.1" inputmode="decimal"></div><div class="wide"><label>Nguồn</label><input name="n"></div><div class="wide"><button type="submit">Ghi giá</button></div></form>
+   <form class="geof" hidden><label>Tọa độ hoặc link Google Maps đầy đủ</label><div class="row"><input name="td" style="flex:1"><button type="submit">Lưu</button></div></form>
+   <div class="row"><button class="ghost sm" data-a="obs">Thêm giá</button><button class="ghost sm" data-a="pin">Ghim theo địa chỉ</button><button class="ghost sm" data-a="fix">Sửa tọa độ</button><button class="ghost sm" data-a="del">Xóa</button></div>
+   <p class="status" style="margin:0"></p></div>`; }).join('')}</div>`;
+  plots.forEach((p, i) => chart($('pc-' + i), [{ pts: [...(p.obs || [])].sort((a, z) => a.d < z.d ? -1 : 1).map(x => ({ l: dmy(x.d), v: dg(x, p) })), color: '#00897b' }]));
+}
+$('o-plot').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return; const card = b.closest('[data-i]'); const p = plots[+card.dataset.i]; if (!p) return;
+  const st = card.querySelector('.status');
+  if (b.dataset.a === 'obs') { const f = card.querySelector('.obsf'); f.hidden = !f.hidden; return; }
+  if (b.dataset.a === 'fix') { const f = card.querySelector('.geof'); f.hidden = !f.hidden; return; }
+  if (b.dataset.a === 'del') { if (b.dataset.c) { await delPlot(p); renderPlots(); } else { b.dataset.c = 1; b.textContent = 'Bấm lần nữa để xóa'; } return; }
+  if (b.dataset.a === 'pin') { b.disabled = true; st.textContent = 'Đang tìm…'; try { const g = await geocode(p.dia_chi); if (!g) throw 0; p.lat = g.lat; p.lng = g.lng; await savePlot(p); renderPlots(); } catch { st.className = 'status err'; st.textContent = 'Không tìm được địa chỉ. Dùng “Sửa tọa độ”.'; b.disabled = false; } }
+});
+$('o-plot').addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target; const p = plots[+f.closest('[data-i]').dataset.i]; if (!p) return;
+  if (f.classList.contains('geof')) { const c = coords(f.td.value); if (!c) { f.td.value = ''; f.td.placeholder = 'Không đọc được tọa độ'; return; } p.lat = c.lat; p.lng = c.lng; }
+  else { const g = parseFloat(f.g.value), u = parseFloat(f.u.value); if (isNaN(g) && isNaN(u)) return; (p.obs ||= []).push({ d: f.d.value || today10(), gia_ty: isNaN(g) ? null : g, don_gia: isNaN(u) ? null : u, nguon: f.n.value.trim() }); }
+  await savePlot(p); renderPlots();
+});
+
+// Tìm nhanh
+function qLinks() {
+  const q = `${$('q-loai').value} ${$('q-kv').value} ${$('q-gia').value}`.trim();
+  const L = [['Facebook (bài viết)', 'https://www.facebook.com/search/posts?q=' + encodeURIComponent(q)], ['Facebook Marketplace', 'https://www.facebook.com/marketplace/search?query=' + encodeURIComponent(q)], ['Batdongsan (qua Google)', 'https://www.google.com/search?q=' + encodeURIComponent('site:batdongsan.com.vn ' + q)], ['Chợ Tốt', 'https://www.google.com/search?q=' + encodeURIComponent('site:nhatot.com ' + q)], ['Alonhadat', 'https://www.google.com/search?q=' + encodeURIComponent('site:alonhadat.com.vn ' + q)]];
+  $('q-links').innerHTML = L.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" style="padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600">${esc(t)}</a>`).join('');
+  store.set('q', { kv: $('q-kv').value, loai: $('q-loai').value, gia: $('q-gia').value });
+}
+{ const q = store.get('q', null); if (q) { $('q-kv').value = q.kv; $('q-loai').value = q.loai; $('q-gia').value = q.gia; } }
+for (const id of ['q-kv', 'q-loai', 'q-gia']) $(id).addEventListener('input', qLinks);
+qLinks();
+
+// ====== Khởi động ======
+route();
+renderAuth(); loadPlots();
+if (sb) {
+  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); });
+  sb.auth.onAuthStateChange((_e, s) => { const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); } });
+}
+loadData().then(d => {
+  if (!d) { $('upd').textContent = 'Chưa có dữ liệu: bộ cập nhật trên GitHub chưa chạy lần nào.'; return; }
+  D = d;
+  $('upd').textContent = 'Cập nhật lúc ' + new Date(d.updated).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+  const bad = Object.entries(d.status || {}).filter(([, v]) => v !== 'ok').map(([k]) => k);
+  $('src-st').textContent = bad.length ? 'Lần cập nhật gần nhất chưa lấy được: ' + bad.join(', ') + ' (đang hiện số cũ).' : '';
+  for (const f of [renderVang, renderCK, renderCoin]) { try { f(); } catch (e) { console.error(e); } }
+});
+}
