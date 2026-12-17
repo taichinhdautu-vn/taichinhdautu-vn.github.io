@@ -49,7 +49,9 @@ async function yahoo(sym, range = '6mo') {
   const j = await json(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(sym)}?range=${range}&interval=1d`);
   const r = j.chart.result[0], q = r.indicators.quote[0];
   const pts = r.timestamp.map((t, i) => ({ d: vnDate(t * 1000), c: q.close[i] })).filter(p => p.c != null);
-  return { price: r.meta.regularMarketPrice ?? pts.at(-1)?.c, prev: r.meta.chartPreviousClose, series: pts };
+  const price = r.meta.regularMarketPrice ?? pts.at(-1)?.c;
+  const prev = pts.length > 1 ? (pts.at(-1).d === vnDate() ? pts.at(-2).c : pts.at(-1).c) : null;
+  return { price, prev, series: pts };
 }
 
 // ---------- Vàng trong nước ----------
