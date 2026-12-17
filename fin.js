@@ -49,7 +49,7 @@ async function loadAll() {
     const h = rows.find(r => r.kind === 'hoso'), p = rows.find(r => r.kind === 'kehoach');
     HOSO = h ? { ...h.data, id: h.id } : null; PLAN = p ? { ...p.data, id: p.id } : null;
   } else { J = store.get('fin_j', []); HOSO = store.get('fin_hoso', null); PLAN = store.get('fin_plan', null); }
-  render();
+  render(); window.APP.brief?.();
 }
 async function saveOne(kind, obj) {
   const { id, ...data } = obj;
@@ -330,5 +330,6 @@ function rNhatKy() {
 window.finRefresh = () => { try { render(); } catch (e) { console.error(e); } };
 window.finReload = () => loadAll().catch(e => console.error(e));
 window.finTotals = () => (J.length ? totals() : null);
+window.finDue = () => J.filter(e => e.xemlai && e.xemlai <= today() && !e.ketqua).length;
 loadAll();
 })();

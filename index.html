@@ -157,6 +157,11 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 #pm-mode button{background:var(--card);color:var(--ink);border:1px solid var(--line)}#pm-mode button[aria-pressed=true]{background:var(--acc);color:var(--btnink);border-color:transparent}
 .sig li .svn{flex:none;min-height:34px;width:38px;padding:0;align-self:center}.sig li .svn[aria-pressed=true]{background:light-dark(#fff3d1,#3a2f10)}
 #who #w-rf{white-space:nowrap}@media (max-width:520px){#who span{display:none}}
+.br{background:linear-gradient(140deg,light-dark(#fff8e6,#221d10),light-dark(#fff,#0f1b19))}
+.br-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:10px 0}
+.br-g a{display:block;text-decoration:none;color:inherit;background:var(--card);border-radius:12px;padding:8px 10px}
+.br-g small{color:var(--mut);display:block}.br-g b{font-size:18px}
+.br h4{margin:12px 0 4px;font-size:15px}.br ul{margin:0;padding-left:18px}.br li{margin:3px 0;font-size:15px}.br li a{color:inherit}
 </style>
 </head>
 <body>
@@ -203,6 +208,7 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 <main class="wrap">
 
 <section class="tab" id="t-tong-quan">
+  <div class="box br" id="brief" aria-live="polite"><div class="row" style="justify-content:space-between"><h3 style="margin:0">☀️ Bản tin hôm nay</h3><span class="note" id="br-d"></span></div><div id="br-body"><div class="skel" style="height:80px"></div></div></div>
   <div class="ai" id="ai-card" aria-live="polite">
     <div class="row" style="justify-content:space-between"><h3>Nhận định AI hôm nay</h3><div class="row"><button class="sm" id="ov-go">Phân tích lại</button></div></div>
     <div id="ov-out"><div class="skel" style="width:90%"></div><div class="skel" style="width:75%"></div><div class="skel" style="width:60%"></div></div>
@@ -412,7 +418,7 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=33"></script>
-<script src="fin.js?v=3"></script>
+<script src="app.js?v=34"></script>
+<script src="fin.js?v=4"></script>
 </body>
 </html>

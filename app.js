@@ -751,7 +751,7 @@ function renderNews() {
 }
 $('n-q').addEventListener('input', renderNews);
 $('n-trends').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) { addItem({ ten: b.dataset.add }); b.textContent = '✓'; } });
-fetch(`https://raw.githubusercontent.com/${REPO}/main/data/news.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(j => j || fetch('data/news.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)).then(j => { if (j) { NEWS = j; renderNews(); renderVT(); renderPLNews(); } else $('n-info').textContent = 'Bộ cập nhật chưa lấy tin lần nào.'; }).catch(() => {});
+fetch(`https://raw.githubusercontent.com/${REPO}/main/data/news.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(j => j || fetch('data/news.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)).then(j => { if (j) { NEWS = j; renderNews(); renderVT(); renderPLNews(); renderBrief(); } else $('n-info').textContent = 'Bộ cập nhật chưa lấy tin lần nào.'; }).catch(() => {});
 
 // ====== Vận tải ======
 const KW0 = ['Hải Phòng', 'container', 'Đình Vũ', 'Lạch Huyện', 'xăng dầu', 'diesel', 'BOT', 'cao tốc', 'tải trọng', 'đăng kiểm', 'cước', 'khu công nghiệp', 'xe tải', 'logistics'];
@@ -816,8 +816,41 @@ $('fu-f').oninput = fuCalc; $('fu-f').onsubmit = e => e.preventDefault();
 $('fu-tiles').onclick = e => { const t = e.target.closest('[data-fu]'); if (t) { fuP = t.dataset.fu; store.set('fu_p', fuP); renderFuel(); } };
 fetch(`https://raw.githubusercontent.com/${REPO}/main/data/fuel.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
   .then(j => j || fetch('data/fuel.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null))
-  .then(j => { if (j) { FUEL = j; renderFuel(); } else $('fu-info').textContent = 'Chưa có dữ liệu giá dầu: bộ cập nhật chưa chạy.'; });
+  .then(j => { if (j) { FUEL = j; renderFuel(); renderBrief(); } else $('fu-info').textContent = 'Chưa có dữ liệu giá dầu: bộ cập nhật chưa chạy.'; });
 
+
+// ====== Bản tin hôm nay (đầu trang Tổng quan) ======
+let TECH = null;
+fetch(`https://raw.githubusercontent.com/${REPO}/main/data/tech.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
+  .then(j => j || fetch('data/tech.json').then(r => r.ok ? r.json() : null).catch(() => null)).then(j => { TECH = j; renderBrief(); });
+function renderBrief() {
+  const el = $('br-body'); if (!el) return;
+  $('br-d').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit' });
+  const tiles = [], chg = (a, b) => a != null && b ? (a / b - 1) * 100 : null;
+  if (D) {
+    const gh = (D.goldHistory || []).filter(p => p.barSell), vn = (D.indices || []).find(i => i.sym === 'VNINDEX')?.series || [], btc = (D.coins || []).find(c => c.ma === 'BTC');
+    tiles.push(['#vang-bac', 'Vàng SJC bán', num(gh.at(-1)?.barSell, 1) + ' tr', chg(gh.at(-1)?.barSell, gh.at(-2)?.barSell)]);
+    tiles.push(['#vang-bac', 'Vàng thế giới', num(D.world?.gold, 0) + ' $', D.world?.goldPct]);
+    tiles.push(['#chung-khoan', 'VN-Index', num(vn.at(-1)?.c, 1), chg(vn.at(-1)?.c, vn.at(-2)?.c)]);
+    tiles.push(['#tien-ao', 'Bitcoin', num(btc?.price, 0) + ' $', btc?.pct24]);
+  }
+  if (FUEL?.current?.prices?.do05) { const H = (FUEL.history || []).filter(h => h.do05); tiles.push(['#van-tai', 'Dầu DO 0,05S', num(FUEL.current.prices.do05.v1, 0) + ' đ', chg(H.at(-1)?.do05, H.at(-2)?.do05), 'kỳ ' + (H.at(-1)?.d || '').split('-').reverse().slice(0, 2).join('/')]); }
+  const T = window.finTotals?.(); if (T) tiles.push(['#tai-chinh', 'Tài sản của anh', (T.tong / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ', T.von ? (T.tong / T.von - 1) * 100 : null, 'so với vốn']);
+  const li = (i, extra = '') => `<li><a href="${esc(linkOk(i.link))}" target="_blank" rel="noopener">${esc(i.title)}</a> <small class="mut">${esc(i.bao || i.src)}${extra}</small></li>`;
+  const day = Date.now() - 36 * 3600e3, fresh = i => !i.t || Date.parse(i.t) > day;
+  const kw = (store.get('vt_kw', null) || []).filter(x => x.on).map(x => x.k.toLowerCase());
+  const keys = kw.length ? kw : ['hải phòng', 'container', 'xăng dầu', 'diesel', 'cước', 'bot', 'tải trọng', 'đăng kiểm'];
+  const vt = uniq((NEWS?.items || []).filter(i => i.cat === 'vantai' && fresh(i)).map(i => ({ ...i, sc: keys.filter(k => i.title.toLowerCase().includes(k)).length })).sort((a, b) => b.sc - a.sc || String(b.t).localeCompare(String(a.t)))).slice(0, 3);
+  const pl = uniq((NEWS?.items || []).filter(i => i.cat === 'phapluat' && fresh(i)).sort((a, b) => String(b.t).localeCompare(String(a.t)))).slice(0, 3);
+  const tc = (TECH?.items || []).filter(i => i.vung === 'vn' && fresh(i) && (i.chude || []).some(c => ['ai', 'baomat'].includes(c))).slice(0, 2).concat((TECH?.items || []).filter(i => i.vung === 'tg' && fresh(i) && (i.chude || []).includes('ai')).slice(0, 1));
+  const due = window.finDue?.() || 0;
+  el.innerHTML = `<div class="br-g">${tiles.map(([h, t, v, c, sub]) => `<a href="${h}"><small>${esc(t)}</small><b>${esc(v)}</b><small>${c == null ? (sub ? esc(sub) : '&nbsp;') : pct(c)}${sub && c != null ? ' ' + esc(sub) : ''}</small></a>`).join('')}</div>
+    ${due ? `<p style="margin:6px 0">⏰ <a href="#tai-chinh">${due} quyết định trong Nhật ký đến hạn xem lại</a></p>` : ''}
+    ${vt.length ? `<h4>🚛 Vận tải cần chú ý</h4><ul>${vt.map(i => li(i)).join('')}</ul>` : ''}
+    ${pl.length ? `<h4>⚖️ Quy định mới</h4><ul>${pl.map(i => li(i)).join('')}</ul>` : ''}
+    ${tc.length ? `<h4>💻 Công nghệ</h4><ul>${tc.map(i => li(i, i.vung === 'tg' ? ' · EN' : '')).join('')}</ul>` : ''}
+    <p class="note" style="margin:8px 0 0">Tự tổng hợp từ dữ liệu trong app. Bấm từng ô để xem chi tiết.</p>`;
+}
 // ====== Pháp luật ======
 const PL_SRC = [
   ['vbpl', 'CSDL quốc gia (vbpl.vn)', 'vbpl.vn'],
@@ -1005,7 +1038,7 @@ if (sb) {
 loadData().then(d => {
   if (!d) { $('upd').textContent = 'Chưa có dữ liệu: bộ cập nhật trên GitHub chưa chạy lần nào.'; return; }
   D = d;
-  setTimeout(() => window.finRefresh?.(), 0);
+  setTimeout(() => { window.finRefresh?.(); renderBrief(); }, 0);
   $('upd').textContent = 'Cập nhật ' + new Date(d.updated).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
   const bad = Object.entries(d.status || {}).filter(([, v]) => v !== 'ok').map(([k]) => k);
   $('src-st').textContent = bad.length ? 'Lần cập nhật gần nhất chưa lấy được: ' + bad.join(', ') + ' (đang hiện số cũ).' : '';
@@ -1013,5 +1046,5 @@ loadData().then(d => {
   dataReady = true; tryInitOv();
 });
 // Cầu nối cho fin.js
-window.APP = { get D() { return D; }, get sb() { return sb; }, get user() { return user; }, $, esc, num, store, chart };
+window.APP = { brief: () => renderBrief(), get D() { return D; }, get sb() { return sb; }, get user() { return user; }, $, esc, num, store, chart };
 }
