@@ -68,12 +68,13 @@ article .foot{font:13px/1.5 Inter,system-ui,sans-serif;color:var(--mut);border-t
 .skel{height:14px;border-radius:7px;background:var(--chip);margin:12px 0;animation:pl 1.2s infinite alternate}
 @keyframes pl{to{opacity:.45}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.top .rf{min-height:34px;width:38px;padding:0;background:rgba(255,255,255,.16);color:#fff;font-size:17px;flex:none}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap">
-  <div class="top"><img src="icon-192.png" alt=""><div><h1>Đọc báo</h1><p id="upd">Đang tải…</p></div><span class="sp"></span><a class="back" href="../">← Đầu tư</a></div>
+  <div class="top"><img src="icon-192.png" alt=""><div><h1>Đọc báo</h1><p id="upd">Đang tải…</p></div><span class="sp"></span><button type="button" class="rf" id="rf" aria-label="Cập nhật tin mới" onclick="location.replace(location.pathname+'?r='+Date.now())">⟳</button><a class="back" href="../">← Đầu tư</a></div>
   <input id="q" type="search" placeholder="Tìm tin…" aria-label="Tìm tin">
   <div class="bar" id="cm" role="group" aria-label="Chuyên mục"></div>
  </div>

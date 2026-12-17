@@ -60,12 +60,13 @@ main{padding:14px 0 60px}
 .src summary{cursor:pointer;font-weight:600}
 mark{background:#ffd166;color:#1b2a6b;border-radius:3px;padding:0 2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.top .rf{min-height:34px;width:38px;padding:0;background:rgba(255,255,255,.16);color:#fff;font-size:17px;flex:none}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap">
-  <div class="top"><img src="icon-192.png" alt=""><div><h1>Tin CNTT</h1><p id="upd">Đang tải…</p></div><span class="sp"></span><a class="back" href="../">← Đầu tư</a></div>
+  <div class="top"><img src="icon-192.png" alt=""><div><h1>Tin CNTT</h1><p id="upd">Đang tải…</p></div><span class="sp"></span><button type="button" class="rf" id="rf" aria-label="Cập nhật tin mới" onclick="location.replace(location.pathname+'?r='+Date.now())">⟳</button><a class="back" href="../">← Đầu tư</a></div>
   <input id="q" type="search" placeholder="Tìm: AI, iPhone, bảo mật, Viettel…" aria-label="Tìm tin">
   <div class="bar" id="topics" role="group" aria-label="Chủ đề"></div>
  </div>

@@ -23,7 +23,7 @@ const FEEDS = [
   ['moi', 'Thanh Niên', 'https://thanhnien.vn/rss/home.rss'],
   ['kinhte', 'Thanh Niên', 'https://thanhnien.vn/rss/kinh-te.rss'],
   ['moi', 'Dân trí', 'https://dantri.com.vn/rss/home.rss'],
-  ['moi', 'VietNamNet', 'https://vietnamnet.vn/rss/tin-moi-nhat.rss'],
+  ['thoisu', 'VietNamNet', 'https://vietnamnet.vn/rss/thoi-su.rss'],
   ['kinhte', 'VietNamNet', 'https://vietnamnet.vn/rss/kinh-doanh.rss'],
 ];
 // Gán chuyên mục theo đường dẫn bài khi nguồn là "mới nhất"

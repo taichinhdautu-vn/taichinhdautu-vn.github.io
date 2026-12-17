@@ -416,17 +416,35 @@ function initGate() {
     } finally { $('g-go').disabled = false; }
   };
 }
+// Nút ⟳ Cập nhật: nhờ GitHub chạy bộ lấy dữ liệu ngay (nếu đã cài GH_TOKEN), chờ có số mới rồi tải lại app
+async function refreshAll() {
+  const b = $('w-rf'), up = $('upd'), before = D?.updated || '';
+  const reload = () => location.replace(location.pathname + '?r=' + Date.now() + location.hash);
+  b.disabled = true; b.textContent = '⟳ Đang cập nhật…';
+  let started = false;
+  if (sb && user) { try { const { data } = await sb.functions.invoke('refresh'); started = !!data?.ok; } catch {} }
+  if (!started) { reload(); return; }
+  up.textContent = 'Đang lấy giá và tin mới, khoảng 2–4 phút…';
+  const t0 = Date.now();
+  const poll = async () => {
+    try { const j = await (await fetch(`https://raw.githubusercontent.com/${REPO}/main/data/latest.json?t=${Date.now()}`, { cache: 'no-store' })).json(); if (j.updated && j.updated > before) { up.textContent = 'Đã có dữ liệu mới, đang tải lại…'; setTimeout(reload, 1500); return; } } catch {}
+    if (Date.now() - t0 > 6 * 60e3) { up.textContent = 'Chưa thấy dữ liệu mới, tải lại app.'; setTimeout(reload, 1500); return; }
+    up.textContent = `Đang lấy giá và tin mới… ${Math.round((Date.now() - t0) / 1000)} giây`; setTimeout(poll, 15000);
+  };
+  setTimeout(poll, 20000);
+}
 function renderAuth() {
   const a = $('auth'), w = $('who');
+  const rf = '<button class="ghost" id="w-rf" title="Lấy dữ liệu mới" aria-label="Cập nhật dữ liệu">⟳ Cập nhật</button>';
   if (!sb) { a.innerHTML = '<p class="note" style="margin:0">Đang lưu trong trình duyệt này.</p>'; w.innerHTML = ''; return; }
   if (user) {
-    w.innerHTML = `<span title="${esc(user.email)}">👤 ${esc(user.email.split('@')[0])}</span><button class="ghost" id="w-out">Đăng xuất</button>`;
+    w.innerHTML = rf + `<span title="${esc(user.email)}">👤 ${esc(user.email.split('@')[0])}</span><button class="ghost" id="w-out">Đăng xuất</button>`; $('w-rf').onclick = refreshAll;
     $('w-out').onclick = () => sb.auth.signOut();
     a.innerHTML = `<p class="note" style="margin:0">Đã đăng nhập <b>${esc(user.email)}</b> · sổ lưu trên mây, xem được ở mọi máy.</p>`;
     if (gMode !== 'reset') showGate(false);
     return;
   }
-  w.innerHTML = '<button id="w-in">Đăng nhập</button>'; $('w-in').onclick = () => { gateMode('in'); showGate(true); };
+  w.innerHTML = rf + '<button id="w-in">Đăng nhập</button>'; $('w-rf').onclick = refreshAll; $('w-in').onclick = () => { gateMode('in'); showGate(true); };
   a.innerHTML = '<div class="row" style="justify-content:space-between"><span class="note" style="margin:0">Chưa đăng nhập: sổ chỉ lưu trong trình duyệt này.</span><button class="sm" id="a-in">Đăng nhập / Đăng ký</button></div>';
   $('a-in').onclick = () => { gateMode('in'); showGate(true); };
 }

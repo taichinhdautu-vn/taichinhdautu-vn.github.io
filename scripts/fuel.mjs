@@ -26,8 +26,8 @@ const lines = html => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/s
   .split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
 // Tách HTML thành chuỗi: tiêu đề (h1–h4) và từng dòng bảng (ô nối bằng " | ")
 const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/\s+/g, ' ').trim();
-const tokens = html => [...html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').matchAll(/<h[1-4][^>]*>[\s\S]*?<\/h[1-4]>|<tr[\s\S]*?<\/tr>|<table\b|<\/table>/gi)]
-  .map(m => m[0].startsWith('<tr') ? { tr: [...m[0].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(c => strip(c[1])) } : m[0].startsWith('<h') ? { h: strip(m[0]) } : { t: m[0] });
+const tokens = html => [...html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').matchAll(/<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>|Ngày\s*\d{1,2}\/\d{1,2}\/20\d{2}|<tr[\s\S]*?<\/tr>|<table\b|<\/table>/gi)]
+  .map(m => /^Ngày/.test(m[0]) ? { h: m[0] } : m[0].startsWith('<tr') ? { tr: [...m[0].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(c => strip(c[1])) } : m[0].startsWith('<h') ? { h: strip(m[0]) } : { t: m[0] });
 const prices = s => (s.match(/\b\d{2}[.,]\d{3}\b/g) || []).map(x => +x.replace(/[.,]/, '')).filter(v => v > 8000 && v < 60000);
 const isoOf = s => { const m = s.match(/\b(\d{1,2})[/.-](\d{1,2})[/.-](20\d{2})\b/); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : null; };
 const match = row => PRODUCTS.find(([, , re]) => re.test(row));
@@ -59,7 +59,7 @@ try {
 // 2. Lịch sử các kỳ điều chỉnh (giá vùng 1): tiêu đề "Ngày dd/mm/yyyy" rồi bảng Giá cũ | Giá mới
 const hist = new Map((old.history || []).map(h => [h.d, h]));
 try {
-  const T = tokens(await text('https://giaxanghomnay.com/lich-su-gia-xang'));
+  const T = [...tokens(await text('https://giaxanghomnay.com/lich-su-gia-xang').catch(() => '')), ...tokens(await text('https://giaxanghomnay.com/').catch(() => ''))];
   let d = null, iNew = -1, iOld = -1, n = 0;
   for (const k of T) {
     if (k.h) { const dd = isoOf(k.h); if (dd) d = dd; continue; }
@@ -74,13 +74,17 @@ try {
   status['Lịch sử'] = 'ok · ' + hist.size + ' kỳ';
 } catch (e) { status['Lịch sử'] = 'lỗi: ' + (e.message || e); console.error(e); }
 
-// Giá hiện tại cũng là một mốc lịch sử
+// Giá hiện tại: chỉ thêm làm mốc mới khi khác kỳ gần nhất (ngày = hôm nay)
+const sig = h => PRODUCTS.map(([k]) => h[k] ?? '').join(',');
 if (current?.prices?.do05) {
-  const d = current.d || new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10), h = hist.get(d) || { d };
-  for (const [k, x] of Object.entries(current.prices)) h[k] ??= x.v1;
-  const prev = [...hist.values()].filter(x => x.d < d).sort((a, b) => a.d.localeCompare(b.d)).at(-1);
-  if (!prev || prev.do05 !== h.do05 || hist.has(d)) hist.set(d, h);
+  const cur = Object.fromEntries(Object.entries(current.prices).map(([k, x]) => [k, x.v1]));
+  const last = [...hist.values()].sort((a, b) => a.d.localeCompare(b.d)).at(-1);
+  const same = last && Object.entries(cur).every(([k, v]) => last[k] == null || last[k] === v);
+  if (!same) { const d = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10); hist.set(d, { d, ...cur }); }
+  if (last) current.d = same ? last.d : current.d;
 }
+// Bỏ các mốc trùng y hệt mốc trước (do lần chạy cũ thêm nhầm)
+{ let prev = null; for (const h of [...hist.values()].sort((a, b) => a.d.localeCompare(b.d))) { const same = prev && !h._cu && PRODUCTS.every(([k]) => h[k] == null || prev[k] == null || h[k] === prev[k]); if (same) hist.delete(h.d); else prev = h; } }
 const history = [...hist.values()].sort((a, b) => a.d.localeCompare(b.d)).slice(-400);
 await fs.mkdir(new URL('.', FILE), { recursive: true });
 await fs.writeFile(FILE, JSON.stringify({ updated: new Date().toISOString(), nguon: 'Giá bán lẻ Petrolimex, tổng hợp từ giaxanghomnay.com', status, current, history }, null, 1));
