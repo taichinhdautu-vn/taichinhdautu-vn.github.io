@@ -170,7 +170,7 @@ for (let i = 1; i <= 180 && filled < 40; i++) {
   const [y, m, dd] = d.split('-');
   const r = await tryRun('Lịch sử vàng ' + d, async () => {
     const t = (await text(`https://tygiausd.org/LichSuGiaVang?date=${dd}-${m}-${y}`)).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
-    const grab = label => { const k = t.indexOf(label); if (k < 0) return null; const nums = t.slice(k + label.length, k + label.length + 120).replace(/(\d)[-+][\d,]+/g, '$1 ').match(/\d{1,3}(?:,\d{3})+/g); return nums && nums.length >= 2 ? [n(nums[0]), n(nums[1])] : null; };
+    const grab = label => { const k = t.indexOf(label); if (k < 0) return null; const nums = t.slice(k + label.length, k + label.length + 120).trim().split(' ').map(s => (s.match(/^\d{1,3}(?:,\d{3})+/) || [])[0]).filter(Boolean); return nums && nums.length >= 2 ? [n(nums[0]), n(nums[1])] : null; };
     const bar = grab('SJC HCM 1-10L'), ring = grab('Vàng nhẫn 1c, 2c, 5c');
     return { bar, ring };
   });
