@@ -163,6 +163,14 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 
   <div id="o-plot"></div>
 
+  <div class="box" style="margin-top:18px">
+    <div class="bar" style="margin-bottom:6px"><h3 style="margin:0">Tin rao tổng hợp</h3><select id="l-sort" style="width:auto"><option value="sao">Xếp theo sao</option><option value="dg">Rẻ nhất theo m²</option><option value="moi">Mới nhất</option></select></div>
+    <p class="note" id="l-info" style="margin-top:0"></p>
+    <div class="seg" id="l-src"></div>
+    <div class="cards" id="l-list"></div>
+    <details style="margin-top:12px"><summary class="note" style="cursor:pointer">Cách chấm sao</summary><p class="note">Bắt đầu 3 sao, rồi cộng/trừ: rẻ hơn giá trung bình mỗi m² của các tin cùng đợt (+1 nếu rẻ hơn 15%, −1 nếu đắt hơn 15%); có sổ hoặc tin xác thực (+1); không có sổ (−2); mặt đường lớn (+0,5); chính chủ, không qua môi giới (+0,5); đăng trong 7 ngày (+0,5), quá 21 ngày (−1); có lưu ý cần kiểm tra (−0,5). Giữ trong khoảng 1–5 sao.</p></details>
+  </div>
+
   <div class="box" style="margin-top:18px"><h3>Tìm tin rao nhanh</h3>
     <div class="form">
       <div><label for="q-kv">Khu vực</label><input id="q-kv" value="Hải An, Hải Phòng"></div>

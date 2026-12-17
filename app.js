@@ -324,13 +324,56 @@ $('o-plot').addEventListener('submit', async e => {
 function qLinks() {
   const q = `${$('q-loai').value} ${$('q-kv').value} ${$('q-gia').value}`.replace(/[,;]+/g, ' ').replace(/\s+/g, ' ').trim();
   const fq = `${$('q-loai').value} ${$('q-kv').value}`.replace(/[,;]+/g, ' ').replace(/\s+/g, ' ').trim();
-  const L = [['Facebook (bài viết)', 'https://www.facebook.com/search/posts/?q=' + encodeURIComponent(q)], ['Facebook (nhóm)', 'https://www.facebook.com/search/groups/?q=' + encodeURIComponent(fq)], ['Facebook Marketplace', 'https://www.facebook.com/marketplace/search/?query=' + encodeURIComponent(fq)], ['Batdongsan (qua Google)', 'https://www.google.com/search?q=' + encodeURIComponent('site:batdongsan.com.vn ' + q)], ['Chợ Tốt', 'https://www.google.com/search?q=' + encodeURIComponent('site:nhatot.com ' + q)], ['Alonhadat', 'https://www.google.com/search?q=' + encodeURIComponent('site:alonhadat.com.vn ' + q)]];
+  const L = [['Facebook', 'https://www.facebook.com/search/top?q=' + encodeURIComponent(fq)], ['Facebook Marketplace', 'https://www.facebook.com/marketplace/108458769184495/search?query=' + encodeURIComponent(fq)], ['Bài Facebook (qua Google)', 'https://www.google.com/search?q=' + encodeURIComponent('site:facebook.com ' + q)], ['Batdongsan (qua Google)', 'https://www.google.com/search?q=' + encodeURIComponent('site:batdongsan.com.vn ' + q)], ['Chợ Tốt', 'https://www.google.com/search?q=' + encodeURIComponent('site:nhatot.com ' + q)], ['Alonhadat', 'https://www.google.com/search?q=' + encodeURIComponent('site:alonhadat.com.vn ' + q)]];
   $('q-links').innerHTML = L.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" style="padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600">${esc(t)}</a>`).join('');
   store.set('q', { kv: $('q-kv').value, loai: $('q-loai').value, gia: $('q-gia').value });
 }
 { const q = store.get('q', null); if (q) { $('q-kv').value = q.kv; $('q-loai').value = q.loai; $('q-gia').value = q.gia; } }
 for (const id of ['q-kv', 'q-loai', 'q-gia']) $(id).addEventListener('input', qLinks);
 qLinks();
+
+// ====== Tin rao tổng hợp ======
+let LT = null, lSrc = 'all';
+const SRC = { batdongsan: 'Batdongsan', nhatot: 'Chợ Tốt', muaban: 'Muaban', alonhadat: 'Alonhadat', facebook: 'Facebook' };
+function scoreTin(t, med) {
+  let s = 3; const why = [];
+  const dg = t.gia_ty && t.dt ? t.gia_ty * 1000 / t.dt : null;
+  if (dg && med) { const r = dg / med - 1; if (r < -0.15) { s += 1; why.push(`rẻ hơn mặt bằng ${num(-r * 100, 0)}%`); } else if (r > 0.15) { s -= 1; why.push(`đắt hơn mặt bằng ${num(r * 100, 0)}%`); } }
+  if (t.so === false) { s -= 2; why.push('không có sổ'); } else if (t.xac_thuc || t.so) { s += 1; why.push(t.xac_thuc ? 'tin xác thực, có sổ' : 'đã có sổ'); }
+  if (t.mat_duong) { s += 0.5; why.push('mặt đường'); }
+  if (t.chinh_chu) { s += 0.5; why.push('chính chủ'); }
+  const age = t.ngay ? (Date.now() - new Date(t.ngay + 'T12:00:00+07:00')) / 864e5 : null;
+  if (age != null) { if (age <= 7) { s += 0.5; why.push('mới đăng'); } else if (age > 21) { s -= 1; why.push(`đăng ${Math.round(age)} ngày trước`); } }
+  if (t.luu_y) s -= 0.5;
+  return { stars: Math.max(1, Math.min(5, Math.round(s))), why, dg };
+}
+function renderListings() {
+  if (!LT) return;
+  const tin = LT.tin || [];
+  const dgs = tin.filter(t => t.so !== false && t.gia_ty && t.dt).map(t => t.gia_ty * 1000 / t.dt).sort((a, b) => a - b);
+  const med = dgs.length ? dgs[dgs.length >> 1] : null;
+  const srcs = [...new Set(tin.map(t => t.src))];
+  $('l-src').innerHTML = [['all', 'Tất cả (' + tin.length + ')'], ...srcs.map(s => [s, (SRC[s] || s) + ' (' + tin.filter(t => t.src === s).length + ')'])].map(([k, l]) => `<button data-s="${esc(k)}" aria-pressed="${k === lSrc}">${esc(l)}</button>`).join('');
+  $('l-info').textContent = `${LT.tieu_chi || ''} · tổng hợp lúc ${new Date(LT.updated).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })} · giá trung bình ${num(med, 1)} tr/m².`;
+  let rows = tin.filter(t => lSrc === 'all' || t.src === lSrc).map(t => ({ t, ...scoreTin(t, med) }));
+  const so = $('l-sort').value;
+  rows.sort(so === 'dg' ? (a, b) => (a.dg ?? 1e9) - (b.dg ?? 1e9) : so === 'moi' ? (a, b) => String(b.t.ngay).localeCompare(String(a.t.ngay)) : (a, b) => b.stars - a.stars || (a.dg ?? 1e9) - (b.dg ?? 1e9));
+  $('l-list').innerHTML = rows.map(({ t, stars, why, dg }, i) => `<div class="lst"><div style="color:#d9a31c;font-size:20px;letter-spacing:2px" aria-label="${stars} sao">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(5 - stars)}</span></div>
+    <h4>${esc(t.tieu_de)}</h4><div class="p">${num(t.gia_ty)} tỷ</div>
+    <div class="m">${num(t.dt, 1)} m² · ${num(dg, 1)} tr/m² · ${esc(t.phuong)} · ${esc(SRC[t.src] || t.src)} · ${esc(dmy(t.ngay))}</div>
+    <div style="font-size:14px">${esc(why.join(' · '))}</div>
+    ${t.luu_y ? `<div style="font-size:14px"><span class="down">!</span> ${esc(t.luu_y)}</div>` : ''}
+    <div class="row" style="margin-top:auto">${/^https:\/\//.test(t.url || '') ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">Xem tin gốc</a>` : ''}<button class="ghost sm" data-track="${i}">Theo dõi giá</button></div></div>`).join('') || '<div class="empty">Không có tin.</div>';
+  $('l-list').onclick = async e => {
+    const b = e.target.closest('[data-track]'); if (!b) return; const { t } = rows[+b.dataset.track];
+    const p = { ten: t.tieu_de, dia_chi: `${t.phuong}, Hải An, Hải Phòng`, lat: null, lng: null, dt: t.dt, loai: 'Đất nền / thổ cư', obs: [{ d: t.ngay || today10(), gia_ty: t.gia_ty, don_gia: null, nguon: 'Tin ' + (SRC[t.src] || t.src) }] };
+    try { const g = await geocode(p.dia_chi); if (g) { p.lat = g.lat; p.lng = g.lng; } } catch {}
+    plots.push(p); await savePlot(p); renderPlots(); b.textContent = 'Đã thêm vào sổ'; b.disabled = true;
+  };
+}
+$('l-src').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { lSrc = b.dataset.s; renderListings(); } });
+$('l-sort').addEventListener('change', renderListings);
+fetch(`https://raw.githubusercontent.com/${REPO}/main/data/listings.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : fetch('data/listings.json').then(r => r.json())).then(j => { LT = j; renderListings(); }).catch(() => { $('l-info').textContent = 'Chưa có tin tổng hợp.'; });
 
 // ====== Khởi động ======
 route();
