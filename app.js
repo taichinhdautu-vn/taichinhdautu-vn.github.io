@@ -10,7 +10,7 @@ const SUPABASE_KEY = 'sb_publishable_T00BX_VCDF5hzlcH3ywL0A_exENhjPZ';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const num = (v, d = 2) => v == null || isNaN(v) ? '—' : Number(v).toLocaleString('vi-VN', { maximumFractionDigits: d });
-const pct = v => v == null || isNaN(v) ? '<span class="mut">—</span>' : `<span class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '▲ +' : '▼ '}${num(v)}%</span>`;
+const pct = v => v == null || isNaN(v) ? '<span class="mut">—</span>' : Math.abs(v) < 0.005 ? '<span class="mut">= 0%</span>' : `<span class="${v > 0 ? 'up' : 'down'}">${v > 0 ? '▲ +' : '▼ '}${num(v)}%</span>`;
 const sgn = (v, u = '') => v == null || isNaN(v) ? '' : `<span class="${v >= 0 ? 'up' : 'down'}">${v >= 0 ? '+' : ''}${num(v)}${u}</span>`;
 const dmy = d => { const [y, m, dd] = String(d).split('-'); return dd && m ? `${dd}/${m}` : String(d); };
 const today10 = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
@@ -688,7 +688,7 @@ function renderTicker() {
     ['Bạc TG', num(w.silver, 2) + ' $', w.silverPct, '#vang-bac'],
     ['USD/VND', num(w.usdvnd, 0), null, '#tong-quan'],
   ];
-  $('tick').innerHTML = items.map(([t, v, c, href]) => `<a href="${href}"><span style="opacity:.8">${esc(t)}</span><b>${esc(v)}</b>${c == null ? '<span>&nbsp;</span>' : `<span class="${c >= 0 ? 'u' : 'd'}">${c >= 0 ? '▲' : '▼'} ${num(Math.abs(c), 2)}%</span>`}</a>`).join('');
+  $('tick').innerHTML = items.map(([t, v, c, href]) => `<a href="${href}"><span style="opacity:.8">${esc(t)}</span><b>${esc(v)}</b>${c == null ? '<span>&nbsp;</span>' : Math.abs(c) < 0.005 ? '<span style="opacity:.7">= 0%</span>' : `<span class="${c > 0 ? 'u' : 'd'}">${c > 0 ? '▲' : '▼'} ${num(Math.abs(c), 2)}%</span>`}</a>`).join('');
   fixHeader();
 }
 route(); fixHeader();

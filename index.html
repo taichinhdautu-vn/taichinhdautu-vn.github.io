@@ -146,7 +146,7 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
       <li>Vàng SJC được đánh giá thêm theo mức chênh với giá thế giới: chênh càng cao so với bình thường thì rủi ro giảm càng lớn.</li></ul></details>
   </div>
   <div class="box"><h3>So sánh mức tăng giảm (%, mốc 0 = đầu kỳ)</h3><svg class="chart" id="o-chart" style="height:280px"></svg><div class="row note" id="o-legend"></div></div>
-  <div class="box"><h3>Bảng giá từng ngày</h3><div class="scroll" id="o-table"></div><p class="note">Giá vàng SJC trong nước bắt đầu ghi từ 17/12/2026. Chứng khoán chỉ có ngày giao dịch; ngày nghỉ lấy giá phiên trước.</p></div>
+  <div class="box"><h3>Bảng giá từng ngày</h3><div class="scroll" id="o-table"></div><p class="note">Giá vàng SJC lấy theo ngày từ trang lịch sử giá công khai, vài ngày lẻ có thể thiếu. Chứng khoán chỉ có ngày giao dịch; ngày nghỉ lấy giá phiên trước.</p></div>
 </section>
 
 <section class="tab" id="t-vang-bac">
@@ -270,11 +270,11 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
   <div class="box" style="margin-top:18px"><h3>Gợi ý ngành hàng để tìm</h3><p class="note" style="margin-top:-6px">Bấm để thêm vào danh sách, rồi dùng các nút tìm nhanh.</p><div class="row" id="k-goiy"></div></div>
 </section>
 
-<p class="note" style="border-top:1px solid var(--line);padding-top:14px">Giá tự cập nhật khoảng 30 phút một lần trong giờ hành chính, từ SJC, DOJI, PNJ, Bảo Tín Minh Châu, Yahoo Finance, VNDirect, CoinGecko, Binance. Tín hiệu là chỉ báo kỹ thuật tính tự động, chỉ để tham khảo, không phải khuyến nghị mua bán. <span id="src-st"></span></p>
+<p class="note" style="border-top:1px solid var(--line);padding-top:14px">Giá tự cập nhật khoảng 30 phút một lần trong giờ hành chính, từ PNJ, trang lịch sử giá vàng tygiausd.org, Yahoo Finance, VNDirect, CoinGecko, Binance, alternative.me. Tín hiệu là chỉ báo kỹ thuật tính tự động, chỉ để tham khảo, không phải khuyến nghị mua bán. <span id="src-st"></span></p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>
