@@ -137,6 +137,21 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 #gate .links button{background:none;border:0;color:var(--acc);padding:0;min-height:auto;text-decoration:underline;cursor:pointer;font-size:14px}
 #gate .status{min-height:20px;margin:10px 0 0}
 #who{display:flex;align-items:center;gap:8px;font-size:13px}#who button{min-height:30px;padding:0 10px;font-size:13px}
+.f-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px}.f-tabs::-webkit-scrollbar{display:none}
+.f-tabs button{flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px}
+.f-tabs button[aria-selected=true]{background:var(--acc);color:var(--btnink);border-color:transparent}
+.f-hero{background:linear-gradient(140deg,light-dark(#eaf6ef,#10231f),light-dark(#f7fbf8,#0f1b19));border:1px solid var(--line);border-radius:18px;padding:16px}
+.f-big{font:800 clamp(28px,6vw,40px)/1.15 "Inter Tight",sans-serif;margin:2px 0 4px}
+.f-dn{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+.f-leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14px;min-width:220px}.f-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.f-list{list-style:none;margin:0;padding:0}.f-list li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.f-list li:last-child{border:0}
+.f-ic{font-size:22px;width:30px;text-align:center;flex:none}
+.f-acts{display:flex;flex-direction:column;gap:6px}
+.f-due{background:light-dark(#fff6e0,#2a2310);border-radius:10px;padding:10px 8px!important}
+.f-kq{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin-top:8px}.f-kq input{flex:1;min-width:160px}
+.f-qs{border:0;padding:0;margin:0 0 12px}.f-qs legend{font-weight:600;margin-bottom:4px}.f-qs label{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:15px}
+.f-goal{padding:10px 12px;border-radius:12px;margin-bottom:10px}.f-goal.ok{background:light-dark(#e3f6ea,#123222)}.f-goal.no{background:light-dark(#fff1e0,#33240f)}
+.f-empty{text-align:center;padding:28px 16px}
 </style>
 </head>
 <body>
@@ -159,6 +174,7 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
   <div class="sh"><b>Chức năng</b><button type="button" id="side-x" aria-label="Thu gọn menu">«</button></div>
   <nav id="nav">
     <a href="#tong-quan" title="Tổng quan"><span class="ic" aria-hidden="true">📊</span><span class="tx">Tổng quan</span></a>
+    <a href="#tai-chinh" title="Tài chính"><span class="ic" aria-hidden="true">💰</span><span class="tx">Tài chính</span></a>
     <a href="#vang-bac" title="Vàng bạc"><span class="ic" aria-hidden="true">🥇</span><span class="tx">Vàng bạc</span></a>
     <a href="#chung-khoan" title="Chứng khoán"><span class="ic" aria-hidden="true">📈</span><span class="tx">Chứng khoán</span></a>
     <a href="#tien-ao" title="Tiền ảo"><span class="ic" aria-hidden="true">🪙</span><span class="tx">Tiền ảo</span></a>
@@ -203,6 +219,8 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
   <div class="box"><h3>So sánh mức tăng giảm (%, mốc 0 = đầu kỳ)</h3><svg class="chart" id="o-chart" style="height:280px"></svg><div class="row note" id="o-legend"></div></div>
   <div class="box"><h3>Bảng giá từng ngày</h3><div class="scroll" id="o-table"></div><p class="note">Giá vàng SJC lấy theo ngày từ trang lịch sử giá công khai, vài ngày lẻ có thể thiếu. Chứng khoán chỉ có ngày giao dịch; ngày nghỉ lấy giá phiên trước.</p></div>
 </section>
+
+<section class="tab" id="t-tai-chinh"></section>
 
 <section class="tab" id="t-vang-bac">
   <div class="bar"><h2>Vàng bạc</h2></div>
@@ -367,6 +385,7 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=27"></script>
+<script src="app.js?v=28"></script>
+<script src="fin.js?v=1"></script>
 </body>
 </html>

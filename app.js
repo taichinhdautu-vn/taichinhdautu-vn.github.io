@@ -83,7 +83,7 @@ function segPick(el, attr, fn) {
 }
 
 // ====== Điều hướng ======
-const tabs = ['tong-quan', 'vang-bac', 'chung-khoan', 'tien-ao', 'bds', 'xu-huong', 'kinh-doanh', 'van-tai', 'phap-luat'];
+const tabs = ['tong-quan', 'tai-chinh', 'vang-bac', 'chung-khoan', 'tien-ao', 'bds', 'xu-huong', 'kinh-doanh', 'van-tai', 'phap-luat'];
 function route() {
   const hk = location.hash.slice(1).split('&')[0]; // Google tìm kiếm có thể gắn thêm &gsc... vào sau
   const k = tabs.includes(hk) ? hk : 'tong-quan';
@@ -91,6 +91,7 @@ function route() {
   for (const a of $('nav').querySelectorAll('a')) a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   for (const s of charts.keys()) draw(s);
   if (k === 'bds') initMap();
+  if (k === 'tai-chinh') window.finRefresh?.();
 }
 addEventListener('hashchange', route);
 
@@ -853,12 +854,13 @@ function renderTicker() {
 route(); fixHeader();
 initGate(); renderAuth(); loadPlots(); loadItems(); loadDocs();
 if (sb) {
-  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); loadDocs(); sessionReady = true; tryInitOv(); if (!user) showGate(true); });
-  sb.auth.onAuthStateChange((_e, s) => { if (_e === 'PASSWORD_RECOVERY') { gateMode('reset'); showGate(true); } if (_e === 'SIGNED_OUT') { gateMode('in'); showGate(true); } const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); loadDocs(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
+  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); loadDocs(); window.finReload?.(); sessionReady = true; tryInitOv(); if (!user) showGate(true); });
+  sb.auth.onAuthStateChange((_e, s) => { if (_e === 'PASSWORD_RECOVERY') { gateMode('reset'); showGate(true); } if (_e === 'SIGNED_OUT') { gateMode('in'); showGate(true); } const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); loadDocs(); window.finReload?.(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
 }
 loadData().then(d => {
   if (!d) { $('upd').textContent = 'Chưa có dữ liệu: bộ cập nhật trên GitHub chưa chạy lần nào.'; return; }
   D = d;
+  setTimeout(() => window.finRefresh?.(), 0);
   $('upd').textContent = 'Cập nhật ' + new Date(d.updated).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
   const bad = Object.entries(d.status || {}).filter(([, v]) => v !== 'ok').map(([k]) => k);
   $('src-st').textContent = bad.length ? 'Lần cập nhật gần nhất chưa lấy được: ' + bad.join(', ') + ' (đang hiện số cũ).' : '';
