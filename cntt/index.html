@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tin CNTT</title>
+<meta name="theme-color" content="#1b2a6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tin CNTT">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f7fc,#0b1020);--card:light-dark(#fff,#121a33);--ink:light-dark(#121833,#e7ecff);--mut:light-dark(#5d6688,#9aa5cc);--line:light-dark(#e1e6f3,#232d52);--acc:light-dark(#2b44c4,#7fe3ff);--hd:#1b2a6b;--chip:light-dark(#eef1fb,#1a2446)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:36px;padding:0 14px;background:var(--chip);color:var(--ink);font-weight:600;font-size:14px}
+button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#0b1020)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+header{background:linear-gradient(150deg,#1b2a6b 0%,#24399a 60%,#2b44c4 100%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 14px rgba(0,0,0,.2)}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px}
+.top{display:flex;align-items:center;gap:12px}
+.top img{width:38px;height:38px;border-radius:10px}
+h1{margin:0;font-size:24px;letter-spacing:-.3px}
+#upd{margin:0;font-size:13px;color:#c9d4ff}
+.top .sp{flex:1}
+.top a.back{color:#c9d4ff;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 12px;white-space:nowrap}
+#q{width:100%;margin-top:12px;border:0;border-radius:12px;padding:11px 14px;font:inherit;background:rgba(255,255,255,.95);color:#121833}
+.bar{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.bar button{flex:none}
+header .bar button{background:rgba(255,255,255,.14);color:#fff}
+header .bar button[aria-pressed=true]{background:#ffd166;color:#1b2a6b}
+main{padding:14px 0 60px}
+.hot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+.hot h2{font-size:15px;margin:0 0 8px;color:var(--mut);font-weight:700}
+.hot .tags{display:flex;flex-wrap:wrap;gap:6px}
+.hot .tags button{min-height:32px;font-size:13px}
+.hot .tags b{font-weight:800;color:var(--acc);margin-left:4px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:6px}
+.row .seg{display:flex;gap:6px}
+#count{font-size:13px;color:var(--mut)}
+.day{font-size:13px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin:18px 2px 8px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.it.new{border-left:4px solid #ffd166}
+.it h3{margin:0;font-size:17px;line-height:1.35;font-weight:650}
+.it h3 a{text-decoration:none}
+.it h3 a:visited,.it.read h3 a{color:var(--mut)}
+.it p{margin:6px 0 0;font-size:14px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--mut)}
+.tag{background:var(--chip);border-radius:999px;padding:2px 9px;font-weight:600;color:var(--ink)}
+.tg{background:light-dark(#fff3d1,#3a2f10)}
+.acts{margin-left:auto;display:flex;gap:6px}
+.acts button,.acts a{min-height:32px;padding:0 10px;font-size:13px;display:inline-flex;align-items:center;text-decoration:none;border-radius:999px;background:var(--chip);font-weight:600}
+.acts button[aria-pressed=true]{background:#ffd166;color:#1b2a6b}
+#more{display:block;margin:16px auto 0;min-height:44px;padding:0 24px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.src{font-size:12px;color:var(--mut);margin-top:24px;line-height:1.6}
+.src summary{cursor:pointer;font-weight:600}
+mark{background:#ffd166;color:#1b2a6b;border-radius:3px;padding:0 2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><img src="icon-192.png" alt=""><div><h1>Tin CNTT</h1><p id="upd">Đang tải…</p></div><span class="sp"></span><a class="back" href="../">← Đầu tư</a></div>
+  <input id="q" type="search" placeholder="Tìm: AI, iPhone, bảo mật, Viettel…" aria-label="Tìm tin">
+  <div class="bar" id="topics" role="group" aria-label="Chủ đề"></div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hot" aria-labelledby="hot-h"><h2 id="hot-h">🔥 Đang được nhắc nhiều (48 giờ)</h2><div class="tags" id="hot"></div></section>
+ <div class="row"><div class="seg" id="vung" role="group" aria-label="Khu vực"></div><span id="count"></span></div>
+ <div id="list" aria-live="polite"></div>
+ <button id="more" hidden>Xem thêm</button>
+ <details class="src"><summary>Nguồn tin</summary><div id="src"></div><p>App chỉ hiện tiêu đề, tóm tắt ngắn và dẫn link về bài gốc. Tin tự cập nhật khoảng 30 phút một lần trong giờ hành chính.</p></details>
+</main>
+<script>
+const REPO = 'xetaihaidang-boop/tt-dautu';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const TOPICS = [['all', 'Tất cả'], ['ai', '🤖 AI'], ['baomat', '🛡️ Bảo mật'], ['chip', '🔲 Chip & phần cứng'], ['dienthoai', '📱 Điện thoại & thiết bị'], ['phanmem', '💻 Phần mềm & lập trình'], ['kinhdoanh', '💼 Kinh doanh công nghệ'], ['vienthong', '📡 Viễn thông'], ['saved', '★ Đã lưu']];
+const TNAME = Object.fromEntries(TOPICS);
+const VUNG = [['all', 'Tất cả'], ['vn', '🇻🇳 Việt Nam'], ['tg', '🌍 Thế giới']];
+const NAMES = ['OpenAI', 'ChatGPT', 'Google', 'Gemini', 'Apple', 'iPhone', 'Microsoft', 'Copilot', 'Nvidia', 'Meta', 'Samsung', 'Anthropic', 'Claude', 'Amazon', 'Tesla', 'Elon Musk', 'xAI', 'DeepSeek', 'TikTok', 'Huawei', 'Xiaomi', 'Intel', 'AMD', 'TSMC', 'Qualcomm', 'Starlink', 'Viettel', 'FPT', 'VNPT', 'MobiFone', 'Zalo', 'MoMo', 'Shopee', 'Grab', 'Windows', 'Android', 'Linux', 'GitHub', 'Bitcoin', '5G', 'bán dẫn', 'lừa đảo', 'ransomware', 'robot', 'xe điện', 'trung tâm dữ liệu', 'data center'];
+let DATA = null, topic = 'all', vung = 'all', shown = 40;
+let saved = store.get('cn_saved', []), read = new Set(store.get('cn_read', []));
+const lastVisit = store.get('cn_last', 0);
+store.set('cn_last', Date.now());
+const savedKey = new Set(saved.map(s => s.link));
+
+const ago = t => { if (!t) return ''; const m = (Date.now() - new Date(t)) / 6e4; return m < 1 ? 'vừa xong' : m < 60 ? Math.round(m) + ' phút trước' : m < 1440 ? Math.round(m / 60) + ' giờ trước' : Math.round(m / 1440) + ' ngày trước'; };
+const dayLabel = t => {
+  if (!t) return 'Không rõ ngày';
+  const d = new Date(t), now = new Date(), k = x => x.toLocaleDateString('vi-VN');
+  if (k(d) === k(now)) return 'Hôm nay';
+  if (k(d) === k(new Date(now - 864e5))) return 'Hôm qua';
+  return d.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit' });
+};
+const tsOf = i => i.t || i.first;
+const safe = u => /^https?:\/\//.test(u) ? u : '#';
+const hl = (s, q) => { const e = esc(s); if (!q) return e; const i = e.toLowerCase().indexOf(esc(q).toLowerCase()); return i < 0 ? e : e.slice(0, i) + '<mark>' + e.slice(i, i + esc(q).length) + '</mark>' + e.slice(i + esc(q).length); };
+
+function seg(el, list, cur, fn) {
+  el.innerHTML = list.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${esc(t)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; fn(b.dataset.k); for (const x of el.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); };
+}
+seg($('topics'), TOPICS, topic, k => { topic = k; shown = 40; render(); scrollTo({ top: 0 }); });
+seg($('vung'), VUNG, vung, k => { vung = k; shown = 40; render(); });
+
+function pool() {
+  if (topic === 'saved') return saved.slice();
+  return (DATA?.items || []).filter(i => (vung === 'all' || i.vung === vung) && (topic === 'all' || (i.chude || []).includes(topic)));
+}
+function render() {
+  const q = $('q').value.trim(), ql = q.toLowerCase();
+  const all = pool().filter(i => !ql || (i.title + ' ' + (i.mo || '') + ' ' + (i.bao || i.src)).toLowerCase().includes(ql));
+  $('count').textContent = all.length + ' tin';
+  if (!all.length) { $('list').innerHTML = `<p class="empty">${topic === 'saved' ? 'Chưa lưu tin nào. Bấm ☆ ở một tin để lưu đọc sau.' : 'Không có tin khớp.'}</p>`; $('more').hidden = true; return; }
+  let html = '', lastDay = '';
+  for (const i of all.slice(0, shown)) {
+    const d = dayLabel(tsOf(i));
+    if (d !== lastDay) { html += `<h2 class="day">${esc(d)}</h2>`; lastDay = d; }
+    const isNew = lastVisit && Date.parse(i.first || 0) > lastVisit, sv = savedKey.has(i.link);
+    const tags = (i.chude || []).slice(0, 2).map(c => `<span class="tag">${esc(TNAME[c] || c)}</span>`).join('');
+    const tr = i.vung === 'tg' ? `<a href="https://translate.google.com/translate?sl=auto&tl=vi&u=${encodeURIComponent(i.link)}" target="_blank" rel="noopener" aria-label="Đọc bản dịch tiếng Việt">Dịch</a>` : '';
+    html += `<article class="it${isNew ? ' new' : ''}${read.has(i.link) ? ' read' : ''}">
+      <h3><a href="${esc(safe(i.link))}" target="_blank" rel="noopener" data-read="${esc(i.link)}">${hl(i.title, q)}</a></h3>
+      ${i.mo ? `<p>${hl(i.mo, q)}</p>` : ''}
+      <div class="meta">${i.vung === 'tg' ? '<span class="tag tg">EN</span>' : ''}${tags}<span>${esc(i.bao || i.src)} · ${esc(ago(tsOf(i)))}</span>
+        <span class="acts">${tr}<button type="button" data-save="${esc(i.link)}" aria-pressed="${sv}" aria-label="${sv ? 'Bỏ lưu' : 'Lưu đọc sau'}">${sv ? '★' : '☆'}</button><button type="button" data-share="${esc(i.link)}" aria-label="Chia sẻ">↗</button></span></div>
+    </article>`;
+  }
+  $('list').innerHTML = html;
+  $('more').hidden = all.length <= shown;
+}
+function renderHot() {
+  const cut = Date.now() - 48 * 3600e3, items = (DATA?.items || []).filter(i => Date.parse(tsOf(i)) > cut);
+  const cnt = NAMES.map(n => [n, items.filter(i => new RegExp('(^|[^\\p{L}])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^\\p{L}])', 'iu').test(i.title)).length]).filter(([, c]) => c >= 2).sort((a, b) => b[1] - a[1]).slice(0, 14);
+  $('hot').innerHTML = cnt.map(([n, c]) => `<button type="button" data-q="${esc(n)}">${esc(n)}<b>${c}</b></button>`).join('') || '<span style="color:var(--mut);font-size:14px">Chưa đủ tin để tính.</span>';
+}
+$('hot').onclick = e => { const b = e.target.closest('[data-q]'); if (b) { $('q').value = b.dataset.q; shown = 40; render(); } };
+$('q').addEventListener('input', () => { shown = 40; render(); });
+$('more').onclick = () => { shown += 40; render(); };
+$('list').addEventListener('click', async e => {
+  const r = e.target.closest('[data-read]');
+  if (r) { read.add(r.dataset.read); store.set('cn_read', [...read].slice(-600)); r.closest('.it').classList.add('read'); return; }
+  const s = e.target.closest('[data-save]');
+  if (s) {
+    const link = s.dataset.save;
+    if (savedKey.has(link)) { saved = saved.filter(x => x.link !== link); savedKey.delete(link); }
+    else { const it = (DATA?.items || []).find(x => x.link === link); if (it) { saved.unshift(it); savedKey.add(link); } }
+    store.set('cn_saved', saved.slice(0, 300)); render(); return;
+  }
+  const sh = e.target.closest('[data-share]');
+  if (sh) {
+    const it = [...(DATA?.items || []), ...saved].find(x => x.link === sh.dataset.share);
+    try { if (navigator.share) await navigator.share({ title: it?.title, url: sh.dataset.share }); else { await navigator.clipboard.writeText(sh.dataset.share); sh.textContent = '✓'; } } catch {}
+  }
+});
+
+(async () => {
+  for (const u of [`https://raw.githubusercontent.com/${REPO}/main/data/tech.json?t=${Date.now()}`, `../data/tech.json?t=${Date.now()}`]) {
+    try { const r = await fetch(u, { cache: 'no-store' }); if (r.ok) { DATA = await r.json(); break; } } catch {}
+  }
+  if (!DATA) { $('upd').textContent = 'Chưa có dữ liệu: bộ cập nhật chưa chạy.'; $('list').innerHTML = '<p class="empty">Chưa có tin. Thử lại sau vài phút.</p>'; return; }
+  const nNew = lastVisit ? DATA.items.filter(i => Date.parse(i.first || 0) > lastVisit).length : 0;
+  $('upd').textContent = `Cập nhật ${ago(DATA.updated)} · ${DATA.items.length} tin${nNew ? ` · ${nNew} tin mới từ lần trước` : ''}`;
+  $('src').innerHTML = '<ul>' + Object.entries(DATA.status || {}).map(([k, v]) => `<li>${esc(k)}: ${esc(v)}</li>`).join('') + '</ul>';
+  renderHot(); render();
+})();
+</script>
+</body>
+</html>
