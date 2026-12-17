@@ -265,13 +265,13 @@ $('ag-go').onclick = async () => {
   agCtx = ctxFor(it); const b = $('ag-go'); b.disabled = true; const t0 = Date.now();
   const tick = setInterval(() => $('ag-st').textContent = `4 agent đang phân tích ${cSel}… ${Math.round((Date.now() - t0) / 1000)} giây`, 1000);
   try {
-    const r = await agCall({ sym: cSel, mode: 'analyze', context: agCtx }); const d = r.data;
+    const rp = REPORT?.ma?.[cSel]; const r = await agCall({ sym: cSel, mode: 'analyze', context: agCtx, report: rp ? [rp.tom_tat, ...(rp.theo_doi || [])].join(' ') : '' }); const d = r.data;
     $('ag-st').textContent = '';
     if (!d) { $('ag-out').innerHTML = `<p style="white-space:pre-wrap">${esc(r.text)}</p>`; }
     else {
       const k = d.ky_thuat || {}, c = d.co_ban || {}, x = d.rui_ro || {}, t = d.tong_hop || {};
       const card = (ten, body) => `<div style="border-top:1px solid var(--line);padding:10px 0"><b>${ten}</b><div style="font-size:15px;margin-top:4px">${body}</div></div>`;
-      $('ag-out').innerHTML = `<div style="padding:10px;border-radius:10px;background:var(--card);margin-bottom:6px"><small class="mut">Agent tổng hợp</small><div style="font:700 22px/1.2 'Inter Tight',sans-serif" class="${/tích cực/i.test(t.xu_huong) ? 'up' : /tiêu cực/i.test(t.xu_huong) ? 'down' : ''}">${esc(t.xu_huong || '—')}</div>${t.vung_gia ? `<small>Vùng giá: ${esc(t.vung_gia)}</small>` : ''}${r.search === false ? '<br><small class="mut">Lần này chưa tìm được tin mới trên Google (gói miễn phí giới hạn), chỉ phân tích theo số liệu giá.</small>' : ''}</div>` +
+      $('ag-out').innerHTML = `<div style="padding:10px;border-radius:10px;background:var(--card);margin-bottom:6px"><small class="mut">Agent tổng hợp</small><div style="font:700 22px/1.2 'Inter Tight',sans-serif" class="${/tích cực/i.test(t.xu_huong) ? 'up' : /tiêu cực/i.test(t.xu_huong) ? 'down' : ''}">${esc(t.xu_huong || '—')}</div>${t.vung_gia ? `<small>Vùng giá: ${esc(t.vung_gia)}</small>` : ''}${REPORT?.ma?.[cSel] ? '<br><small class="mut">Có dùng tin tức từ báo cáo sáng.</small>' : '<br><small class="mut">Chưa có tin tức mới cho mã này: agent phân tích theo số liệu giá và hiểu biết chung; báo cáo sáng sẽ bổ sung tin.</small>'}</div>` +
         card(`Agent kỹ thuật ${DIEM(k.diem)}`, esc(k.nhan_dinh)) + card(`Agent tin tức và cơ bản ${DIEM(c.diem)}`, esc(c.nhan_dinh)) +
         card('Agent rủi ro', esc(x.nhan_dinh) + `<div class="note" style="margin-top:4px">Hỗ trợ ${num(x.vung_ho_tro)} · Kháng cự ${num(x.vung_khang_cu)} · Mức cảnh báo ${num(x.muc_canh_bao)}</div>`) +
         card('Kịch bản', `<span class="up">Tăng:</span> ${esc(t.kich_ban_tang)}<br><span class="down">Giảm:</span> ${esc(t.kich_ban_giam)}${(t.theo_doi || []).length ? `<ul class="pts">${t.theo_doi.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}`) +
