@@ -34,7 +34,8 @@ let current = old.current || null;
 
 // 1. Giá hiện tại (vùng 1, vùng 2)
 try {
-  const L = lines(await text('https://giaxanghomnay.com/')), cur = {};
+  const H0 = await text('https://giaxanghomnay.com/'), L = lines(H0), cur = {};
+  status._len = H0.length; status._mau = L.filter(l => /DO|RON|vùng/i.test(l)).slice(0, 6).join(' ## ').slice(0, 600) || L.slice(0, 15).join(' ## ').slice(0, 600);
   let when = null;
   for (const row of L) {
     if (!when && /c(ậ|a)p nh(ậ|a)t|hi(ệ|e)u l(ự|u)c|(á|a)p d(ụ|u)ng/i.test(row)) when = isoOf(row) || when;
