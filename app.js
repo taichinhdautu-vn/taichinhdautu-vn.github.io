@@ -85,7 +85,8 @@ function segPick(el, attr, fn) {
 // ====== Điều hướng ======
 const tabs = ['tong-quan', 'vang-bac', 'chung-khoan', 'tien-ao', 'bds', 'xu-huong', 'kinh-doanh'];
 function route() {
-  const k = tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tong-quan';
+  const hk = location.hash.slice(1).split('&')[0]; // Google tìm kiếm có thể gắn thêm &gsc... vào sau
+  const k = tabs.includes(hk) ? hk : 'tong-quan';
   for (const t of tabs) $('t-' + t).classList.toggle('on', t === k);
   for (const a of $('nav').querySelectorAll('a')) a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   for (const s of charts.keys()) draw(s);
