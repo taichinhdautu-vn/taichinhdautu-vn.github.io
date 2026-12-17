@@ -536,6 +536,24 @@ $('o-plot').addEventListener('submit', async e => {
 });
 
 // Tìm nhanh
+function priceRange() {
+  const s = String($('q-gia')?.value || '').replace(/,/g, '.').toLowerCase();
+  const n = (s.match(/\d+(\.\d+)?/g) || []).map(Number); if (!n.length) return null;
+  const k = /triệu|tr\b/.test(s) && !/tỷ|ty/.test(s) ? 1e-3 : 1;
+  return n.length >= 2 ? [Math.min(n[0], n[1]) * k, Math.max(n[0], n[1]) * k] : /dưới|<|tối đa/.test(s) ? [0, n[0] * k] : /trên|>|từ/.test(s) ? [n[0] * k, 1e9] : [n[0] * k * 0.85, n[0] * k * 1.15];
+}
+let qTimer = null;
+async function qSearch() {
+  const q = `${$('q-loai').value} ${$('q-kv').value} ${$('q-gia').value}`.replace(/[,;]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const box = $('q-res');
+  if (!box.querySelector('#cse-bds')) box.innerHTML = '<p class="note" id="q-st"></p><div id="cse-bds"></div>';
+  $('q-st').textContent = 'Kết quả cho “' + q + '” trên Batdongsan, Chợ Tốt, Nhà Tốt, Muaban, Facebook (mới nhất lên đầu nếu chọn “Sắp xếp theo ngày”):';
+  if (!CSE_CX) return;
+  await loadCSE(); const g = window.google?.search?.cse?.element; if (!g) { $('q-st').textContent = 'Không tải được công cụ tìm kiếm.'; return; }
+  if (!g.getElement('bds')) g.render({ div: 'cse-bds', tag: 'searchresults-only', gname: 'bds', attributes: { linkTarget: '_blank', enableOrderBy: true } });
+  g.getElement('bds').execute(q);
+}
+$('q-form').addEventListener('submit', e => { e.preventDefault(); qSearch(); });
 function qLinks() {
   const q = `${$('q-loai').value} ${$('q-kv').value} ${$('q-gia').value}`.replace(/[,;]+/g, ' ').replace(/\s+/g, ' ').trim();
   const fq = `${$('q-loai').value} ${$('q-kv').value}`.replace(/[,;]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -544,7 +562,7 @@ function qLinks() {
   store.set('q', { kv: $('q-kv').value, loai: $('q-loai').value, gia: $('q-gia').value });
 }
 { const q = store.get('q', null); if (q) { $('q-kv').value = q.kv; $('q-loai').value = q.loai; $('q-gia').value = q.gia; } }
-for (const id of ['q-kv', 'q-loai', 'q-gia']) $(id).addEventListener('input', qLinks);
+for (const id of ['q-kv', 'q-loai', 'q-gia']) $(id).addEventListener('input', () => { qLinks(); renderListings(); clearTimeout(qTimer); if ($('q-res').innerHTML) qTimer = setTimeout(qSearch, 900); });
 qLinks();
 
 // ====== Tin rao tổng hợp ======
@@ -570,7 +588,9 @@ function renderListings() {
   const srcs = [...new Set(tin.map(t => t.src))];
   $('l-src').innerHTML = [['all', 'Tất cả (' + tin.length + ')'], ...srcs.map(s => [s, (SRC[s] || s) + ' (' + tin.filter(t => t.src === s).length + ')'])].map(([k, l]) => `<button data-s="${esc(k)}" aria-pressed="${k === lSrc}">${esc(l)}</button>`).join('');
   $('l-info').textContent = `${LT.tieu_chi || ''} · tổng hợp lúc ${new Date(LT.updated).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })} · giá trung bình ${num(med, 1)} tr/m².`;
-  let rows = tin.filter(t => lSrc === 'all' || t.src === lSrc).map(t => ({ t, ...scoreTin(t, med) }));
+  const gr = priceRange();
+  let rows = tin.filter(t => (lSrc === 'all' || t.src === lSrc) && (!gr || (t.gia_ty >= gr[0] && t.gia_ty <= gr[1]))).map(t => ({ t, ...scoreTin(t, med) }));
+  $('l-info').textContent += gr ? ` Đang lọc giá ${num(gr[0])}–${num(gr[1])} tỷ: ${rows.length}/${tin.length} tin.` : '';
   const so = $('l-sort').value;
   rows.sort(so === 'dg' ? (a, b) => (a.dg ?? 1e9) - (b.dg ?? 1e9) : so === 'moi' ? (a, b) => String(b.t.ngay).localeCompare(String(a.t.ngay)) : (a, b) => b.stars - a.stars || (a.dg ?? 1e9) - (b.dg ?? 1e9));
   $('l-list').innerHTML = rows.map(({ t, stars, why, dg }, i) => `<div class="lst"><div style="color:#d9a31c;font-size:20px;letter-spacing:2px" aria-label="${stars} sao">${'★'.repeat(stars)}<span style="opacity:.25">${'★'.repeat(5 - stars)}</span></div>
