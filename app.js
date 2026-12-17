@@ -927,7 +927,7 @@ function renderFuel() {
 $('fu-tiles').onclick = e => { const t = e.target.closest('[data-fu]'); if (t) { fuP = t.dataset.fu; store.set('fu_p', fuP); renderFuel(); } };
 fetch(`https://raw.githubusercontent.com/${REPO}/main/data/fuel.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
   .then(j => j || fetch('data/fuel.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null))
-  .then(j => { if (j) { FUEL = j; renderFuel(); renderBrief(); } else $('fu-info').textContent = 'Chưa có dữ liệu giá dầu: bộ cập nhật chưa chạy.'; });
+  .then(j => { if (j) { FUEL = j; renderFuel(); window.extraRefresh?.(); renderBrief(); } else $('fu-info').textContent = 'Chưa có dữ liệu giá dầu: bộ cập nhật chưa chạy.'; });
 
 
 // ====== Bản tin hôm nay (đầu trang Tổng quan) ======
@@ -962,6 +962,7 @@ function renderBrief() {
     ${vt.length ? `<h4>🚛 Vận tải cần chú ý</h4><ul>${vt.map(i => li(i)).join('')}</ul>` : ''}
     ${pl.length ? `<h4>⚖️ Quy định mới</h4><ul>${pl.map(i => li(i)).join('')}</ul>` : ''}
     ${tc.length ? `<h4>💻 Công nghệ</h4><ul>${tc.map(i => li(i, i.vung === 'tg' ? ' · EN' : '')).join('')}</ul>` : ''}
+    ${window.extraBrief?.() || ''}
     <p class="note" style="margin:8px 0 0">Tự tổng hợp từ dữ liệu trong app. Bấm từng ô để xem chi tiết.</p>`;
 }
 // ====== Pháp luật ======
@@ -1165,13 +1166,13 @@ function renderTicker() {
 route(); fixHeader();
 initGate(); renderAuth(); loadPlots(); loadItems(); loadDocs();
 if (sb) {
-  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); loadDocs(); window.finReload?.(); loadWatch(); sessionReady = true; tryInitOv(); if (!user) showGate(true); });
-  sb.auth.onAuthStateChange((_e, s) => { if (_e === 'PASSWORD_RECOVERY') { gateMode('reset'); showGate(true); } if (_e === 'SIGNED_OUT') { gateMode('in'); showGate(true); } const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); loadDocs(); window.finReload?.(); loadWatch(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
+  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); loadDocs(); window.finReload?.(); window.extraReload?.(); loadWatch(); sessionReady = true; tryInitOv(); if (!user) showGate(true); });
+  sb.auth.onAuthStateChange((_e, s) => { if (_e === 'PASSWORD_RECOVERY') { gateMode('reset'); showGate(true); } if (_e === 'SIGNED_OUT') { gateMode('in'); showGate(true); } const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); loadDocs(); window.finReload?.(); window.extraReload?.(); loadWatch(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
 }
 loadData().then(d => {
   if (!d) { $('upd').textContent = 'Chưa có dữ liệu: bộ cập nhật trên GitHub chưa chạy lần nào.'; return; }
   D = d;
-  setTimeout(() => { window.finRefresh?.(); renderBrief(); }, 0);
+  setTimeout(() => { window.finRefresh?.(); window.extraRefresh?.(); renderBrief(); }, 0);
   $('upd').textContent = 'Cập nhật ' + new Date(d.updated).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
   const bad = Object.entries(d.status || {}).filter(([, v]) => v !== 'ok').map(([k]) => k);
   $('src-st').textContent = bad.length ? 'Lần cập nhật gần nhất chưa lấy được: ' + bad.join(', ') + ' (đang hiện số cũ).' : '';
@@ -1248,5 +1249,5 @@ $('vc-sug').onclick = e => { const b = e.target.closest('button'); if (b) askVoi
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('vc').hidden) closeVoice(); });
 
 // Cầu nối cho fin.js
-window.APP = { brief: () => renderBrief(), get D() { return D; }, get sb() { return sb; }, get user() { return user; }, $, esc, num, store, chart };
+window.APP = { brief: () => renderBrief(), get FUEL() { return FUEL; }, get D() { return D; }, get sb() { return sb; }, get user() { return user; }, $, esc, num, store, chart };
 }

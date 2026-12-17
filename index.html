@@ -164,7 +164,7 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 .br-g small{color:var(--mut);display:block}.br-g b{font-size:18px}
 .br h4{margin:12px 0 4px;font-size:15px}.br ul{margin:0;padding-left:18px}.br li{margin:3px 0;font-size:15px}.br li a{color:inherit}
 </style>
-<link rel="stylesheet" href="skin.css?v=5">
+<link rel="stylesheet" href="skin.css?v=6">
 </head>
 <body>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="g-h">
@@ -227,6 +227,8 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
   <div class="hello"><div><span class="note" id="hello-d"></span><br><b id="hello-n">Xin chào</b></div><button type="button" id="mic" class="ghost" aria-label="Hỏi bằng giọng nói" title="Hỏi bằng giọng nói">🎙️</button></div>
   <div class="qk"><a href="#vang-bac"><i>🥇</i>Vàng bạc</a><a href="#chung-khoan"><i>📈</i>Chứng khoán</a><a href="#tien-ao"><i>🪙</i>Tiền ảo</a><a href="#bds"><i>🏡</i>Nhà đất</a><a href="#tai-chinh"><i>💼</i>Tài sản</a><a href="#van-tai"><i>🚛</i>Vận tải</a><a href="#phap-luat"><i>⚖️</i>Pháp luật</a><a href="docbao/"><i>📰</i>Đọc báo</a><a href="cntt/"><i>💻</i>Tin CNTT</a><a href="#xu-huong"><i>🔥</i>Xu hướng</a></div>
   <div class="box br" id="brief" aria-live="polite"><div class="row" style="justify-content:space-between"><h3 style="margin:0">☀️ Bản tin hôm nay</h3><span class="note" id="br-d"></span></div><div id="br-body"><div class="skel" style="height:80px"></div></div></div>
+  <div class="box" id="cb-box"><div class="row" style="justify-content:space-between"><h3 style="margin:0">🔔 Cảnh báo giá</h3><button class="ghost sm" id="cb-add">+ Cảnh báo</button></div><div id="cb-list" style="margin-top:8px"></div>
+   <form id="cb-f" class="form" hidden style="margin-top:10px"><div><label for="cb-ts">Tài sản</label><select id="cb-ts"></select></div><div><label for="cb-dk">Khi giá</label><select id="cb-dk"><option value="duoi">xuống dưới</option><option value="tren">lên trên</option></select></div><div><label for="cb-ng">Ngưỡng <span id="cb-u"></span></label><input id="cb-ng" type="number" step="any" inputmode="decimal" required></div><div class="wide row"><button type="submit">Lưu</button><button type="button" class="ghost" id="cb-cancel">Hủy</button></div></form></div>
   <div class="ai" id="ai-card" aria-live="polite">
     <div class="row" style="justify-content:space-between"><h3>Nhận định AI hôm nay</h3><div class="row"><button class="sm" id="ov-go">Phân tích lại</button></div></div>
     <div id="ov-out"><div class="skel" style="width:90%"></div><div class="skel" style="width:75%"></div><div class="skel" style="width:60%"></div></div>
@@ -427,6 +429,11 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
    <p class="note">Tìm trên các cơ sở dữ liệu văn bản: Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), Cổng thông tin Chính phủ, Thư viện Pháp luật. Luôn kiểm tra văn bản <b>còn hiệu lực</b> và đã bị sửa đổi chưa trước khi áp dụng.</p></form>
   <p class="note"><a href="#phap-luat" onclick="setTimeout(()=>document.getElementById('d-box').scrollIntoView({behavior:'smooth'}),50)">📌 Xem mục đã lưu</a></p>
   <div class="box"><h3>Văn bản mới & quy định sắp có hiệu lực</h3><p class="note" id="pl-info" style="margin-top:-6px"></p><ul class="sig" id="pl-news"></ul></div>
+  <div class="box" id="lich-box"><div class="row" style="justify-content:space-between"><h3 style="margin:0">📅 Lịch hạn nộp & nhắc việc</h3><button class="ghost sm" id="lv-add">+ Nhắc việc</button></div>
+   <div class="row" style="margin:8px 0"><span class="note">Công ty khai thuế GTGT theo</span><div class="seg" id="lv-ky" style="margin:0"><button type="button" class="sm" data-k="thang">Tháng</button><button type="button" class="sm" data-k="quy">Quý</button></div></div>
+   <form id="lv-f" class="form" hidden><div class="wide"><label for="lv-t">Việc cần nhớ</label><input id="lv-t" placeholder="Đăng kiểm xe 15H-…, gia hạn bảo hiểm, hạn hợp đồng thuê kho…" required></div><div><label for="lv-d">Ngày</label><input id="lv-d" type="date" required></div><div><label for="lv-r">Lặp lại</label><select id="lv-r"><option value="">Không</option><option value="m">Hằng tháng</option><option value="q">Hằng quý</option><option value="6m">6 tháng</option><option value="y">Hằng năm</option></select></div><div class="wide row"><button type="submit">Lưu</button><button type="button" class="ghost" id="lv-cancel">Hủy</button></div></form>
+   <ul class="sig" id="lv-list" style="margin-top:6px"></ul>
+   <p class="note">Hạn thuế theo quy định chung (rơi vào ngày nghỉ thì lùi sang ngày làm việc kế tiếp; app tự lùi thứ Bảy, Chủ nhật nhưng chưa tính ngày lễ). Kế toán nên đối chiếu lịch của cơ quan thuế.</p></div>
   <h3>Danh mục luật theo lĩnh vực</h3>
   <p class="note" style="margin-top:-6px">Bấm tên để tìm bản mới nhất. Danh mục chỉ là tên lĩnh vực; số hiệu và năm ban hành thay đổi theo từng lần sửa đổi nên app không ghi cố định.</p>
   <div class="cards" id="pl-cat" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"></div>
@@ -450,7 +457,8 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=39"></script>
+<script src="app.js?v=41"></script>
 <script src="fin.js?v=4"></script>
+<script src="extra.js?v=1"></script>
 </body>
 </html>

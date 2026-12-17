@@ -94,3 +94,6 @@ html[data-theme=light] #gate{background:radial-gradient(120% 80% at 50% 0%,#ffe9
 @keyframes vcp{0%{box-shadow:0 0 0 0 rgba(245,166,35,.55)}100%{box-shadow:0 0 0 22px rgba(245,166,35,0)}}
 .vc-q{font-weight:600;margin-top:8px}.vc-a{white-space:pre-wrap;margin-top:8px;line-height:1.55;font-size:17px}
 #mic{min-height:44px;width:48px;font-size:20px;padding:0}
+/* cảnh báo giá */
+.cb-it{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.cb-it.on{background:var(--glow);border-radius:12px;padding:8px 10px;border:1px solid var(--acc)}
