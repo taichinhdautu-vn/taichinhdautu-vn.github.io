@@ -130,6 +130,46 @@ function renderOverview() {
 }
 segPick($('o-range'), 'r', r => { oRange = +r; renderOverview(); });
 
+function zone(series) {
+  const s = series.filter(p => p.c != null), c = s.map(p => p.c); if (c.length < 25) return null;
+  const last = c.at(-1), hi = Math.max(...c), lo = Math.min(...c), pos = hi > lo ? (last - lo) / (hi - lo) * 100 : 50;
+  const m20 = sma(c, 20).at(-1), m50 = c.length >= 50 ? sma(c, 50).at(-1) : null, r = rsi(c);
+  const trend = m50 == null ? (last >= m20 ? 1 : -1) : last >= m20 && last >= m50 ? 1 : last < m20 && last < m50 ? -1 : 0;
+  const z = pos < 30 ? 'thấp' : pos > 70 ? 'cao' : 'giữa';
+  let note;
+  if (z === 'thấp' && trend === -1) note = 'Giá rẻ so với giai đoạn nhưng vẫn đang giảm, chưa thấy dấu hiệu tạo đáy.';
+  else if (z === 'thấp' && trend >= 0) note = 'Giá ở vùng thấp và đã ngừng giảm: vùng giá hấp dẫn hơn bình thường, cần xác nhận thêm.';
+  else if (z === 'giữa' && trend === 1) note = 'Giá ở giữa và đang đi lên: xu hướng thuận, giá chưa quá cao.';
+  else if (z === 'giữa' && trend === -1) note = 'Giá ở giữa và đang đi xuống: nên chờ giá ổn định.';
+  else if (z === 'giữa') note = 'Giá ở giữa, đi ngang: chưa có tín hiệu rõ.';
+  else if (trend === 1) note = 'Giá ở vùng cao và vẫn tăng: xu hướng mạnh nhưng mua lúc này rủi ro điều chỉnh lớn hơn.';
+  else note = 'Giá ở vùng cao và đã chững hoặc giảm: rủi ro điều chỉnh cao.';
+  if (r != null && r > 70) note += ' RSI quá mua.'; if (r != null && r < 30) note += ' RSI quá bán, dễ có nhịp hồi.';
+  return { last, pos, trend, r, z, note, from: s[0].d, n: c.length };
+}
+function renderZones() {
+  const rows = [];
+  const add = (ten, series, unit, d = 2) => { const z = zone(series); if (z) rows.push({ ten, unit, d, ...z }); };
+  const w = D.world || {};
+  add('Vàng thế giới', w.goldSeries || [], 'USD/oz', 1);
+  const gh = (D.goldHistory || []).filter(p => p.barSell);
+  add('Vàng SJC miếng', gh.map(p => ({ d: p.d, c: p.barSell })), 'tr/lượng', 1);
+  add('Bạc thế giới', w.silverSeries || [], 'USD/oz', 2);
+  for (const i of (D.indices || []).filter(i => i.sym === 'VNINDEX')) add('VN-Index', i.series, 'điểm', 1);
+  for (const s of D.stocks || []) add(s.sym, s.series, 'nghìn đ', 2);
+  for (const c of (D.coins || []).slice(0, 3)) add(c.ma, c.series, 'USD', c.price < 10 ? 3 : 0);
+  // mức chênh SJC so với thế giới
+  const prem = gh.filter(p => p.world).map(p => p.barSell - p.world);
+  let premNote = '';
+  if (prem.length > 3) { const avg = prem.slice(0, -1).reduce((a, b) => a + b, 0) / (prem.length - 1); premNote = ` Chênh với thế giới ${num(prem.at(-1), 1)} tr/lượng, ${prem.at(-1) > avg * 1.1 ? 'cao hơn' : prem.at(-1) < avg * 0.9 ? 'thấp hơn' : 'gần bằng'} mức bình thường (${num(avg, 1)}).`; }
+  else if (gh.length && w.goldVnd) premNote = ` SJC đang cao hơn thế giới ${num(gh.at(-1).barSell - w.goldVnd, 1)} tr/lượng (${num((gh.at(-1).barSell / w.goldVnd - 1) * 100, 0)}%).`;
+  const tr = t => t === 1 ? '<span class="up">Đang lên</span>' : t === -1 ? '<span class="down">Đang xuống</span>' : '<span class="mut">Đi ngang</span>';
+  const zc = z => z === 'thấp' ? '#0a8a4a' : z === 'cao' ? '#ff6f59' : '#d9a31c';
+  $('z-table').innerHTML = `<thead><tr><th>Tài sản</th><th class="n">Giá</th><th>Vị trí giá trong giai đoạn</th><th>Xu hướng</th><th class="n">RSI</th><th>Đánh giá</th></tr></thead><tbody>${rows.map(x => `<tr><td><b>${esc(x.ten)}</b><br><small class="mut">từ ${esc(dmy(x.from))}</small></td><td class="n">${num(x.last, x.d)}<br><small class="mut">${esc(x.unit)}</small></td>
+  <td style="min-width:150px"><div style="position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,#0a8a4a33,#d9a31c33,#ff6f5933);margin:6px 0"><div style="position:absolute;left:calc(${x.pos.toFixed(0)}% - 6px);top:-3px;width:12px;height:16px;border-radius:4px;background:${zc(x.z)}"></div></div><small>Vùng ${esc(x.z)} · ${num(x.pos, 0)}%</small></td>
+  <td>${tr(x.trend)}</td><td class="n">${num(x.r, 0)}</td><td style="font-size:14px">${esc(x.note + (x.ten === 'Vàng SJC miếng' ? premNote : ''))}</td></tr>`).join('')}</tbody>`;
+}
+
 // ---- Vàng ----
 let vWhich = 'bar';
 function renderVang() {
@@ -598,6 +638,6 @@ loadData().then(d => {
   $('upd').textContent = 'Cập nhật lúc ' + new Date(d.updated).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
   const bad = Object.entries(d.status || {}).filter(([, v]) => v !== 'ok').map(([k]) => k);
   $('src-st').textContent = bad.length ? 'Lần cập nhật gần nhất chưa lấy được: ' + bad.join(', ') + ' (đang hiện số cũ).' : '';
-  for (const f of [renderOverview, renderVang, renderCK, renderCoin]) { try { f(); } catch (e) { console.error(e); } }
+  for (const f of [renderOverview, renderZones, renderVang, renderCK, renderCoin]) { try { f(); } catch (e) { console.error(e); } }
 });
 }
