@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đọc báo</title>
+<meta name="theme-color" content="#7a1f1f">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Đọc báo">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf7f2,#121010);--card:light-dark(#fff,#1c1918);--ink:light-dark(#1d1a18,#ece6df);--mut:light-dark(#6f6760,#a99f95);--line:light-dark(#ece4da,#2c2725);--acc:light-dark(#7a1f1f,#f0a37a);--chip:light-dark(#f1e9df,#26211f)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;min-height:36px;padding:0 14px;background:var(--chip);color:var(--ink);font-weight:600;font-size:14px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f0a37a;outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{background:#7a1f1f;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 0 10px;position:sticky;top:0;z-index:10;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:34px;height:34px;border-radius:9px}
+h1{margin:0;font-size:22px;font-family:Georgia,"Times New Roman",serif;letter-spacing:-.2px}
+#upd{margin:0;font-size:12.5px;color:#f5d6c6}
+.sp{flex:1}
+.top a.back{color:#f5d6c6;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 11px;white-space:nowrap}
+#q{width:100%;margin-top:10px;border:0;border-radius:12px;padding:10px 14px;font:inherit;background:rgba(255,255,255,.95);color:#1d1a18}
+.bar{display:flex;gap:7px;overflow-x:auto;padding:10px 0 0;scrollbar-width:none}
+.bar::-webkit-scrollbar{display:none}
+.bar button{flex:none}
+header .bar button{background:rgba(255,255,255,.14);color:#fff}
+header .bar button[aria-pressed=true]{background:#fff;color:#7a1f1f}
+.src{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}.src::-webkit-scrollbar{display:none}
+.src button{flex:none;min-height:32px;font-size:13px}.src button[aria-pressed=true]{background:var(--acc);color:light-dark(#fff,#121010)}
+main{padding:6px 0 60px}
+#login{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:14px}
+.lead{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:12px 0;text-decoration:none;cursor:pointer}
+.lead img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--chip)}
+.lead div{padding:12px 14px}
+.lead h2{margin:0 0 6px;font:700 21px/1.3 Georgia,"Times New Roman",serif}
+.it{display:flex;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer;text-decoration:none}
+.it img{width:112px;height:76px;object-fit:cover;border-radius:10px;flex:none;background:var(--chip)}
+.it h3{margin:0;font:650 16.5px/1.35 Georgia,"Times New Roman",serif}
+.it.read h3,.lead.read h2{color:var(--mut)}
+.meta{font-size:12.5px;color:var(--mut);margin-top:5px}
+.sapo{font-size:14px;color:var(--mut);margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#more{display:block;margin:16px auto 0;min-height:44px;padding:0 24px}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+/* Chế độ đọc */
+#rd{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+#rd[hidden]{display:none}
+.rbar{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:2}
+.rbar .sp{flex:1;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+article{max-width:680px;margin:0 auto;padding:18px 18px 80px;font-size:var(--fs,19px);line-height:1.65;font-family:Georgia,"Times New Roman",serif}
+article h1{font-size:1.45em;line-height:1.25;margin:0 0 10px;font-family:inherit;color:var(--ink)}
+article .ameta{font:13px/1.4 Inter,system-ui,sans-serif;color:var(--mut);margin-bottom:14px}
+article .asapo{font-weight:700;margin:0 0 14px}
+article p{margin:0 0 1em}
+article h2,article h3{font-size:1.1em;margin:1.2em 0 .5em}
+article figure{margin:1em -18px}
+article figure img{width:100%;display:block;background:var(--chip)}
+article figcaption{font:13px/1.45 Inter,system-ui,sans-serif;color:var(--mut);padding:6px 18px 0}
+article blockquote{margin:1em 0;padding:4px 0 4px 14px;border-left:3px solid var(--acc);color:var(--mut)}
+article table{width:100%;border-collapse:collapse;font:14px/1.4 Inter,system-ui,sans-serif;margin:1em 0}article td{border:1px solid var(--line);padding:6px}
+article .foot{font:13px/1.5 Inter,system-ui,sans-serif;color:var(--mut);border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
+.skel{height:14px;border-radius:7px;background:var(--chip);margin:12px 0;animation:pl 1.2s infinite alternate}
+@keyframes pl{to{opacity:.45}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><img src="icon-192.png" alt=""><div><h1>Đọc báo</h1><p id="upd">Đang tải…</p></div><span class="sp"></span><a class="back" href="../">← Đầu tư</a></div>
+  <input id="q" type="search" placeholder="Tìm tin…" aria-label="Tìm tin">
+  <div class="bar" id="cm" role="group" aria-label="Chuyên mục"></div>
+ </div>
+</header>
+<main class="wrap">
+ <div id="login" hidden></div>
+ <div class="src" id="srcs" role="group" aria-label="Báo"></div>
+ <div id="list" aria-live="polite"></div>
+ <button id="more" hidden>Xem thêm</button>
+</main>
+<div id="rd" hidden role="dialog" aria-modal="true" aria-label="Đọc bài">
+ <div class="rbar"><button type="button" id="rd-x" aria-label="Quay lại danh sách">← Tin</button><span class="sp" id="rd-src"></span><button type="button" id="rd-m" aria-label="Chữ nhỏ hơn">A−</button><button type="button" id="rd-p" aria-label="Chữ lớn hơn">A+</button></div>
+ <article id="rd-a"></article>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+'use strict';
+const REPO = 'xetaihaidang-boop/tt-dautu';
+const SUPABASE_URL = 'https://ksxstxsbfjehmuzaoixw.supabase.co', SUPABASE_KEY = 'sb_publishable_R0rpqgyslcHWj59xseMLdQ_mYRuJbLT';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const CM = [['all', 'Mới nhất'], ['thoisu', 'Thời sự'], ['kinhte', 'Kinh tế'], ['thegioi', 'Thế giới'], ['phapluat', 'Pháp luật'], ['congnghe', 'Công nghệ'], ['oto', 'Ô tô – xe'], ['suckhoe', 'Sức khỏe'], ['thethao', 'Thể thao'], ['giaitri', 'Giải trí']];
+const safe = u => /^https:\/\//.test(u || '') ? u : '';
+const ago = t => { if (!t) return ''; const m = (Date.now() - new Date(t)) / 6e4; return m < 1 ? 'vừa xong' : m < 60 ? Math.round(m) + ' phút trước' : m < 1440 ? Math.round(m / 60) + ' giờ trước' : Math.round(m / 1440) + ' ngày trước'; };
+let DATA = null, cm = 'all', bao = 'all', shown = 30, user = null;
+const read = new Set(store.get('db_read', []));
+let fs = store.get('db_fs', 19);
+const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+function seg(el, list, cur, fn) {
+  el.innerHTML = list.map(([k, t]) => `<button type="button" data-k="${esc(k)}" aria-pressed="${k === cur}">${esc(t)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; fn(b.dataset.k); for (const x of el.querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); };
+}
+seg($('cm'), CM, cm, k => { cm = k; shown = 30; render(); scrollTo({ top: 0 }); });
+
+function render() {
+  if (!DATA) return;
+  const q = $('q').value.trim().toLowerCase();
+  const its = DATA.items.filter(i => (cm === 'all' || i.cm === cm) && (bao === 'all' || i.bao === bao) && (!q || (i.title + ' ' + (i.sapo || '')).toLowerCase().includes(q)));
+  if (!its.length) { $('list').innerHTML = '<p class="empty">Không có tin khớp.</p>'; $('more').hidden = true; return; }
+  const [first, ...rest] = its.slice(0, shown);
+  const card = i => `<a class="it${read.has(i.link) ? ' read' : ''}" href="#doc" data-l="${esc(i.link)}">${safe(i.img) ? `<img src="${esc(i.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<div><h3>${esc(i.title)}</h3><div class="meta">${esc(i.bao)} · ${esc(ago(i.t))}</div></div></a>`;
+  $('list').innerHTML = `<a class="lead${read.has(first.link) ? ' read' : ''}" href="#doc" data-l="${esc(first.link)}">${safe(first.img) ? `<img src="${esc(first.img)}" alt="" referrerpolicy="no-referrer">` : ''}<div><h2>${esc(first.title)}</h2>${first.sapo ? `<p class="sapo">${esc(first.sapo)}</p>` : ''}<div class="meta">${esc(first.bao)} · ${esc(ago(first.t))}</div></div></a>` + rest.map(card).join('');
+  $('more').hidden = its.length <= shown;
+}
+$('q').addEventListener('input', () => { shown = 30; render(); });
+$('more').onclick = () => { shown += 30; render(); };
+
+// ---------- Chế độ đọc ----------
+const cache = new Map();
+function para(b) {
+  if (b.k === 'img') return safe(b.src) ? `<figure><img src="${esc(b.src)}" alt="${esc(b.cap || '')}" loading="lazy" referrerpolicy="no-referrer">${b.cap ? `<figcaption>${esc(b.cap)}</figcaption>` : ''}</figure>` : '';
+  if (b.k === 'h') return `<h2>${esc(b.t)}</h2>`;
+  if (b.k === 'q') return `<blockquote>${esc(b.t)}</blockquote>`;
+  if (b.k === 'li') return `<p>• ${esc(b.t)}</p>`;
+  if (b.k === 'table') return `<table>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+  return `<p>${esc(b.t)}</p>`;
+}
+async function openDoc(link, push = true) {
+  const i = DATA.items.find(x => x.link === link) || { link, title: '', bao: '' };
+  read.add(link); store.set('db_read', [...read].slice(-800));
+  $('rd').hidden = false; document.body.style.overflow = 'hidden'; $('rd').scrollTop = 0;
+  if (push) history.pushState({ doc: link }, '', '#doc');
+  $('rd-src').textContent = i.bao;
+  const a = $('rd-a'); a.style.setProperty('--fs', fs + 'px');
+  const head = `<h1>${esc(i.title)}</h1><div class="ameta">${esc(i.bao)} · ${esc(ago(i.t))}</div>`;
+  const foot = (txt) => `<div class="foot">${txt}<br>Nguồn: <b>${esc(i.bao)}</b> — <a href="${esc(safe(link))}" target="_blank" rel="noopener">bài gốc</a></div>`;
+  if (!user) { a.innerHTML = head + (i.sapo ? `<p class="asapo">${esc(i.sapo)}</p>` : '') + foot('Đăng nhập ở app Đầu tư để đọc toàn bài ngay tại đây.'); return; }
+  a.innerHTML = head + '<div class="skel"></div>'.repeat(6);
+  try {
+    let d = cache.get(link);
+    if (!d) { const { data, error } = await sb.functions.invoke('reader', { body: { url: link } }); if (error) { let m = error.message; try { m = (await error.context.json()).error || m; } catch {} throw new Error(m); } d = data; cache.set(link, d); }
+    if ($('rd').hidden) return;
+    a.innerHTML = `<h1>${esc(d.title || i.title)}</h1><div class="ameta">${esc(i.bao)}${d.author ? ' · ' + esc(d.author) : ''} · ${esc(d.time ? new Date(d.time).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : ago(i.t))}</div>`
+      + (d.sapo ? `<p class="asapo">${esc(d.sapo)}</p>` : '') + d.blocks.map(para).join('') + foot('Bản đọc gọn, chỉ để anh đọc riêng; không lưu lại.');
+  } catch (e) {
+    a.innerHTML = head + (i.sapo ? `<p class="asapo">${esc(i.sapo)}</p>` : '') + `<p style="color:var(--mut)">Chưa mở được bản đọc gọn: ${esc(e.message)}</p>` + foot('');
+  }
+}
+function closeDoc() { $('rd').hidden = true; document.body.style.overflow = ''; render(); }
+$('list').addEventListener('click', e => { const c = e.target.closest('[data-l]'); if (!c) return; e.preventDefault(); openDoc(c.dataset.l); });
+$('rd-x').onclick = () => history.state?.doc ? history.back() : closeDoc();
+addEventListener('popstate', () => { if (!$('rd').hidden) closeDoc(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('rd').hidden) $('rd-x').click(); });
+const setFs = d => { fs = Math.min(28, Math.max(15, fs + d)); store.set('db_fs', fs); $('rd-a').style.setProperty('--fs', fs + 'px'); };
+$('rd-m').onclick = () => setFs(-1); $('rd-p').onclick = () => setFs(1);
+
+// ---------- Đăng nhập (dùng chung tài khoản với app Đầu tư) ----------
+function showLogin() { const l = $('login'); l.hidden = !!user; if (!user) l.innerHTML = 'Chưa đăng nhập: chỉ xem được tiêu đề và tóm tắt. <a href="../">Đăng nhập ở app Đầu tư</a> rồi quay lại để đọc toàn bài ngay trong trang này.'; }
+if (sb) { sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; showLogin(); }); sb.auth.onAuthStateChange((_e, s) => { user = s?.user || null; showLogin(); }); } else showLogin();
+
+(async () => {
+  for (const u of [`https://raw.githubusercontent.com/${REPO}/main/data/docbao.json?t=${Date.now()}`, `../data/docbao.json?t=${Date.now()}`]) {
+    try { const r = await fetch(u, { cache: 'no-store' }); if (r.ok) { DATA = await r.json(); break; } } catch {}
+  }
+  if (!DATA) { $('upd').textContent = 'Chưa có dữ liệu: bộ cập nhật chưa chạy.'; $('list').innerHTML = '<p class="empty">Chưa có tin. Thử lại sau vài phút.</p>'; return; }
+  $('upd').textContent = `Cập nhật ${ago(DATA.updated)} · ${DATA.items.length} tin`;
+  const baos = [...new Set(DATA.items.map(i => i.bao))];
+  seg($('srcs'), [['all', 'Tất cả báo'], ...baos.map(b => [b, b])], bao, k => { bao = k; shown = 30; render(); });
+  render();
+  if (location.hash === '#doc') history.replaceState(null, '', location.pathname);
+})();
+</script>
+</body>
+</html>

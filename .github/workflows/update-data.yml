@@ -32,6 +32,9 @@ jobs:
       - name: Lấy giá xăng dầu
         run: node scripts/fuel.mjs
         continue-on-error: true
+      - name: Lấy tin đọc báo
+        run: node scripts/docbao.mjs
+        continue-on-error: true
       - name: Lấy tin CNTT
         run: node scripts/tech.mjs
         continue-on-error: true
