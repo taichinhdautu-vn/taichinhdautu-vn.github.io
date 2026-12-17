@@ -183,7 +183,7 @@ async function runOv(auto) {
 function initOv() {
   const s = store.get('ov_last', null);
   renderOv(s); if (s) { ovStamp(s.t); ovCtx = ovContext(); ovHist = [{ role: 'user', text: 'Phân tích tổng quan' }, { role: 'model', text: (s.text || '').slice(0, 2500) }]; $('ov-chat').hidden = !user; }
-  if (!user) { $('ov-st').textContent = (s ? $('ov-st').textContent + ' · ' : '') + 'Đăng nhập (tab Bất động sản) để AI tự phân tích mỗi ngày.'; return; }
+  if (!user) { $('ov-st').textContent = (s ? $('ov-st').textContent + ' · ' : '') + 'Bấm nút Đăng nhập ở góc trên để AI tự phân tích mỗi ngày.'; return; }
   if (!s || s.day !== vnToday()) runOv(true);
 }
 $('ov-go').onclick = () => runOv(false);
@@ -302,7 +302,7 @@ function agReset() {
 }
 async function agCall(body) {
   if (!sb) throw new Error('Chưa kết nối máy chủ.');
-  if (!user) throw new Error('Cần đăng nhập (tab Bất động sản) để dùng agent.');
+  if (!user) throw new Error('Cần đăng nhập (nút ở góc trên) để dùng agent.');
   const { data, error } = await sb.functions.invoke('stock-agent', { body });
   if (error) { let m = error.message; try { const j = await error.context.json(); m = j.error || m; } catch {} throw new Error(m === 'missing_key' ? 'Chưa gắn khóa Gemini trên Supabase.' : /429|quota/i.test(m) ? 'Hết lượt miễn phí của Gemini, thử lại sau ít phút.' : m); }
   return data;
