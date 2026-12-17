@@ -36,16 +36,34 @@ header{background:linear-gradient(160deg,#00463c 0%,#0a5a4c 60%,#0d6b57 100%);co
 header .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 16px}
 header h1{font-size:clamp(28px,5.5vw,40px);color:#fff;letter-spacing:-.5px}
 header p{margin:4px 0 0;color:var(--lime);font-size:14px}
-#tick{display:flex;gap:8px;overflow-x:auto;margin:12px 0 10px;scrollbar-width:none}
+#tick{display:flex;gap:8px;overflow-x:auto;margin:12px 0 12px;scrollbar-width:none}
 #tick::-webkit-scrollbar{display:none}
 #tick a{flex:none;display:flex;flex-direction:column;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.09);color:#fff;text-decoration:none;font-size:12px;line-height:1.3;min-width:104px}
 #tick a b{font:700 16px/1.2 "Inter Tight",sans-serif}
 #tick .u{color:#9ff0b8}#tick .d{color:#ffb3a6}
-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:none;color:#d7ead0;text-decoration:none;padding:11px 15px;border-radius:12px 12px 0 0;font-weight:600;font-size:15px;transition:background .15s}
+header{padding:14px 0 0}
+#menu{min-height:42px;width:44px;padding:0;font-size:22px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:12px}
+#side{position:fixed;top:0;left:0;bottom:0;width:232px;z-index:1100;background:linear-gradient(180deg,#00463c,#062e28);color:#fff;display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .22s ease,width .22s ease;box-shadow:4px 0 20px rgba(0,0,0,.25)}
+#side .sh{display:flex;align-items:center;justify-content:space-between;padding:16px 12px 10px 18px;font-size:14px;color:var(--lime);letter-spacing:.3px}
+#side .sh button{min-height:34px;width:36px;padding:0;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;font-size:18px}
+nav{display:flex;flex-direction:column;gap:2px;padding:4px 10px 20px;overflow-y:auto}
+nav a{display:flex;align-items:center;gap:12px;color:#d7ead0;text-decoration:none;padding:11px 12px;border-radius:12px;font-weight:600;font-size:15px;transition:background .15s;white-space:nowrap}
+nav a .ic{font-size:19px;width:24px;text-align:center;flex:none}
 nav a:hover{background:rgba(255,255,255,.08)}
-nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+nav a[aria-current=page]{background:var(--lime);color:#00463c}
+#side-bg{position:fixed;inset:0;z-index:1050;background:rgba(0,0,0,.4)}
+body.side-open #side{transform:none}
+@media (min-width:1000px){
+ #side{transform:none}
+ body{padding-left:232px;transition:padding .22s ease}
+ body.side-mini{padding-left:72px}
+ body.side-mini #side{width:72px}
+ body.side-mini #side .sh b,body.side-mini nav a .tx{display:none}
+ body.side-mini #side .sh{justify-content:center;padding:16px 0 10px}
+ body.side-mini #side-x{transform:rotate(180deg)}
+ body.side-mini nav a{justify-content:center;padding:11px 0}
+ #side-bg{display:none!important}
+}
 .ai{background:linear-gradient(135deg,#00463c,#0b6152);color:#fff;border-radius:18px;padding:18px 18px 14px;margin-bottom:18px;box-shadow:0 6px 24px rgba(0,70,60,.25)}
 .ai h3{font-size:20px;color:#fff;margin:0}
 .ai .lead{font-size:17px;margin:10px 0 4px;line-height:1.5}
@@ -137,19 +155,25 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
   <div class="links"><button type="button" id="g-forgot">Quên mật khẩu?</button><button type="button" id="g-skip">Xem trước, chưa đăng nhập</button></div>
  </div>
 </div>
+<aside id="side" aria-label="Chức năng">
+  <div class="sh"><b>Chức năng</b><button type="button" id="side-x" aria-label="Thu gọn menu">«</button></div>
+  <nav id="nav">
+    <a href="#tong-quan" title="Tổng quan"><span class="ic" aria-hidden="true">📊</span><span class="tx">Tổng quan</span></a>
+    <a href="#vang-bac" title="Vàng bạc"><span class="ic" aria-hidden="true">🥇</span><span class="tx">Vàng bạc</span></a>
+    <a href="#chung-khoan" title="Chứng khoán"><span class="ic" aria-hidden="true">📈</span><span class="tx">Chứng khoán</span></a>
+    <a href="#tien-ao" title="Tiền ảo"><span class="ic" aria-hidden="true">🪙</span><span class="tx">Tiền ảo</span></a>
+    <a href="#bds" title="Bất động sản"><span class="ic" aria-hidden="true">🏠</span><span class="tx">Bất động sản</span></a>
+    <a href="#xu-huong" title="Xu hướng"><span class="ic" aria-hidden="true">🔥</span><span class="tx">Xu hướng</span></a>
+    <a href="#kinh-doanh" title="Kinh doanh"><span class="ic" aria-hidden="true">🛒</span><span class="tx">Kinh doanh</span></a>
+    <a href="#van-tai" title="Vận tải"><span class="ic" aria-hidden="true">🚛</span><span class="tx">Vận tải</span></a>
+    <a href="#phap-luat" title="Pháp luật"><span class="ic" aria-hidden="true">⚖️</span><span class="tx">Pháp luật</span></a>
+  </nav>
+</aside>
+<div id="side-bg" hidden></div>
 <header id="hdr">
   <div class="wrap">
-    <div class="top"><h1>Trợ lý đầu tư</h1><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><p id="upd">Đang tải dữ liệu…</p><div id="who"></div></div></div>
+    <div class="top"><div style="display:flex;align-items:center;gap:12px"><button type="button" id="menu" aria-label="Mở menu chức năng" aria-expanded="false" aria-controls="side">☰</button><h1>Trợ lý đầu tư</h1></div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><p id="upd">Đang tải dữ liệu…</p><div id="who"></div></div></div>
     <div id="tick" aria-label="Giá chính"></div>
-    <nav id="nav">
-      <a href="#tong-quan">Tổng quan</a>
-      <a href="#vang-bac">Vàng bạc</a>
-      <a href="#chung-khoan">Chứng khoán</a>
-      <a href="#tien-ao">Tiền ảo</a>
-      <a href="#bds">Bất động sản</a>
-      <a href="#xu-huong">Xu hướng</a>
-      <a href="#kinh-doanh">Kinh doanh</a>
-    </nav>
   </div>
 </header>
 
@@ -302,11 +326,46 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
   <div class="box" style="margin-top:18px"><h3>Gợi ý ngành hàng để tìm</h3><p class="note" style="margin-top:-6px">Bấm để thêm vào danh sách, rồi dùng các nút tìm nhanh.</p><div class="row" id="k-goiy"></div></div>
 </section>
 
+<section class="tab" id="t-van-tai">
+  <div class="bar"><h2>Tin vận tải & logistics</h2><input id="v-q" placeholder="Lọc: Hải Phòng, container, dầu, BOT…" style="max-width:340px"></div>
+  <p class="note" id="v-info" style="margin-top:-6px"></p>
+  <div class="box"><h3>Đáng chú ý cho công việc của anh</h3><p class="note" style="margin-top:-6px">Tin có nhắc tới các từ khóa dưới đây được đưa lên đầu và gắn ★. Bấm để bật/tắt, hoặc thêm từ khóa riêng.</p>
+   <div class="row" id="v-kw"></div>
+   <form id="v-kw-f" class="row" style="margin-top:8px"><input id="v-kw-in" placeholder="Thêm từ khóa, ví dụ: Đình Vũ" style="max-width:260px"><button class="ghost sm" type="submit">Thêm</button></form>
+   <ul class="sig" id="v-hot" style="margin-top:12px"></ul></div>
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
+    <div class="box"><h3>Container, cảng, cước biển</h3><ul class="sig" id="v-a"></ul></div>
+    <div class="box"><h3>Xăng dầu, phí đường, logistics</h3><ul class="sig" id="v-b"></ul></div>
+  </div>
+</section>
+
+<section class="tab" id="t-phap-luat">
+  <div class="bar"><h2>Thư viện pháp luật</h2></div>
+  <form id="pl-f" class="box"><h3>Tra cứu văn bản</h3>
+   <div class="row"><input id="pl-q" placeholder="Ví dụ: hóa đơn điện tử, tải trọng xe, thuế TNDN…" style="flex:1;min-width:220px" required><button type="submit">Tìm</button></div>
+   <div class="row" style="margin-top:8px" id="pl-src"></div>
+   <p class="note">Tìm trên các cơ sở dữ liệu văn bản: Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), Cổng thông tin Chính phủ, Thư viện Pháp luật. Luôn kiểm tra văn bản <b>còn hiệu lực</b> và đã bị sửa đổi chưa trước khi áp dụng.</p></form>
+  <div class="box"><h3>Văn bản mới & quy định sắp có hiệu lực</h3><p class="note" id="pl-info" style="margin-top:-6px"></p><ul class="sig" id="pl-news"></ul></div>
+  <h3>Danh mục luật theo lĩnh vực</h3>
+  <p class="note" style="margin-top:-6px">Bấm tên để tìm bản mới nhất. Danh mục chỉ là tên lĩnh vực; số hiệu và năm ban hành thay đổi theo từng lần sửa đổi nên app không ghi cố định.</p>
+  <div class="cards" id="pl-cat" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"></div>
+  <div class="box" style="margin-top:18px"><h3>Văn bản của tôi</h3><p class="note" style="margin-top:-6px">Lưu các văn bản anh hay dùng, kèm ghi chú và ngày hiệu lực.</p>
+   <form id="d-f" class="form" style="margin:0">
+    <div><label for="d-ten">Tên / trích yếu</label><input id="d-ten" required placeholder="Nghị định về hóa đơn, chứng từ"></div>
+    <div><label for="d-so">Số hiệu</label><input id="d-so" placeholder="Ví dụ: 123/2020/NĐ-CP"></div>
+    <div><label for="d-hl">Hiệu lực từ</label><input id="d-hl" type="date"></div>
+    <div><label for="d-url">Link</label><input id="d-url" type="url" placeholder="https://…"></div>
+    <div><label for="d-ghi">Ghi chú</label><input id="d-ghi" placeholder="Điều khoản cần nhớ…"></div>
+    <div style="align-self:end"><button type="submit">Lưu văn bản</button></div></form>
+   <ul class="sig" id="d-list" style="margin-top:12px"></ul></div>
+  <p class="note">Đây là công cụ tra cứu, không thay thế ý kiến luật sư hay cơ quan thuế.</p>
+</section>
+
 <p class="note" style="border-top:1px solid var(--line);padding-top:14px">Giá tự cập nhật khoảng 30 phút một lần trong giờ hành chính, từ PNJ, trang lịch sử giá vàng tygiausd.org, Yahoo Finance, VNDirect, CoinGecko, Binance, alternative.me. Tín hiệu là chỉ báo kỹ thuật tính tự động, chỉ để tham khảo, không phải khuyến nghị mua bán. <span id="src-st"></span></p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>

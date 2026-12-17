@@ -83,7 +83,7 @@ function segPick(el, attr, fn) {
 }
 
 // ====== Điều hướng ======
-const tabs = ['tong-quan', 'vang-bac', 'chung-khoan', 'tien-ao', 'bds', 'xu-huong', 'kinh-doanh'];
+const tabs = ['tong-quan', 'vang-bac', 'chung-khoan', 'tien-ao', 'bds', 'xu-huong', 'kinh-doanh', 'van-tai', 'phap-luat'];
 function route() {
   const hk = location.hash.slice(1).split('&')[0]; // Google tìm kiếm có thể gắn thêm &gsc... vào sau
   const k = tabs.includes(hk) ? hk : 'tong-quan';
@@ -675,7 +675,89 @@ function renderNews() {
 }
 $('n-q').addEventListener('input', renderNews);
 $('n-trends').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) { addItem({ ten: b.dataset.add }); b.textContent = '✓'; } });
-fetch(`https://raw.githubusercontent.com/${REPO}/main/data/news.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j) { NEWS = j; renderNews(); } else $('n-info').textContent = 'Bộ cập nhật chưa lấy tin lần nào.'; }).catch(() => {});
+fetch(`https://raw.githubusercontent.com/${REPO}/main/data/news.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j) { NEWS = j; renderNews(); renderVT(); renderPLNews(); } else $('n-info').textContent = 'Bộ cập nhật chưa lấy tin lần nào.'; }).catch(() => {});
+
+// ====== Vận tải ======
+const KW0 = ['Hải Phòng', 'container', 'Đình Vũ', 'Lạch Huyện', 'xăng dầu', 'diesel', 'BOT', 'cao tốc', 'tải trọng', 'đăng kiểm', 'cước', 'khu công nghiệp', 'xe tải', 'logistics'];
+let kws = store.get('vt_kw', KW0.map(k => ({ k, on: true })));
+const linkOk = l => /^https?:\/\//.test(l) ? l : '#';
+const newsLi = i => `<li><i class="mut">${i.hot ? '★' : '•'}</i><span><a href="${esc(linkOk(i.link))}" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:none;font-weight:${i.hot ? 700 : 500}">${esc(i.title)}</a><br><small class="mut">${esc(i.bao || i.src)} · ${esc(ago(i.t))} trước${i.hit ? ' · ' + esc(i.hit) : ''}</small></span></li>`;
+function uniq(arr) { const seen = new Set(); return arr.filter(i => { const k = i.title.toLowerCase().replace(/\W+/g, ' ').slice(0, 80); if (seen.has(k)) return false; seen.add(k); return true; }); }
+function renderVT() {
+  $('v-kw').innerHTML = kws.map((x, n) => `<button class="${x.on ? '' : 'ghost'} sm" data-kw="${n}" aria-pressed="${x.on}">${esc(x.k)}</button>`).join('');
+  if (!NEWS) return;
+  const q = $('v-q').value.trim().toLowerCase(), on = kws.filter(x => x.on).map(x => x.k);
+  const cut = Date.now() - 14 * 864e5;
+  const it = uniq(NEWS.items.filter(i => i.cat === 'vantai' && (!i.t || Date.parse(i.t) > cut) && (!q || i.title.toLowerCase().includes(q))).sort((a, b) => String(b.t).localeCompare(String(a.t))))
+    .map(i => { const hit = on.filter(k => i.title.toLowerCase().includes(k.toLowerCase())); return { ...i, hot: hit.length > 0, hit: hit.join(', '), sc: hit.length }; });
+  const srcs = [...new Set(NEWS.items.filter(i => i.cat === 'vantai').map(i => i.src))];
+  $('v-info').textContent = `Cập nhật ${ago(NEWS.updated)} trước · ${it.length} tin trong 14 ngày · tổng hợp từ Google Tin tức theo chủ đề: ${srcs.join(', ')}.`;
+  const hot = it.filter(i => i.hot).sort((a, b) => b.sc - a.sc || String(b.t).localeCompare(String(a.t))).slice(0, 12);
+  $('v-hot').innerHTML = hot.map(newsLi).join('') || '<li class="note">Chưa có tin khớp từ khóa.</li>';
+  const A = /container|cảng|cước|hàng hải|tàu|biển|xuất nhập khẩu/i;
+  $('v-a').innerHTML = it.filter(i => A.test(i.title) || /container|cảng|biển/.test(i.src)).slice(0, 15).map(newsLi).join('') || '<li class="note">Không có tin.</li>';
+  $('v-b').innerHTML = it.filter(i => !(A.test(i.title) || /container|cảng|biển/.test(i.src))).slice(0, 15).map(newsLi).join('') || '<li class="note">Không có tin.</li>';
+}
+$('v-q').addEventListener('input', renderVT);
+$('v-kw').addEventListener('click', e => { const b = e.target.closest('[data-kw]'); if (!b) return; kws[+b.dataset.kw].on = !kws[+b.dataset.kw].on; store.set('vt_kw', kws); renderVT(); });
+$('v-kw-f').onsubmit = e => { e.preventDefault(); const k = $('v-kw-in').value.trim(); if (k && !kws.some(x => x.k.toLowerCase() === k.toLowerCase())) { kws.push({ k, on: true }); store.set('vt_kw', kws); } $('v-kw-in').value = ''; renderVT(); };
+renderVT();
+
+// ====== Pháp luật ======
+const PL_SRC = [
+  ['vbpl', 'CSDL quốc gia (vbpl.vn)', 'vbpl.vn'],
+  ['cp', 'Cổng Chính phủ', 'chinhphu.vn'],
+  ['tvpl', 'Thư viện Pháp luật', 'thuvienphapluat.vn'],
+];
+let plSrc = 'vbpl';
+const plUrl = (q, site) => 'https://www.google.com/search?q=' + encodeURIComponent(`${q} site:${site}`);
+const PL_CAT = [
+  ['🏢 Doanh nghiệp & thương mại', ['Luật Doanh nghiệp', 'Luật Đầu tư', 'Luật Thương mại', 'Bộ luật Dân sự', 'Hợp đồng kinh tế', 'Đăng ký doanh nghiệp']],
+  ['🧾 Thuế, kế toán, hóa đơn', ['Luật Quản lý thuế', 'Luật Thuế thu nhập doanh nghiệp', 'Luật Thuế giá trị gia tăng', 'Luật Thuế thu nhập cá nhân', 'Luật Kế toán', 'Hóa đơn điện tử chứng từ', 'Chi phí được trừ khi tính thuế']],
+  ['👷 Lao động & bảo hiểm', ['Bộ luật Lao động', 'Luật Bảo hiểm xã hội', 'Lương tối thiểu vùng', 'Hợp đồng lao động lái xe', 'Thời giờ làm việc lái xe']],
+  ['🚛 Vận tải & giao thông', ['Luật Đường bộ', 'Luật Trật tự an toàn giao thông đường bộ', 'Kinh doanh vận tải bằng xe ô tô', 'Tải trọng trục xe', 'Đăng kiểm xe cơ giới', 'Thiết bị giám sát hành trình', 'Xử phạt vi phạm giao thông đường bộ', 'Phí sử dụng đường bộ']],
+  ['⚓ Cảng, hải quan, xuất nhập khẩu', ['Luật Hải quan', 'Bộ luật Hàng hải', 'Kinh doanh dịch vụ logistics', 'Thủ tục hải quan hàng container']],
+  ['🏠 Đất đai & bất động sản', ['Luật Đất đai', 'Luật Kinh doanh bất động sản', 'Luật Nhà ở', 'Luật Công chứng', 'Thuế chuyển nhượng bất động sản']],
+  ['📈 Tài chính, chứng khoán, vàng', ['Luật Chứng khoán', 'Luật Các tổ chức tín dụng', 'Quản lý kinh doanh vàng', 'Tài sản mã hóa', 'Quản lý ngoại hối']],
+];
+function renderPL() {
+  $('pl-src').innerHTML = PL_SRC.map(([k, t]) => `<button type="button" class="${k === plSrc ? '' : 'ghost'} sm" data-src="${k}" aria-pressed="${k === plSrc}">${esc(t)}</button>`).join('');
+  const site = PL_SRC.find(x => x[0] === plSrc)[2];
+  $('pl-cat').innerHTML = PL_CAT.map(([h, list]) => `<div class="box" style="margin:0"><h3 style="margin-top:0">${esc(h)}</h3><ul class="sig">${list.map(t => `<li><i class="mut">§</i><a href="${esc(plUrl(t, site))}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div>`).join('');
+}
+$('pl-src').addEventListener('click', e => { const b = e.target.closest('[data-src]'); if (b) { plSrc = b.dataset.src; renderPL(); } });
+$('pl-f').onsubmit = e => { e.preventDefault(); const q = $('pl-q').value.trim(); if (q) open(plUrl(q, PL_SRC.find(x => x[0] === plSrc)[2]), '_blank', 'noopener'); };
+function renderPLNews() {
+  if (!NEWS) return;
+  const cut = Date.now() - 30 * 864e5;
+  const it = uniq(NEWS.items.filter(i => i.cat === 'phapluat' && (!i.t || Date.parse(i.t) > cut)).sort((a, b) => String(b.t).localeCompare(String(a.t))));
+  $('pl-info').textContent = `Cập nhật ${ago(NEWS.updated)} trước · tin báo chí về văn bản mới trong 30 ngày (Google Tin tức). Đọc văn bản gốc trước khi áp dụng.`;
+  $('pl-news').innerHTML = it.slice(0, 20).map(newsLi).join('') || '<li class="note">Chưa có tin.</li>';
+}
+renderPL();
+let docs = [];
+async function loadDocs() {
+  if (sb && user) { const { data } = await sb.from('dt_docs').select('id,data').order('created_at', { ascending: false }); docs = (data || []).map(r => ({ ...r.data, id: r.id })); }
+  else docs = store.get('docs', []);
+  renderDocs();
+}
+function renderDocs() {
+  $('d-list').innerHTML = docs.map((d, n) => `<li><i class="mut">📄</i><span style="flex:1">${d.url ? `<a href="${esc(linkOk(d.url))}" target="_blank" rel="noopener" style="font-weight:600">${esc(d.ten)}</a>` : `<b>${esc(d.ten)}</b>`}${d.so ? ` <small class="mut">· ${esc(d.so)}</small>` : ''}${d.hl ? ` <small class="mut">· hiệu lực ${esc(d.hl.split('-').reverse().join('/'))}</small>` : ''}${d.ghi ? `<br><small>${esc(d.ghi)}</small>` : ''}</span><button class="ghost sm" data-del="${n}" aria-label="Xóa ${esc(d.ten)}">Xóa</button></li>`).join('') || '<li class="note">Chưa lưu văn bản nào.</li>';
+}
+$('d-f').onsubmit = async e => {
+  e.preventDefault();
+  const x = { ten: $('d-ten').value.trim(), so: $('d-so').value.trim(), hl: $('d-hl').value, url: $('d-url').value.trim(), ghi: $('d-ghi').value.trim() };
+  if (!x.ten) return;
+  if (sb && user) { const { data, error } = await sb.from('dt_docs').insert({ data: x }).select('id').single(); if (error) return alert('Chưa lưu được: ' + error.message); x.id = data.id; docs.unshift(x); }
+  else { docs.unshift(x); store.set('docs', docs); }
+  $('d-f').reset(); renderDocs();
+};
+$('d-list').addEventListener('click', async e => {
+  const b = e.target.closest('[data-del]'); if (!b) return; const d = docs[+b.dataset.del];
+  if (!confirm(`Xóa "${d.ten}" khỏi danh sách?`)) return;
+  if (sb && user && d.id) { const { error } = await sb.from('dt_docs').delete().eq('id', d.id); if (error) return alert(error.message); }
+  docs.splice(+b.dataset.del, 1); if (!(sb && user)) store.set('docs', docs); renderDocs();
+});
 
 // ====== Kinh doanh ======
 let items = [], openItem = -1;
@@ -743,7 +825,17 @@ renderItems();
 // ====== Khởi động ======
 let dataReady = false, sessionReady = !sb, ovStarted = false;
 function tryInitOv() { if (dataReady && sessionReady && !ovStarted) { ovStarted = true; try { initOv(); } catch (e) { console.error(e); } } }
-function fixHeader() { const hd = $('hdr'), nv = $('nav'); if (hd && nv) hd.style.top = -(hd.offsetHeight - nv.offsetHeight) + 'px'; }
+function fixHeader() { const hd = $('hdr'), tk = $('tick'); if (hd && tk) hd.style.top = -(tk.offsetHeight + 24) + 'px'; }
+// Menu chức năng bên trái: máy tính thì thu nhỏ/mở rộng, điện thoại thì trượt ra khi bấm ☰
+const wide = () => matchMedia('(min-width:1000px)').matches;
+function sideOpen(on) { document.body.classList.toggle('side-open', on); $('side-bg').hidden = !on; $('menu').setAttribute('aria-expanded', on); }
+function sideMini(on) { document.body.classList.toggle('side-mini', on); store.set('side_mini', on); $('menu').setAttribute('aria-expanded', !on); setTimeout(() => { for (const s of charts.keys()) draw(s); }, 260); }
+$('menu').onclick = () => wide() ? sideMini(!document.body.classList.contains('side-mini')) : sideOpen(!document.body.classList.contains('side-open'));
+$('side-x').onclick = () => wide() ? sideMini(!document.body.classList.contains('side-mini')) : sideOpen(false);
+$('side-bg').onclick = () => sideOpen(false);
+$('nav').addEventListener('click', e => { if (e.target.closest('a') && !wide()) sideOpen(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('side-open')) sideOpen(false); });
+if (store.get('side_mini', false)) document.body.classList.add('side-mini');
 addEventListener('resize', fixHeader);
 function renderTicker() {
   const w = D.world || {}, gh = (D.goldHistory || []).filter(p => p.barSell), vn = (D.indices || []).find(i => i.sym === 'VNINDEX')?.series || [], btc = (D.coins || []).find(c => c.ma === 'BTC');
@@ -760,10 +852,10 @@ function renderTicker() {
   fixHeader();
 }
 route(); fixHeader();
-initGate(); renderAuth(); loadPlots(); loadItems();
+initGate(); renderAuth(); loadPlots(); loadItems(); loadDocs();
 if (sb) {
-  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); sessionReady = true; tryInitOv(); if (!user && !skipped()) showGate(true); });
-  sb.auth.onAuthStateChange((_e, s) => { if (_e === 'PASSWORD_RECOVERY') { gateMode('reset'); showGate(true); } const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
+  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); loadDocs(); sessionReady = true; tryInitOv(); if (!user && !skipped()) showGate(true); });
+  sb.auth.onAuthStateChange((_e, s) => { if (_e === 'PASSWORD_RECOVERY') { gateMode('reset'); showGate(true); } const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); loadDocs(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
 }
 loadData().then(d => {
   if (!d) { $('upd').textContent = 'Chưa có dữ liệu: bộ cập nhật trên GitHub chưa chạy lần nào.'; return; }

@@ -234,6 +234,18 @@ const FEEDS = [
   ['congnghe', 'Tuổi Trẻ Công nghệ', 'https://tuoitre.vn/rss/nhip-song-so.rss'],
   ['thegioi', 'Hacker News', 'https://hnrss.org/frontpage'],
   ['thegioi', 'TechCrunch', 'https://techcrunch.com/feed/'],
+  // Google News theo chủ đề (tiêu đề có dạng "Tiêu đề - Tên báo")
+  ['vantai', 'vận tải container', 'https://news.google.com/rss/search?q=v%E1%BA%ADn%20t%E1%BA%A3i%20container&hl=vi&gl=VN&ceid=VN:vi'],
+  ['vantai', 'cảng Hải Phòng', 'https://news.google.com/rss/search?q=c%E1%BA%A3ng%20H%E1%BA%A3i%20Ph%C3%B2ng&hl=vi&gl=VN&ceid=VN:vi'],
+  ['vantai', 'giá xăng dầu', 'https://news.google.com/rss/search?q=gi%C3%A1%20x%C4%83ng%20d%E1%BA%A7u%20%C4%91i%E1%BB%81u%20ch%E1%BB%89nh&hl=vi&gl=VN&ceid=VN:vi'],
+  ['vantai', 'logistics Việt Nam', 'https://news.google.com/rss/search?q=logistics%20Vi%E1%BB%87t%20Nam&hl=vi&gl=VN&ceid=VN:vi'],
+  ['vantai', 'cước vận tải biển', 'https://news.google.com/rss/search?q=c%C6%B0%E1%BB%9Bc%20v%E1%BA%ADn%20t%E1%BA%A3i%20bi%E1%BB%83n%20container&hl=vi&gl=VN&ceid=VN:vi'],
+  ['vantai', 'phí BOT cao tốc', 'https://news.google.com/rss/search?q=ph%C3%AD%20BOT%20cao%20t%E1%BB%91c&hl=vi&gl=VN&ceid=VN:vi'],
+  ['phapluat', 'văn bản mới có hiệu lực', 'https://news.google.com/rss/search?q=ngh%E1%BB%8B%20%C4%91%E1%BB%8Bnh%20th%C3%B4ng%20t%C6%B0%20c%C3%B3%20hi%E1%BB%87u%20l%E1%BB%B1c%20t%E1%BB%AB&hl=vi&gl=VN&ceid=VN:vi'],
+  ['phapluat', 'quy định thuế doanh nghiệp', 'https://news.google.com/rss/search?q=quy%20%C4%91%E1%BB%8Bnh%20m%E1%BB%9Bi%20thu%E1%BA%BF%20doanh%20nghi%E1%BB%87p&hl=vi&gl=VN&ceid=VN:vi'],
+  ['phapluat', 'hóa đơn điện tử', 'https://news.google.com/rss/search?q=quy%20%C4%91%E1%BB%8Bnh%20h%C3%B3a%20%C4%91%C6%A1n%20%C4%91i%E1%BB%87n%20t%E1%BB%AD&hl=vi&gl=VN&ceid=VN:vi'],
+  ['phapluat', 'quy định vận tải đường bộ', 'https://news.google.com/rss/search?q=quy%20%C4%91%E1%BB%8Bnh%20m%E1%BB%9Bi%20kinh%20doanh%20v%E1%BA%ADn%20t%E1%BA%A3i%20%C4%91%C6%B0%E1%BB%9Dng%20b%E1%BB%99&hl=vi&gl=VN&ceid=VN:vi'],
+  ['phapluat', 'luật lao động bảo hiểm', 'https://news.google.com/rss/search?q=quy%20%C4%91%E1%BB%8Bnh%20m%E1%BB%9Bi%20lao%20%C4%91%E1%BB%99ng%20b%E1%BA%A3o%20hi%E1%BB%83m%20x%C3%A3%20h%E1%BB%99i&hl=vi&gl=VN&ceid=VN:vi'],
 ];
 const unx = s => String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, ' ').trim();
 const news = { updated: new Date().toISOString(), items: [] };
@@ -246,7 +258,8 @@ for (const [cat, src, url] of FEEDS) {
       const it = m[0], g = t => unx((it.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1]);
       const title = g('title'), link = g('link'), date = g('pubDate');
       if (!title || !/^https?:\/\//.test(link)) continue;
-      out.push({ cat, src, title: title.slice(0, 200), link, t: date ? new Date(date).toISOString() : null, traffic: g('ht:approx_traffic') || undefined });
+      const gsrc = g('source'); const tt = gsrc && title.endsWith(' - ' + gsrc) ? title.slice(0, -gsrc.length - 3) : title;
+      out.push({ cat, src, bao: gsrc || undefined, title: tt.slice(0, 200), link, t: date ? new Date(date).toISOString() : null, traffic: g('ht:approx_traffic') || undefined });
       if (out.length >= 25) break;
     }
     if (!out.length) throw new Error('rỗng');
