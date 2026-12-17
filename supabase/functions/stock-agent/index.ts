@@ -23,8 +23,11 @@ async function gemini(key: string, payload: any) {
   const errs: string[] = [];
   for (const search of passes) {
     for (const m of models) {
-      const p = search ? { ...payload, tools: [{ google_search: {} }] } : payload;
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(p) });
+      const base = search ? { ...payload, tools: [{ google_search: {} }] } : payload;
+      const call = (body: unknown) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body) });
+      // Giảm thời gian "suy nghĩ" để trả lời nhanh; nếu mẫu không nhận tham số này thì gọi lại không có nó
+      let r = await call({ ...base, generationConfig: { ...base.generationConfig, thinkingConfig: { thinkingLevel: 'low' } } });
+      if (r.status === 400) r = await call(base);
       const j = await r.json().catch(() => ({}));
       if (r.ok) { console.log('ok', m, search); return { j, model: m, search }; }
       const msg = `${m}${search ? '+search' : ''}: ${r.status} ${String(j?.error?.message || '').slice(0, 300)}`;
@@ -65,14 +68,17 @@ Giá tính bằng nghìn đồng (chỉ số tính bằng điểm).`;
   const payload = {
     systemInstruction: { parts: [{ text: RULES }] },
     contents: [...history, { role: 'user', parts: [{ text: (body.mode === 'chat' ? `Bối cảnh: ${ctx}\n` : '') + task }] }],
-    generationConfig: { temperature: 0.4, maxOutputTokens: 4096 },
+    generationConfig: { temperature: 0.4, maxOutputTokens: 8192, ...(body.mode === 'chat' ? {} : { responseMimeType: 'application/json' }) },
   };
   let out;
   try { out = await gemini(key, payload); } catch (e: any) { return json({ error: e?.msg || 'Lỗi gọi Gemini' }, e?.status === 429 ? 429 : 502); }
   const cand = out.j.candidates?.[0];
-  const text = (cand?.content?.parts || []).map((p: any) => p.text || '').join('');
+  const text = (cand?.content?.parts || []).filter((p: any) => !p.thought).map((p: any) => p.text || '').join('').trim();
   const sources = (cand?.groundingMetadata?.groundingChunks || []).map((g: any) => ({ title: g.web?.title, url: g.web?.uri })).filter((s: any) => s.url).slice(0, 8);
   let data: unknown = null;
-  if (body.mode !== 'chat') { try { const t = text.replace(/```json|```/g, ''); data = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch { data = null; } }
+  if (body.mode !== 'chat') {
+    const t = text.replace(/```json|```/g, ''); const end = t.lastIndexOf('}');
+    for (let i = t.indexOf('{'); i >= 0 && i < end; i = t.indexOf('{', i + 1)) { try { data = JSON.parse(t.slice(i, end + 1)); break; } catch { /* thử vị trí tiếp */ } }
+  }
   return json({ text, data, sources, model: out.model, search: out.search });
 });
