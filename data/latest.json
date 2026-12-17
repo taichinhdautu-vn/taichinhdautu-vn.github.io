@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T16:20:32.006Z",
+ "updated": "2026-12-17T16:23:13.671Z",
  "status": {
   "Vàng thế giới (Yahoo)": "ok",
   "Bạc thế giới (Yahoo)": "ok",
@@ -29,12 +29,12 @@
   "Chỉ số sợ hãi – tham lam": "ok"
  },
  "world": {
-  "gold": 3691.6,
-  "goldPct": 1.4510264500210424,
-  "silver": 43.305,
-  "silverPct": 4.649475501026434,
+  "gold": 3693,
+  "goldPct": 1.4895006717758452,
+  "silver": 43.33,
+  "silverPct": 4.709889700022507,
   "usdvnd": 26062,
-  "goldVnd": 116,
+  "goldVnd": 116.04,
   "goldSeries": [
    {
     "d": "2026-06-17",
@@ -546,7 +546,7 @@
    },
    {
     "d": "2026-12-17",
-    "c": 3691.60009765625
+    "c": 3693
    }
   ],
   "silverSeries": [
@@ -1060,7 +1060,7 @@
    },
    {
     "d": "2026-12-17",
-    "c": 43.30500030517578
+    "c": 43.33000183105469
    }
   ]
  },
@@ -1081,6 +1081,216 @@
   }
  ],
  "goldHistory": [
+  {
+   "d": "2026-07-31",
+   "barBuy": 137.9,
+   "barSell": 141.9,
+   "ringSjcBuy": 137.4,
+   "ringSjcSell": 141.4
+  },
+  {
+   "d": "2026-08-01",
+   "barBuy": 137,
+   "barSell": 141,
+   "ringSjcBuy": 136.5,
+   "ringSjcSell": 140.5
+  },
+  {
+   "d": "2026-08-02",
+   "barBuy": 137,
+   "barSell": 141,
+   "ringSjcBuy": 136.5,
+   "ringSjcSell": 140.5
+  },
+  {
+   "d": "2026-08-03",
+   "barBuy": 137.5,
+   "barSell": 141,
+   "ringSjcBuy": 136.5,
+   "ringSjcSell": 140.5
+  },
+  {
+   "d": "2026-08-04",
+   "barBuy": 137.5,
+   "barSell": 140.5,
+   "ringSjcBuy": 136.5,
+   "ringSjcSell": 140
+  },
+  {
+   "d": "2026-08-05",
+   "barBuy": 138.8,
+   "barSell": null,
+   "ringSjcBuy": 138.3,
+   "ringSjcSell": null
+  },
+  {
+   "d": "2026-08-06",
+   "barBuy": 139.7,
+   "barSell": 142.7,
+   "ringSjcBuy": 139.2,
+   "ringSjcSell": 142.2
+  },
+  {
+   "d": "2026-08-07",
+   "barBuy": 139.2,
+   "barSell": 142.2,
+   "ringSjcBuy": 138.7,
+   "ringSjcSell": 141.7
+  },
+  {
+   "d": "2026-08-08",
+   "barBuy": 141,
+   "barSell": null,
+   "ringSjcBuy": 140.5,
+   "ringSjcSell": null
+  },
+  {
+   "d": "2026-08-09",
+   "barBuy": 141,
+   "barSell": 144,
+   "ringSjcBuy": 140.5,
+   "ringSjcSell": 143.5
+  },
+  {
+   "d": "2026-08-10",
+   "barBuy": 141.1,
+   "barSell": 144.1,
+   "ringSjcBuy": 140.6,
+   "ringSjcSell": 143.6
+  },
+  {
+   "d": "2026-08-11",
+   "barBuy": 140.5,
+   "barSell": 143.5,
+   "ringSjcBuy": 140,
+   "ringSjcSell": 143
+  },
+  {
+   "d": "2026-08-12",
+   "barBuy": 141.3,
+   "barSell": 144.3,
+   "ringSjcBuy": 140.8,
+   "ringSjcSell": 143.8
+  },
+  {
+   "d": "2026-08-13",
+   "barBuy": 141.3,
+   "barSell": 144.3,
+   "ringSjcBuy": 140.8,
+   "ringSjcSell": 143.8
+  },
+  {
+   "d": "2026-08-14",
+   "barBuy": 140.3,
+   "barSell": 143.3,
+   "ringSjcBuy": 139.8,
+   "ringSjcSell": 142.8
+  },
+  {
+   "d": "2026-08-15",
+   "barBuy": 141,
+   "barSell": 144,
+   "ringSjcBuy": 140.5,
+   "ringSjcSell": 143.5
+  },
+  {
+   "d": "2026-08-16",
+   "barBuy": 141,
+   "barSell": 144,
+   "ringSjcBuy": 140.5,
+   "ringSjcSell": 143.5
+  },
+  {
+   "d": "2026-08-17",
+   "barBuy": 141.2,
+   "barSell": 144.2,
+   "ringSjcBuy": 140.7,
+   "ringSjcSell": 143.7
+  },
+  {
+   "d": "2026-08-18",
+   "barBuy": 141.3,
+   "barSell": 144.3,
+   "ringSjcBuy": 140.8,
+   "ringSjcSell": 143.8
+  },
+  {
+   "d": "2026-08-19",
+   "barBuy": 139.7,
+   "barSell": 142.7,
+   "ringSjcBuy": 139.2,
+   "ringSjcSell": 142.2
+  },
+  {
+   "d": "2026-08-20",
+   "barBuy": 143,
+   "barSell": null,
+   "ringSjcBuy": 142.5,
+   "ringSjcSell": null
+  },
+  {
+   "d": "2026-08-21",
+   "barBuy": 144,
+   "barSell": null,
+   "ringSjcBuy": 143.5,
+   "ringSjcSell": null
+  },
+  {
+   "d": "2026-08-22",
+   "barBuy": 144.6,
+   "barSell": 147.6,
+   "ringSjcBuy": 144.1,
+   "ringSjcSell": 147.1
+  },
+  {
+   "d": "2026-08-23",
+   "barBuy": 144.6,
+   "barSell": 147.6,
+   "ringSjcBuy": 144.1,
+   "ringSjcSell": 147.1
+  },
+  {
+   "d": "2026-08-24",
+   "barBuy": 147,
+   "barSell": null,
+   "ringSjcBuy": 146.5,
+   "ringSjcSell": null
+  },
+  {
+   "d": "2026-08-25",
+   "barBuy": 147.6,
+   "barSell": 150.6,
+   "ringSjcBuy": 147.1,
+   "ringSjcSell": 150.1
+  },
+  {
+   "d": "2026-08-26",
+   "barBuy": 147.3,
+   "barSell": 150.3,
+   "ringSjcBuy": 146.8,
+   "ringSjcSell": 149.8
+  },
+  {
+   "d": "2026-08-27",
+   "barBuy": 147,
+   "barSell": 150,
+   "ringSjcBuy": 146.5,
+   "ringSjcSell": 149.5
+  },
+  {
+   "d": "2026-08-28",
+   "barBuy": 147.2,
+   "barSell": 150.2,
+   "ringSjcBuy": 146.7,
+   "ringSjcSell": 149.7
+  },
+  {
+   "d": "2026-08-29",
+   "barBuy": 145.7,
+   "barSell": 148.7,
+   "ringSjcBuy": 145.2,
+   "ringSjcSell": 148.2
+  },
   {
    "d": "2026-08-30",
    "barBuy": 145.7,
@@ -1850,8 +2060,8 @@
    "barSell": 135.5,
    "ringBuy": 125,
    "ringSell": 130,
-   "world": 116,
-   "silver": 43.305
+   "world": 116.04,
+   "silver": 43.33
   }
  ],
  "indices": [
@@ -14536,10 +14746,10 @@
   {
    "ma": "BTC",
    "ten": "Bitcoin",
-   "price": 45465,
-   "pct24": 6.20995,
+   "price": 45574,
+   "pct24": 6.44051,
    "pct7": -4.9885,
-   "cap": 914963298593,
+   "cap": 917150867046,
    "series": [
     {
      "d": "2026-06-01",
@@ -15538,18 +15748,18 @@
     },
     {
      "d": "2026-12-17",
-     "c": 45628.59,
-     "v": 20049.7326
+     "c": 45600.01,
+     "v": 20104.76234
     }
    ]
   },
   {
    "ma": "ETH",
    "ten": "Ethereum",
-   "price": 1465.86,
-   "pct24": 11.21981,
+   "price": 1467.4,
+   "pct24": 11.46243,
    "pct7": -0.0068,
-   "cap": 179291959213,
+   "cap": 179480351671,
    "series": [
     {
      "d": "2026-06-01",
@@ -16548,18 +16758,18 @@
     },
     {
      "d": "2026-12-17",
-     "c": 1469.1,
-     "v": 318611.9008
+     "c": 1468.01,
+     "v": 319027.1535
     }
    ]
   },
   {
    "ma": "BNB",
    "ten": "BNB",
-   "price": 439.85,
-   "pct24": 5.05405,
+   "price": 440.73,
+   "pct24": 5.29841,
    "pct7": -1.5563,
-   "cap": 57844301581,
+   "cap": 57959258033,
    "series": [
     {
      "d": "2026-06-01",
@@ -17558,18 +17768,18 @@
     },
     {
      "d": "2026-12-17",
-     "c": 440.9,
-     "v": 113299.659
+     "c": 441.1,
+     "v": 114421.736
     }
    ]
   },
   {
    "ma": "SOL",
    "ten": "Solana",
-   "price": 57.24,
-   "pct24": 6.67724,
+   "price": 57.29,
+   "pct24": 6.80847,
    "pct7": -4.3591,
-   "cap": 34093926142,
+   "cap": 34125785248,
    "series": [
     {
      "d": "2026-06-01",
@@ -18569,17 +18779,17 @@
     {
      "d": "2026-12-17",
      "c": 57.35,
-     "v": 1875823.972
+     "v": 1880168.03
     }
    ]
   },
   {
    "ma": "XRP",
    "ten": "XRP",
-   "price": 0.767433,
-   "pct24": 6.20742,
+   "price": 0.767943,
+   "pct24": 6.33374,
    "pct7": -4.3127,
-   "cap": 48921259681,
+   "cap": 48953761335,
    "series": [
     {
      "d": "2026-06-01",
@@ -19578,18 +19788,18 @@
     },
     {
      "d": "2026-12-17",
-     "c": 0.7689,
-     "v": 89816281.8
+     "c": 0.7681,
+     "v": 90039199.7
     }
    ]
   },
   {
    "ma": "DOGE",
    "ten": "Dogecoin",
-   "price": 0.04665183,
-   "pct24": 8.35161,
+   "price": 0.04673709,
+   "pct24": 8.59915,
    "pct7": -3.4039,
-   "cap": 7333500786,
+   "cap": 7346904372,
    "series": [
     {
      "d": "2026-06-01",
@@ -20588,8 +20798,8 @@
     },
     {
      "d": "2026-12-17",
-     "c": 0.04676,
-     "v": 412095245
+     "c": 0.04675,
+     "v": 413997827
     }
    ]
   }
