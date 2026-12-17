@@ -867,4 +867,6 @@ loadData().then(d => {
   for (const f of [renderTicker, renderOverview, renderZones, renderVang, renderCK, renderCoin]) { try { f(); } catch (e) { console.error(e); } }
   dataReady = true; tryInitOv();
 });
+// Cầu nối cho fin.js
+window.APP = { get D() { return D; }, get sb() { return sb; }, get user() { return user; }, $, esc, num, store, chart };
 }

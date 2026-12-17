@@ -1,6 +1,7 @@
 // ====== Tài chính cá nhân: Tài sản · Hồ sơ & phân bổ · Kế hoạch · Công cụ tính · Nhật ký ======
-// Dùng chung biến của app.js: D (giá), sb, user, $, esc, num, store, chart.
+// Dùng chung biến của app.js: A.D (giá), A.sb, A.user, $, esc, num, store, chart.
 (() => {
+const A = window.APP, { $, esc, num, store, chart } = A;
 const LOAI = {
   vang: { t: 'Vàng', ic: '🥇', unit: 'triệu/lượng', k: 1e6, slu: 'lượng', mas: [['SJC', 'Vàng miếng SJC'], ['NHAN', 'Nhẫn SJC 9999']] },
   cophieu: { t: 'Cổ phiếu', ic: '📈', unit: 'nghìn đ/cp', k: 1e3, slu: 'cổ phiếu' },
@@ -39,10 +40,10 @@ const signed = (v, f = ty) => v == null || isNaN(v) ? '—' : `<span class="${v 
 let J = [], HOSO = null, PLAN = null, sub = store.get('fin_sub', 'taisan'), range = 90;
 
 // ---------- Lưu trữ: Supabase khi đăng nhập, không thì trong trình duyệt ----------
-const cloud = () => sb && user;
+const cloud = () => A.sb && A.user;
 async function loadAll() {
   if (cloud()) {
-    const { data } = await sb.from('dt_fin').select('id,kind,data').order('created_at');
+    const { data } = await A.sb.from('dt_fin').select('id,kind,data').order('created_at');
     const rows = data || [];
     J = rows.filter(r => r.kind === 'nhatky').map(r => ({ ...r.data, id: r.id }));
     const h = rows.find(r => r.kind === 'hoso'), p = rows.find(r => r.kind === 'kehoach');
@@ -53,22 +54,22 @@ async function loadAll() {
 async function saveOne(kind, obj) {
   const { id, ...data } = obj;
   if (cloud()) {
-    if (id) { const { error } = await sb.from('dt_fin').update({ data, updated_at: new Date().toISOString() }).eq('id', id); if (error) throw error; return obj; }
-    const { data: r, error } = await sb.from('dt_fin').insert({ kind, data }).select('id').single(); if (error) throw error; return { ...obj, id: r.id };
+    if (id) { const { error } = await A.sb.from('dt_fin').update({ data, updated_at: new Date().toISOString() }).eq('id', id); if (error) throw error; return obj; }
+    const { data: r, error } = await A.sb.from('dt_fin').insert({ kind, data }).select('id').single(); if (error) throw error; return { ...obj, id: r.id };
   }
   if (!obj.id) obj = { ...obj, id: 'l' + Date.now() + Math.random().toString(36).slice(2, 6) };
   return obj;
 }
 const persistLocal = () => { if (!cloud()) { store.set('fin_j', J); store.set('fin_hoso', HOSO); store.set('fin_plan', PLAN); } };
-async function delOne(id) { if (cloud()) { const { error } = await sb.from('dt_fin').delete().eq('id', id); if (error) throw error; } }
+async function delOne(id) { if (cloud()) { const { error } = await A.sb.from('dt_fin').delete().eq('id', id); if (error) throw error; } }
 
 // ---------- Giá hiện tại & theo ngày ----------
-const usd = () => D?.world?.usdvnd || 25500;
+const usd = () => A.D?.world?.usdvnd || 25500;
 function seriesOf(loai, ma) {
-  if (!D) return null;
-  if (loai === 'vang') return (D.goldHistory || []).map(p => ({ d: p.d, v: ma === 'NHAN' ? (p.ringSjcBuy ?? p.ringSjcSell) : p.barBuy })).filter(p => p.v).map(p => ({ d: p.d, v: p.v * 1e6 }));
-  if (loai === 'cophieu') { const s = (D.stocks || []).find(x => x.sym === ma); return s ? s.series.map(p => ({ d: p.d, v: p.c * 1e3 })) : null; }
-  if (loai === 'tienao') { const c = (D.coins || []).find(x => x.ma === ma); return c ? c.series.map(p => ({ d: p.d, v: p.c * usd() })) : null; }
+  if (!A.D) return null;
+  if (loai === 'vang') return (A.D.goldHistory || []).map(p => ({ d: p.d, v: ma === 'NHAN' ? (p.ringSjcBuy ?? p.ringSjcSell) : p.barBuy })).filter(p => p.v).map(p => ({ d: p.d, v: p.v * 1e6 }));
+  if (loai === 'cophieu') { const s = (A.D.stocks || []).find(x => x.sym === ma); return s ? s.series.map(p => ({ d: p.d, v: p.c * 1e3 })) : null; }
+  if (loai === 'tienao') { const c = (A.D.coins || []).find(x => x.ma === ma); return c ? c.series.map(p => ({ d: p.d, v: p.c * usd() })) : null; }
   return null;
 }
 const at = (s, d) => { let v = null; for (const p of s) { if (p.d <= d) v = p.v; else break; } return v; };
@@ -76,7 +77,7 @@ function lastManual(loai, ma, d = '9999') { let v = null; for (const e of J) if 
 function unitPrice(loai, ma, d) {
   const s = seriesOf(loai, ma);
   if (s && s.length) { const v = d ? at(s, d) : s.at(-1).v; if (v != null) return v; }
-  if (loai === 'tienao' && !d) { const c = (D?.coins || []).find(x => x.ma === ma); if (c) return c.price * usd(); }
+  if (loai === 'tienao' && !d) { const c = (A.D?.coins || []).find(x => x.ma === ma); if (c) return c.price * usd(); }
   return lastManual(loai, ma, d || '9999');
 }
 const liveSrc = (loai, ma) => !!(seriesOf(loai, ma)?.length);
@@ -124,7 +125,7 @@ function render() {
     $('f-tabs').onclick = e => { const b = e.target.closest('[data-k]'); if (b) { sub = b.dataset.k; store.set('fin_sub', sub); render(); } };
   }
   for (const b of $('f-tabs').children) b.setAttribute('aria-selected', b.dataset.k === sub);
-  $('f-who').textContent = cloud() ? 'Lưu trên mây theo tài khoản ' + user.email : 'Chưa đăng nhập: chỉ lưu trong trình duyệt này';
+  $('f-who').textContent = cloud() ? 'Lưu trên mây theo tài khoản ' + A.user.email : 'Chưa đăng nhập: chỉ lưu trong trình duyệt này';
   ({ taisan: rTaiSan, hoso: rHoSo, kehoach: rKeHoach, congcu: rCongCu, nhatky: rNhatKy })[sub]();
 }
 
@@ -132,19 +133,21 @@ function render() {
 function rTaiSan() {
   const T = totals(), body = $('f-body');
   if (!T.hs.length) { body.innerHTML = `<div class="box f-empty"><h3>Chưa có tài sản nào</h3><p>Tài sản được tính từ <b>Nhật ký</b>: mỗi lần mua vàng, cổ phiếu, gửi tiết kiệm… anh ghi một dòng, app tự cộng và định giá theo giá hôm nay.</p><button type="button" id="f-go-nk">Ghi giao dịch đầu tiên</button></div>`; $('f-go-nk').onclick = () => { sub = 'nhatky'; render(); }; return; }
-  const past = totals(addDays(today(), -range)), chg = T.tong - past.tong;
+  const d0 = addDays(today(), -range), past = totals(d0);
+  let flow = 0; for (const e of J) if (e.d > d0 && (e.hd === 'mua' || e.hd === 'ban')) flow += (e.hd === 'mua' ? 1 : -1) * (+e.sl || 0) * (+e.gia || 0);
+  const chg = T.tong - past.tong - flow;
   const parts = [...CLS, 'khac'].map(k => ({ k, t: LOAI[k].t, c: COLOR[k], v: T.by[k] || 0, pct: (T.by[k] || 0) / T.tong * 100 }));
   body.innerHTML = `<div class="f-hero"><div><span class="note">Tổng tài sản</span><div class="f-big">${vnd(T.tong)}</div>
-      <div>${signed(chg)} so với ${range} ngày trước · lãi/lỗ so với vốn: ${signed(T.tong - T.von)} (${num((T.tong / T.von - 1) * 100, 1)}%)</div></div>
+      <div>Lãi/lỗ so với vốn: ${signed(T.tong - T.von)} (${num((T.tong / T.von - 1) * 100, 1)}%)</div><div class="note">Trong ${range} ngày: do giá thay đổi ${signed(chg)}${flow ? ` · tiền đưa vào thêm ${signed(flow)}` : ''}</div></div>
       <div class="seg" id="f-rg">${[30, 90, 180, 365].map(n => `<button type="button" class="${n === range ? '' : 'ghost'} sm" data-n="${n}" aria-pressed="${n === range}">${n === 365 ? '12 tháng' : n / 30 + ' tháng'}</button>`).join('')}</div>
-      <svg class="chart" id="f-ch" style="height:200px"></svg><p class="note" style="margin:0">Đường biểu đồ tính theo số tài sản anh có tại từng ngày và giá công khai ngày đó (vàng theo giá mua vào của tiệm, cổ phiếu theo giá đóng cửa).</p></div>
+      <svg class="chart" id="f-ch" style="height:200px"></svg><p class="note" style="margin:0">Đơn vị: triệu đ. Đường biểu đồ tính theo số tài sản anh có tại từng ngày và giá công khai ngày đó (vàng theo giá mua vào của tiệm, cổ phiếu theo giá đóng cửa).</p></div>
     <div class="cards" style="margin-top:14px"><div class="box"><h3>Cơ cấu tài sản</h3><div class="f-dn">${donut(parts, ty(T.tong), 'Tổng')}${legend(parts)}</div></div>
     <div class="box"><h3>Chi tiết</h3><ul class="f-list">${T.hs.sort((a, b) => b.v - a.v).map(h => {
       const L = LOAI[h.loai], up = h.v - h.von;
       return `<li><span class="f-ic">${L.ic}</span><span style="flex:1"><b>${esc(h.loai === 'vang' ? (h.ma === 'NHAN' ? 'Nhẫn SJC' : 'Vàng miếng SJC') : h.ten)}</b><br><small class="mut">${h.loai === 'tiengui' ? `Gốc ${ty(h.von)} · lãi ${num(h.rate, 2)}%/năm` : h.loai === 'bds' || h.loai === 'khac' ? 'Giá trị theo lần cập nhật gần nhất' : `${num(h.sl, 4)} ${L.slu} · giá vốn TB ${ty(h.von / h.sl)}${liveSrc(h.loai, h.ma) ? '' : ' · <i>giá tự nhập</i>'}`}</small></span>
         <span style="text-align:right"><b>${ty(h.v)}</b><br><small>${signed(up)}</small></span></li>`; }).join('')}</ul></div></div>`;
   $('f-rg').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { range = +b.dataset.n; rTaiSan(); } };
-  const pts = []; for (let i = range; i >= 0; i -= Math.max(1, Math.round(range / 60))) { const d = addDays(today(), -i); pts.push({ l: vnDate(d).slice(0, 5), v: totals(d).tong || null }); }
+  const pts = []; for (let i = range; i >= 0; i -= Math.max(1, Math.round(range / 60))) { const d = addDays(today(), -i); pts.push({ l: vnDate(d).slice(0, 5), v: totals(d).tong / 1e6 || null }); }
   chart($('f-ch'), [{ pts, color: '#18a058' }]);
 }
 
@@ -196,7 +199,7 @@ function rKeHoach() {
     const r = CLS.reduce((s, k, i) => s + m[i] / 100 * ret[k], 0), years = g('nam'), goal = g('muc') * 1e6 * (1 + g('lp') / 100) ** years, pv = g('co') * 1e6, pmt = g('gop') * 1e6;
     const sc = [['Thấp', r - 3], ['Cơ sở', r], ['Cao', r + 3]].map(([t, x]) => [t, x, fv(pv, pmt, x, years)]);
     const need = needPmt(goal, pv, r, years), base = sc[1][2];
-    const yrs = Math.ceil(years), pts = i => Array.from({ length: yrs + 1 }, (_, y) => ({ l: 'Năm ' + y, v: fv(pv, pmt, i, Math.min(y, years)) / 1e6 }));
+    const yrs = Math.ceil(years), pts = i => Array.from({ length: yrs + 1 }, (_, y) => ({ l: 'N' + y, v: fv(pv, pmt, i, Math.min(y, years)) / 1e6 }));
     $('p-out').innerHTML = `<h3>Dự phóng</h3><p class="note" style="margin-top:-6px">Theo hồ sơ <b>${esc(lv)}</b>: lợi suất bình quân giả định ${num(r, 1)}%/năm.</p>
       <div class="f-goal ${base >= goal ? 'ok' : 'no'}"><b>${base >= goal ? '✓ Có khả năng đạt' : '⚠ Chưa đủ'}</b> mục tiêu ${ty(goal)} (đã tính lạm phát) — kịch bản cơ sở được ${ty(base)}.</div>
       <table><thead><tr><th>Kịch bản</th><th>Lợi suất</th><th>Sau ${num(years, 1)} năm</th></tr></thead><tbody>${sc.map(([t, x, v]) => `<tr><td>${t}</td><td>${num(x, 1)}%</td><td><b>${ty(v)}</b></td></tr>`).join('')}</tbody></table>
@@ -244,7 +247,7 @@ function rCongCu() {
     $('c2o').innerHTML = `<p>Tháng đầu trả <b>${ty(first)}</b>${first !== last ? `, tháng cuối ${ty(last)}` : ' mỗi tháng'}.</p><p>Tổng tiền lãi: <b>${ty(tl)}</b> · tổng phải trả ${ty(a + tl)}.</p>`; };
   const c3 = () => { const cost = v('c3a') * 1e9 + v('c3b') * 1e6, rent = v('c3c') * 1e6 * (12 - Math.min(12, v('c3e'))), net = rent - v('c3d') * 1e6;
     $('c3o').innerHTML = `<p>Lợi suất gộp: <b>${num(v('c3c') * 12e6 / cost * 100, 2)}%/năm</b> · lợi suất ròng: <b>${num(net / cost * 100, 2)}%/năm</b>.</p><p>${net > 0 ? `Hoàn vốn bằng tiền thuê sau khoảng <b>${num(cost / net, 1)} năm</b> (chưa tính tăng giá đất).` : 'Tiền thuê chưa đủ bù chi phí.'}</p>`; };
-  const c4 = () => { const gh = (D?.goldHistory || []).filter(p => p.barSell && p.barBuy), a = v('c4a') * 1e6, mo = Math.max(1, v('c4n'));
+  const c4 = () => { const gh = (A.D?.goldHistory || []).filter(p => p.barSell && p.barBuy), a = v('c4a') * 1e6, mo = Math.max(1, v('c4n'));
     const d0 = addDays(today(), -Math.round(mo * 30.4)), start = gh.find(p => p.d >= d0), end = gh.at(-1);
     if (!start || !end) { $('c4o').innerHTML = '<p class="note">Chưa đủ lịch sử giá vàng cho khoảng này (app có khoảng ' + gh.length + ' ngày).</p>'; return; }
     const luong = a / (start.barSell * 1e6), gold = luong * end.barBuy * 1e6, save = a * (1 + v('c4r') / 100 * mo / 12);
@@ -279,9 +282,9 @@ function rNhatKy() {
     const l = $('nk-loai').value, L = LOAI[l], hd = $('nk-hd').value;
     $('nk-u').textContent = '(' + L.unit + ')'; $('nk-slu').textContent = L.slu ? '(' + L.slu + ')' : '';
     $('nk-sl-w').hidden = !L.slu; $('nk-lai-w').hidden = l !== 'tiengui' || hd !== 'mua';
-    $('nk-mas').innerHTML = l === 'vang' ? L.mas.map(([k, t]) => `<option value="${k}">${t}</option>`).join('') : l === 'cophieu' ? (D?.stocks || []).map(s => `<option value="${s.sym}">`).join('') : l === 'tienao' ? (D?.coins || []).map(c => `<option value="${c.ma}">${esc(c.ten)}</option>`).join('') : '';
+    $('nk-mas').innerHTML = l === 'vang' ? L.mas.map(([k, t]) => `<option value="${k}">${t}</option>`).join('') : l === 'cophieu' ? (A.D?.stocks || []).map(s => `<option value="${s.sym}">`).join('') : l === 'tienao' ? (A.D?.coins || []).map(c => `<option value="${c.ma}">${esc(c.ten)}</option>`).join('') : '';
     if (l === 'vang' && !$('nk-ma').value) $('nk-ma').value = 'SJC';
-    const ma = $('nk-ma').value.trim().toUpperCase(), p = l === 'tienao' ? (D?.coins || []).find(c => c.ma === ma)?.price : (() => { const x = unitPrice(l, ma); return x && L.k ? x / L.k : null; })();
+    const ma = $('nk-ma').value.trim().toUpperCase(), p = l === 'tienao' ? (A.D?.coins || []).find(c => c.ma === ma)?.price : (() => { const x = unitPrice(l, ma); return x && L.k ? x / L.k : null; })();
     $('nk-gia').placeholder = p ? 'Hôm nay ≈ ' + num(p, l === 'tienao' ? 2 : 1) : '';
   };
   $('nk-loai').onchange = () => { $('nk-ma').value = ''; syncForm(); }; $('nk-hd').onchange = syncForm; $('nk-ma').onchange = syncForm; syncForm();
