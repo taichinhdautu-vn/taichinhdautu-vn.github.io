@@ -771,7 +771,7 @@ function renderFuel() {
   if (!FUEL) return;
   const cur = FUEL.current?.prices || {}, H = (FUEL.history || []).filter(h => h[fuP] != null);
   const last = H.at(-1), prev = H.at(-2);
-  $('fu-info').textContent = `${FUEL.nguon}. Giá hiện hành${FUEL.current?.d ? ' từ ' + FUEL.current.d.split('-').reverse().join('/') : ''} · ${H.length} kỳ điều chỉnh đã lưu.`;
+  $('fu-info').textContent = `${FUEL.nguon}. Giá hiện hành${H.length ? ' áp dụng từ kỳ ' + H.at(-1).d.split('-').reverse().join('/') : ''} · ${H.length} kỳ điều chỉnh đã lưu.`;
   $('fu-tiles').innerHTML = Object.entries(FUN).filter(([k]) => cur[k]).map(([k, t]) => { const hs = (FUEL.history || []).filter(h => h[k] != null), a = hs.at(-1)?.[k], b = hs.at(-2)?.[k], ch = a && b ? a - b : null;
     return `<div class="tile" data-fu="${k}" style="cursor:pointer;${k === fuP ? 'border-color:var(--acc)' : ''}"><span class="note">${esc(t)}</span><b>${num(cur[k].v1, 0)}</b><span class="note">đ/lít · vùng 2: ${num(cur[k].v2, 0)}</span><br>${ch == null ? '' : `<span class="${ch > 0 ? 'down' : ch < 0 ? 'up' : 'mut'}">${ch > 0 ? '▲ +' : ch < 0 ? '▼ ' : '= '}${num(ch, 0)} đ so với kỳ trước</span>`}</div>`; }).join('');
   $('fu-p').innerHTML = `<span class="note">Biểu đồ: <b>${esc(FUN[fuP])}</b>, giá vùng 1 qua các kỳ điều chỉnh.</span>`;

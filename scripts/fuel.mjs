@@ -24,6 +24,10 @@ const lines = html => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/s
   .replace(/<\/t[dh]>/gi, ' | ').replace(/<\/(tr|p|div|li|h\d|table|section|article)>|<br\s*\/?>/gi, '\n')
   .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
   .split('\n').map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+// Tách HTML thành chuỗi: tiêu đề (h1–h4) và từng dòng bảng (ô nối bằng " | ")
+const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/\s+/g, ' ').trim();
+const tokens = html => [...html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').matchAll(/<h[1-4][^>]*>[\s\S]*?<\/h[1-4]>|<tr[\s\S]*?<\/tr>|<table\b|<\/table>/gi)]
+  .map(m => m[0].startsWith('<tr') ? { tr: [...m[0].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(c => strip(c[1])) } : m[0].startsWith('<h') ? { h: strip(m[0]) } : { t: m[0] });
 const prices = s => (s.match(/\b\d{2}[.,]\d{3}\b/g) || []).map(x => +x.replace(/[.,]/, '')).filter(v => v > 8000 && v < 60000);
 const isoOf = s => { const m = s.match(/\b(\d{1,2})[/.-](\d{1,2})[/.-](20\d{2})\b/); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : null; };
 const match = row => PRODUCTS.find(([, , re]) => re.test(row));
@@ -32,30 +36,39 @@ const old = await (async () => { try { return JSON.parse(await fs.readFile(FILE,
 const status = {};
 let current = old.current || null;
 
-// 1. Giá hiện tại (vùng 1, vùng 2)
+// 1. Giá hiện tại (bảng đầu tiên của Petrolimex: cột Giá vùng 1, Giá vùng 2)
 try {
-  const H0 = await text('https://giaxanghomnay.com/'), L = lines(H0), cur = {};
-  status._len = H0.length; status._mau = L.filter(l => /DO|RON|vùng/i.test(l)).slice(0, 6).join(' ## ').slice(0, 600) || L.slice(0, 15).join(' ## ').slice(0, 600);
-  let when = null;
-  for (const row of L) {
-    if (!when && /c(ậ|a)p nh(ậ|a)t|hi(ệ|e)u l(ự|u)c|(á|a)p d(ụ|u)ng/i.test(row)) when = isoOf(row) || when;
-    const p = match(row), v = prices(row);
-    if (p && v.length && !cur[p[0]]) cur[p[0]] = { ten: p[1], v1: v[0], v2: v[1] ?? null };
+  const H0 = await text('https://giaxanghomnay.com/'), T = tokens(H0), cur = {};
+  let i1 = -1, i2 = -1, inTab = false, done = false;
+  for (const k of T) {
+    if (done) break;
+    if (k.t) { if (/^<table/i.test(k.t)) { inTab = true; i1 = i2 = -1; } else { if (inTab && Object.keys(cur).length) done = true; inTab = false; } continue; }
+    if (!k.tr) continue;
+    const head = k.tr.findIndex(c => /vùng 1/i.test(c)); if (head >= 0) { i1 = head; i2 = k.tr.findIndex(c => /vùng 2/i.test(c)); continue; }
+    if (i1 < 0) continue;
+    const p = match(k.tr[0]); if (!p || cur[p[0]]) continue;
+    const v1 = prices(k.tr[i1] || '')[0], v2 = i2 >= 0 ? prices(k.tr[i2] || '')[0] : null;
+    if (v1) cur[p[0]] = { ten: p[1], v1, v2: v2 ?? null };
   }
   if (!cur.do05) throw new Error('không thấy giá dầu DO 0,05S');
+  const when = isoOf((H0.match(/Petrolimex c(ậ|a)p nh(ậ|a)t\s*(\d{4}-\d{2}-\d{2})/i) || [])[3]?.split('-').reverse().join('/') || '');
   current = { d: when, prices: cur };
   status['Giá hiện tại'] = 'ok';
 } catch (e) { status['Giá hiện tại'] = 'lỗi: ' + (e.message || e); console.error(e); }
 
-// 2. Lịch sử các kỳ điều chỉnh (giá vùng 1)
+// 2. Lịch sử các kỳ điều chỉnh (giá vùng 1): tiêu đề "Ngày dd/mm/yyyy" rồi bảng Giá cũ | Giá mới
 const hist = new Map((old.history || []).map(h => [h.d, h]));
 try {
-  const L = lines(await text('https://giaxanghomnay.com/lich-su-gia-xang'));
-  let d = null, n = 0;
-  for (const row of L) {
-    const dd = isoOf(row); if (dd && !match(row)) { d = dd; continue; }
-    const p = match(row), v = prices(row);
-    if (d && p && v.length) { const h = hist.get(d) || { d }; if (h[p[0]] == null) { h[p[0]] = v[0]; n++; } hist.set(d, h); }
+  const T = tokens(await text('https://giaxanghomnay.com/lich-su-gia-xang'));
+  let d = null, iNew = -1, iOld = -1, n = 0;
+  for (const k of T) {
+    if (k.h) { const dd = isoOf(k.h); if (dd) d = dd; continue; }
+    if (!k.tr) continue;
+    const hn = k.tr.findIndex(c => /giá mới/i.test(c)); if (hn >= 0) { iNew = hn; iOld = k.tr.findIndex(c => /giá cũ/i.test(c)); continue; }
+    const p = match(k.tr[0]); if (!d || !p) continue;
+    const vNew = prices(k.tr[iNew >= 0 ? iNew : 1] || '')[0]; if (!vNew) continue;
+    const h = hist.get(d) || { d }; if (h[p[0]] == null) { h[p[0]] = vNew; n++; } hist.set(d, h);
+    if (iOld >= 0) { const vOld = prices(k.tr[iOld] || '')[0]; if (vOld) (h._cu ||= {})[p[0]] = vOld; }
   }
   if (!n) throw new Error('không đọc được bảng lịch sử');
   status['Lịch sử'] = 'ok · ' + hist.size + ' kỳ';
