@@ -145,8 +145,35 @@ function zone(series) {
   else if (trend === 1) note = 'Giá ở vùng cao và vẫn tăng: xu hướng mạnh nhưng mua lúc này rủi ro điều chỉnh lớn hơn.';
   else note = 'Giá ở vùng cao và đã chững hoặc giảm: rủi ro điều chỉnh cao.';
   if (r != null && r > 70) note += ' RSI quá mua.'; if (r != null && r < 30) note += ' RSI quá bán, dễ có nhịp hồi.';
-  return { last, pos, trend, r, z, note, from: s[0].d, n: c.length };
+  return { last, pos, trend, r, z, note, from: s[0].d, n: c.length, m1: chgN(c, 21), w1: chgN(c, 5), hiPct: (last / hi - 1) * 100 };
 }
+let ZROWS = [], ZPREM = '', ovHist = [], ovCtx = null;
+$('ov-go').onclick = async () => {
+  const b = $('ov-go'); b.disabled = true; const t0 = Date.now(); $('ov-st').className = 'status';
+  const tick = setInterval(() => $('ov-st').textContent = `Agent đang đọc ${ZROWS.length} tài sản… ${Math.round((Date.now() - t0) / 1000)} giây`, 1000);
+  ovCtx = { tai_san: ZROWS.map(x => ({ ten: x.ten, gia: +x.last.toFixed(2), don_vi: x.unit, vi_tri_pct: Math.round(x.pos), xu_huong: x.trend, rsi: x.r == null ? null : Math.round(x.r), tuan_pct: x.w1 == null ? null : +x.w1.toFixed(2), thang_pct: x.m1 == null ? null : +x.m1.toFixed(2), cach_dinh_pct: +x.hiPct.toFixed(1), tu_ngay: x.from })), sjc: ZPREM.trim(), usd_vnd: D.world?.usdvnd, so_hai_tham_lam: (D.fearGreed || []).at(-1)?.v };
+  try {
+    const r = await agCall({ mode: 'overview', context: ovCtx, report: REPORT?.tong_quan || '' }); const d = r.data; $('ov-st').textContent = '';
+    if (!d) $('ov-out').innerHTML = `<p style="white-space:pre-wrap">${esc(r.text)}</p>`;
+    else {
+      const ord = { cao: 0, vua: 1, thap: 2 }, col = { cao: '#ff6f59', vua: '#d9a31c', thap: '#8a9aa6' }, lab = { cao: 'Rất đáng chú ý', vua: 'Đáng chú ý', thap: 'Theo dõi' };
+      $('ov-out').innerHTML = `<p style="font-size:17px;margin:0 0 10px">${esc(d.tom_tat)}</p>
+      ${(d.diem_nhan || []).slice().sort((a, b) => (ord[a.muc] ?? 3) - (ord[b.muc] ?? 3)).map(x => `<div style="border-left:4px solid ${col[x.muc] || '#8a9aa6'};padding:6px 10px;margin:8px 0;background:var(--card);border-radius:0 10px 10px 0"><small style="color:${col[x.muc] || 'inherit'};font-weight:700">${esc(lab[x.muc] || '')}${x.tai_san ? ' · ' + esc(x.tai_san) : ''}</small><div style="font-weight:600">${esc(x.tieu_de)}</div><div style="font-size:15px">${esc(x.noi_dung)}</div></div>`).join('')}
+      ${d.rui_ro_chung ? `<p style="margin:10px 0 0"><b class="down">Rủi ro chung:</b> ${esc(d.rui_ro_chung)}</p>` : ''}
+      ${(d.can_theo_doi || []).length ? `<p style="margin:10px 0 0;font-weight:600">Cần theo dõi</p><ul class="pts">${d.can_theo_doi.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}
+      <p class="note">${REPORT?.tong_quan ? 'Có dùng tin tức từ báo cáo sáng.' : 'Chưa có báo cáo sáng: agent chỉ dựa trên số liệu giá.'}</p>`;
+    }
+    ovHist = [{ role: 'user', text: 'Phân tích tổng quan' }, { role: 'model', text: r.text.slice(0, 2500) }]; $('ov-chat').hidden = false;
+  } catch (e) { $('ov-st').className = 'status err'; $('ov-st').textContent = e.message; }
+  finally { clearInterval(tick); b.disabled = false; }
+};
+$('ov-chat').onsubmit = async e => {
+  e.preventDefault(); const q = $('ov-q').value.trim(); if (!q) return; $('ov-q').value = '';
+  const add = (who, txt) => { const d = document.createElement('div'); d.style.cssText = `padding:8px 10px;border-radius:10px;margin:6px 0;white-space:pre-wrap;font-size:15px;${who === 'user' ? 'background:var(--card);margin-left:20%' : 'border:1px solid var(--line)'}`; d.textContent = txt; $('ov-msgs').append(d); return d; };
+  add('user', q); const w = add('model', 'Đang trả lời…');
+  try { const r = await agCall({ mode: 'chat', question: q, context: ovCtx, history: ovHist }); w.textContent = r.text; ovHist.push({ role: 'user', text: q }, { role: 'model', text: r.text }); }
+  catch (e2) { w.textContent = e2.message; }
+};
 function renderZones() {
   const rows = [];
   const add = (ten, series, unit, d = 2) => { const z = zone(series); if (z) rows.push({ ten, unit, d, ...z }); };
@@ -163,6 +190,7 @@ function renderZones() {
   let premNote = '';
   if (prem.length > 3) { const avg = prem.slice(0, -1).reduce((a, b) => a + b, 0) / (prem.length - 1); premNote = ` Chênh với thế giới ${num(prem.at(-1), 1)} tr/lượng, ${prem.at(-1) > avg * 1.1 ? 'cao hơn' : prem.at(-1) < avg * 0.9 ? 'thấp hơn' : 'gần bằng'} mức bình thường (${num(avg, 1)}).`; }
   else if (gh.length && w.goldVnd) premNote = ` SJC đang cao hơn thế giới ${num(gh.at(-1).barSell - w.goldVnd, 1)} tr/lượng (${num((gh.at(-1).barSell / w.goldVnd - 1) * 100, 0)}%).`;
+  ZROWS = rows; ZPREM = premNote;
   const tr = t => t === 1 ? '<span class="up">Đang lên</span>' : t === -1 ? '<span class="down">Đang xuống</span>' : '<span class="mut">Đi ngang</span>';
   const zc = z => z === 'thấp' ? '#0a8a4a' : z === 'cao' ? '#ff6f59' : '#d9a31c';
   $('z-table').innerHTML = `<thead><tr><th>Tài sản</th><th class="n">Giá</th><th>Vị trí giá trong giai đoạn</th><th>Xu hướng</th><th class="n">RSI</th><th>Đánh giá</th></tr></thead><tbody>${rows.map(x => `<tr><td><b>${esc(x.ten)}</b><br><small class="mut">từ ${esc(dmy(x.from))}</small></td><td class="n">${num(x.last, x.d)}<br><small class="mut">${esc(x.unit)}</small></td>

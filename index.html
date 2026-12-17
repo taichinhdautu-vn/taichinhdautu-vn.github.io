@@ -109,6 +109,11 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
       <li>Giá ở vùng thấp nhưng xu hướng vẫn xuống thường có nghĩa là chưa tạo đáy: rẻ hơn chưa chắc là đã đến lúc. Thời điểm thuận hơn thường là khi giá còn ở vùng thấp hoặc giữa và xu hướng bắt đầu chuyển lên.</li>
       <li>Vàng SJC được đánh giá thêm theo mức chênh với giá thế giới: chênh càng cao so với bình thường thì rủi ro giảm càng lớn.</li></ul></details>
   </div>
+  <div class="box"><div class="bar" style="margin-bottom:6px"><h3 style="margin:0">Agent tổng quan</h3><button id="ov-go">Phân tích điều đáng quan tâm</button></div>
+    <p class="note" style="margin-top:0">Agent đọc bảng trên cùng báo cáo sáng (nếu có), chỉ ra những điểm nổi bật nhất trên tất cả các mảng. Mất khoảng 30–60 giây.</p>
+    <p class="status" id="ov-st"></p><div id="ov-out"></div>
+    <form id="ov-chat" hidden style="margin-top:10px"><div id="ov-msgs"></div><div class="row" style="flex-wrap:nowrap"><input id="ov-q" placeholder="Hỏi thêm, ví dụ: vàng hay chứng khoán đang rủi ro hơn?" style="flex:1"><button type="submit">Gửi</button></div></form>
+  </div>
   <div class="box"><h3>So sánh mức tăng giảm (%, mốc 0 = đầu kỳ)</h3><svg class="chart" id="o-chart" style="height:280px"></svg><div class="row note" id="o-legend"></div></div>
   <div class="box"><h3>Bảng giá từng ngày</h3><div class="scroll" id="o-table"></div><p class="note">Giá vàng SJC trong nước bắt đầu ghi từ 17/12/2026. Chứng khoán chỉ có ngày giao dịch; ngày nghỉ lấy giá phiên trước.</p></div>
 </section>
@@ -239,6 +244,6 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
