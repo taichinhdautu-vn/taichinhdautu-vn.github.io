@@ -82,6 +82,7 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
     <h1>Trợ lý đầu tư</h1>
     <p id="upd">Đang tải dữ liệu…</p>
     <nav id="nav">
+      <a href="#tong-quan">Tổng quan</a>
       <a href="#vang-bac">Vàng bạc</a>
       <a href="#chung-khoan">Chứng khoán</a>
       <a href="#tien-ao">Tiền ảo</a>
@@ -91,6 +92,13 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 </header>
 
 <main class="wrap">
+
+<section class="tab" id="t-tong-quan">
+  <div class="bar"><h2>Tổng quan theo ngày</h2><div class="seg" id="o-range" style="margin:0"><button data-r="7" aria-pressed="false">7 ngày</button><button data-r="30" aria-pressed="true">30 ngày</button><button data-r="90" aria-pressed="false">90 ngày</button></div></div>
+  <div class="grid" id="o-tiles"></div>
+  <div class="box"><h3>So sánh mức tăng giảm (%, mốc 0 = đầu kỳ)</h3><svg class="chart" id="o-chart" style="height:280px"></svg><div class="row note" id="o-legend"></div></div>
+  <div class="box"><h3>Bảng giá từng ngày</h3><div class="scroll" id="o-table"></div><p class="note">Giá vàng SJC trong nước bắt đầu ghi từ 17/12/2026. Chứng khoán chỉ có ngày giao dịch; ngày nghỉ lấy giá phiên trước.</p></div>
+</section>
 
 <section class="tab" id="t-vang-bac">
   <div class="bar"><h2>Vàng bạc</h2></div>
@@ -187,6 +195,6 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
