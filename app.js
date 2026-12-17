@@ -224,6 +224,7 @@ for (const id of ['t-tiles', 't-table']) {
 segPick($('t-range'), 'r', r => { tRange = +r; selCoin(tSel); });
 
 // ====== Bất động sản ======
+let openPlot = -1;
 let sb = null, user = null, plots = [], map = null, layer = null, picking = false;
 if (window.supabase && !SUPABASE_URL.startsWith('__')) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -346,24 +347,32 @@ function renderPlots(fit = true) {
   const o = $('o-plot'); drawPins(fit);
   if (!plots.length) { o.innerHTML = '<div class="empty">Chưa có vị trí nào. Bấm “+ Thêm vị trí”: nhập địa chỉ rồi ghim bằng địa chỉ, bằng bản đồ hoặc bằng vị trí anh đang đứng.</div>'; return; }
   const rows = plots.map(p => { const ob = [...(p.obs || [])].sort((a, z) => a.d < z.d ? -1 : 1).filter(x => dg(x, p) != null); const f = ob[0], l = ob.at(-1); return { p, f, l, ch: f && l && f !== l ? (dg(l, p) / dg(f, p) - 1) * 100 : null }; });
-  o.innerHTML = `<div class="box"><h3>So sánh nhanh (triệu đồng/m²)</h3><table class="stack"><thead><tr><th>Vị trí</th><th class="n">Lần đầu</th><th class="n">Gần nhất</th><th class="n">Thay đổi</th><th class="n">Số lần ghi</th></tr></thead><tbody>
-  ${rows.map(r => `<tr><td><b>${esc(r.p.ten)}</b></td><td class="n">${r.f ? num(dg(r.f, r.p), 1) + ` <small class="mut">${esc(dmy(r.f.d))}</small>` : '—'}</td><td class="n">${r.l ? num(dg(r.l, r.p), 1) + ` <small class="mut">${esc(dmy(r.l.d))}</small>` : '—'}</td><td class="n">${r.ch != null ? pct(r.ch) : '—'}</td><td class="n">${(r.p.obs || []).length}</td></tr>`).join('')}</tbody></table></div>
-  <div class="cards">${plots.map((p, i) => { const ob = [...(p.obs || [])].sort((a, z) => a.d < z.d ? -1 : 1); const l = ob.filter(x => dg(x, p) != null).at(-1);
-   return `<div class="lst" data-i="${i}"><h4>${esc(p.ten)}</h4><div class="m">${esc(p.dia_chi)}${p.dt ? ' · ' + num(p.dt, 1) + ' m²' : ''}${p.loai ? ' · ' + esc(p.loai) : ''}</div>
-   <div class="m">${p.lat != null ? `Đã ghim: ${num(p.lat, 5)}, ${num(p.lng, 5)} · <a href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Google Maps</a>` : '<span class="down">Chưa ghim vị trí</span>'}</div>
-   <div class="p">${l ? num(dg(l, p), 1) + ' tr/m²' : 'Chưa có giá'}</div>
-   ${(p.anh || []).filter(okImg).length ? `<div class="row">${p.anh.filter(okImg).map(u => `<img src="${u}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px">`).join('')}</div>` : ''}
-   <svg class="chart" id="pc-${i}" style="height:150px"></svg>
-   <table><thead><tr><th>Ngày</th><th class="n">Giá (tỷ)</th><th class="n">tr/m²</th><th>Nguồn</th></tr></thead><tbody>${ob.map(x => `<tr><td>${esc(dmy(x.d))}/${esc(String(x.d).slice(2, 4))}</td><td class="n">${num(x.gia_ty)}</td><td class="n">${num(dg(x, p), 1)}</td><td>${esc(x.nguon)}</td></tr>`).join('')}</tbody></table>
-   <form class="obsf form" hidden><div><label>Ngày</label><input name="d" type="date" value="${today10()}"></div><div><label>Giá (tỷ)</label><input name="g" type="number" step="0.01" inputmode="decimal"></div><div><label>Hoặc tr/m²</label><input name="u" type="number" step="0.1" inputmode="decimal"></div><div class="wide"><label>Nguồn</label><input name="n"></div><div class="wide"><button type="submit">Ghi giá</button></div></form>
-   <form class="geof" hidden><label>Tọa độ hoặc link Google Maps đầy đủ</label><div class="row"><input name="td" style="flex:1"><button type="submit">Lưu</button></div></form>
-   <div class="row"><button class="ghost sm" data-a="see">Xem trên bản đồ</button><button class="ghost sm" data-a="img">Thêm ảnh</button>${(p.anh || []).length ? '<button class="ghost sm" data-a="noimg">Xóa ảnh</button>' : ''}<button class="ghost sm" data-a="obs">Thêm giá</button><button class="ghost sm" data-a="pin">Ghim theo địa chỉ</button><button class="ghost sm" data-a="fix">Sửa tọa độ</button><button class="ghost sm" data-a="del">Xóa</button></div>
+  const sorted = rows.map((r, i) => ({ ...r, i })).sort((a, b) => (b.ch ?? -1e9) - (a.ch ?? -1e9));
+  o.innerHTML = `<div class="box" style="padding:8px 12px"><div class="row" style="justify-content:space-between;padding:6px 0"><b>${plots.length} lô đang theo dõi</b><span class="note">Bấm “Chi tiết” để xem biểu đồ, lịch sử giá, thêm ảnh</span></div>
+  ${sorted.map(({ p, f, l, ch, i }) => { const open = openPlot === i; const img = (p.anh || []).find(okImg); const ob = [...(p.obs || [])].sort((a, z) => a.d < z.d ? -1 : 1);
+   return `<div class="prow" data-i="${i}" style="border-top:1px solid var(--line);padding:8px 0">
+   <div style="display:grid;grid-template-columns:${img ? '44px ' : ''}minmax(0,1fr) auto;gap:10px;align-items:center">
+    ${img ? `<img src="${img}" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px">` : ''}
+    <div><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.ten)}</div>
+     <div class="note" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${l ? `<b style="color:var(--acc)">${num(dg(l, p), 1)} tr/m²</b>` : 'chưa có giá'}${ch != null ? ' · ' + pct(ch) : ''}${p.dt ? ' · ' + num(p.dt, 0) + ' m²' : ''} · ${(p.obs || []).length} lần ghi${p.lat == null ? ' · <span class="down">chưa ghim</span>' : ''}</div></div>
+    <div class="row" style="flex-wrap:nowrap"><button class="ghost sm" data-a="see" >Bản đồ</button><button class="ghost sm" data-a="open">${open ? 'Thu gọn' : 'Chi tiết'}</button></div>
+   </div>
+   ${open ? `<div style="margin-top:8px">
+    <div class="m">${esc(p.dia_chi)}${p.loai ? ' · ' + esc(p.loai) : ''}${p.lat != null ? ` · <a href="${esc(mapUrl(p))}" target="_blank" rel="noopener">Google Maps</a>` : ''}${/^https:\/\//.test(p.url || '') ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">Tin gốc</a>` : ''}</div>
+    ${(p.anh || []).filter(okImg).length ? `<div class="row" style="margin-top:6px">${p.anh.filter(okImg).map(u => `<img src="${u}" alt="" style="width:72px;height:72px;object-fit:cover;border-radius:8px">`).join('')}</div>` : ''}
+    ${ob.filter(x => dg(x, p) != null).length > 1 ? `<svg class="chart" id="pc-${i}" style="height:140px"></svg>` : ''}
+    <table style="margin-top:6px"><thead><tr><th>Ngày</th><th class="n">Giá (tỷ)</th><th class="n">tr/m²</th><th>Nguồn</th></tr></thead><tbody>${ob.map(x => `<tr><td>${esc(dmy(x.d))}/${esc(String(x.d).slice(2, 4))}</td><td class="n">${num(x.gia_ty)}</td><td class="n">${num(dg(x, p), 1)}</td><td>${esc(x.nguon)}</td></tr>`).join('')}</tbody></table>
+    <form class="obsf form" hidden style="margin-top:8px"><div><label>Ngày</label><input name="d" type="date" value="${today10()}"></div><div><label>Giá (tỷ)</label><input name="g" type="number" step="0.01" inputmode="decimal"></div><div><label>Hoặc tr/m²</label><input name="u" type="number" step="0.1" inputmode="decimal"></div><div class="wide"><label>Nguồn</label><input name="n"></div><div class="wide"><button type="submit">Ghi giá</button></div></form>
+    <form class="geof" hidden style="margin-top:8px"><label>Tọa độ hoặc link Google Maps đầy đủ</label><div class="row"><input name="td" style="flex:1"><button type="submit">Lưu</button></div></form>
+    <div class="row" style="margin-top:8px"><button class="ghost sm" data-a="obs">Thêm giá</button><button class="ghost sm" data-a="img">Thêm ảnh</button>${(p.anh || []).length ? '<button class="ghost sm" data-a="noimg">Xóa ảnh</button>' : ''}<button class="ghost sm" data-a="pin">Ghim theo địa chỉ</button><button class="ghost sm" data-a="fix">Sửa tọa độ</button><button class="ghost sm" data-a="del">Xóa lô</button></div>
+   </div>` : ''}
    <p class="status" style="margin:0"></p></div>`; }).join('')}</div>`;
-  plots.forEach((p, i) => chart($('pc-' + i), [{ pts: [...(p.obs || [])].sort((a, z) => a.d < z.d ? -1 : 1).map(x => ({ l: dmy(x.d), v: dg(x, p) })), color: '#00897b' }]));
+  if (openPlot >= 0 && $('pc-' + openPlot)) { const p = plots[openPlot]; chart($('pc-' + openPlot), [{ pts: [...(p.obs || [])].sort((a, z) => a.d < z.d ? -1 : 1).map(x => ({ l: dmy(x.d), v: dg(x, p) })), color: '#00897b' }]); }
 }
 $('o-plot').addEventListener('click', async e => {
   const b = e.target.closest('button[data-a]'); if (!b) return; const card = b.closest('[data-i]'); const p = plots[+card.dataset.i]; if (!p) return;
   const st = card.querySelector('.status');
+  if (b.dataset.a === 'open') { openPlot = openPlot === +card.dataset.i ? -1 : +card.dataset.i; renderPlots(false); return; }
   if (b.dataset.a === 'obs') { const f = card.querySelector('.obsf'); f.hidden = !f.hidden; return; }
   if (b.dataset.a === 'see') { if (p.lat == null) { st.className = 'status err'; st.textContent = 'Chưa ghim tọa độ: bấm “Ghim theo địa chỉ” hoặc “Sửa tọa độ”.'; } else focusPlot(p); return; }
   if (b.dataset.a === 'noimg') { if (b.dataset.c) { p.anh = []; await savePlot(p); renderPlots(false); } else { b.dataset.c = 1; b.textContent = 'Bấm lần nữa để xóa ảnh'; } return; }
@@ -377,7 +386,7 @@ $('o-plot').addEventListener('click', async e => {
     inp.click(); return;
   }
   if (b.dataset.a === 'fix') { const f = card.querySelector('.geof'); f.hidden = !f.hidden; return; }
-  if (b.dataset.a === 'del') { if (b.dataset.c) { await delPlot(p); renderPlots(); } else { b.dataset.c = 1; b.textContent = 'Bấm lần nữa để xóa'; } return; }
+  if (b.dataset.a === 'del') { if (b.dataset.c) { await delPlot(p); openPlot = -1; renderPlots(); } else { b.dataset.c = 1; b.textContent = 'Bấm lần nữa để xóa'; } return; }
   if (b.dataset.a === 'pin') { b.disabled = true; st.textContent = 'Đang tìm…'; try { const g = await geocode(p.dia_chi); if (!g) throw 0; p.lat = g.lat; p.lng = g.lng; await savePlot(p); renderPlots(); } catch { st.className = 'status err'; st.textContent = 'Không tìm được địa chỉ. Dùng “Sửa tọa độ”.'; b.disabled = false; } }
 });
 $('o-plot').addEventListener('submit', async e => {
