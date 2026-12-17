@@ -85,3 +85,12 @@ html[data-theme=light] #gate{background:radial-gradient(120% 80% at 50% 0%,#ffe9
 .tagb.new{background:var(--acc);color:var(--btnink)}.tagb.down{background:var(--up);color:#06210f}
 .wt-r .row button,.wt-r .row a{min-height:34px;font-size:13px}
 .hs-files:has(> .note){display:block}
+/* hỏi bằng giọng nói */
+#vc{position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.vc-card{width:min(560px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+@media(min-width:700px){#vc{align-items:center}.vc-card{border-radius:24px}}
+.vc-mic{display:block;margin:16px auto 6px;width:86px;height:86px;border-radius:50%;font-size:36px;background:var(--btn)!important;color:var(--btnink)!important;box-shadow:0 0 0 0 var(--glow)}
+.vc-mic.on{animation:vcp 1.2s infinite}
+@keyframes vcp{0%{box-shadow:0 0 0 0 rgba(245,166,35,.55)}100%{box-shadow:0 0 0 22px rgba(245,166,35,0)}}
+.vc-q{font-weight:600;margin-top:8px}.vc-a{white-space:pre-wrap;margin-top:8px;line-height:1.55;font-size:17px}
+#mic{min-height:44px;width:48px;font-size:20px;padding:0}

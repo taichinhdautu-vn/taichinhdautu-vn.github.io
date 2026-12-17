@@ -1178,6 +1178,75 @@ loadData().then(d => {
   for (const f of [renderTicker, renderOverview, renderZones, renderVang, renderCK, renderCoin]) { try { f(); } catch (e) { console.error(e); } }
   dataReady = true; tryInitOv();
 });
+
+// ====== Hỏi nhanh bằng giọng nói ======
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recOn = false;
+const nrm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+const nv = (v, d = 1) => v == null || isNaN(v) ? 'chưa có số' : Number(v).toLocaleString('vi-VN', { maximumFractionDigits: d });
+const chgTxt = (a, b, u = '') => a != null && b ? (a === b ? 'không đổi so với hôm trước' : `${a > b ? 'tăng' : 'giảm'} ${nv(Math.abs(a - b), 2)}${u} (${nv(Math.abs(a / b - 1) * 100, 2)}%) so với hôm trước`) : '';
+function quickAnswer(q) {
+  const t = nrm(q); if (!D) return null;
+  const gh = (D.goldHistory || []).filter(p => p.barSell), g = gh.at(-1), g0 = gh.at(-2);
+  const out = [];
+  if (/vang|sjc|nhan/.test(t)) {
+    out.push(`Vàng miếng SJC: mua vào ${nv(g?.barBuy)} triệu, bán ra ${nv(g?.barSell)} triệu đồng một lượng, ${chgTxt(g?.barSell, g0?.barSell, ' triệu')}.`);
+    if (g?.ringSjcSell || gh.findLast?.(p => p.ringSjcSell)) { const r = g?.ringSjcSell ? g : gh.findLast(p => p.ringSjcSell); out.push(`Nhẫn SJC bán ra ${nv(r.ringSjcSell)} triệu một lượng.`); }
+    if (false) out.push(`Nhẫn SJC bán ra ${nv(g.ringSjcSell)} triệu một lượng.`);
+    { const gp = D.world?.goldPct || 0; out.push(`Vàng thế giới ${nv(D.world?.gold, 0)} đô la một ounce, ${Math.abs(gp) < 0.01 ? 'đi ngang' : (gp > 0 ? 'tăng ' : 'giảm ') + nv(Math.abs(gp), 2) + '%'} trong ngày.`); }
+  }
+  if (/\bbac\b/.test(t)) out.push(`Bạc thế giới ${nv(D.world?.silver, 2)} đô la một ounce.`);
+  if (/vn.?index|chung khoan|thi truong|co phieu/.test(t)) { const v = (D.indices || []).find(i => i.sym === 'VNINDEX')?.series || []; out.push(`VN-Index phiên ${dmy(v.at(-1)?.d)} đạt ${nv(v.at(-1)?.c, 2)} điểm, ${chgTxt(v.at(-1)?.c, v.at(-2)?.c, ' điểm').replace('hôm trước', 'phiên trước')}.`); }
+  for (const st of D.stocks || []) if (new RegExp('\\b' + st.sym.toLowerCase() + '\\b').test(t)) { const v = st.series; out.push(`Mã ${st.sym}: ${nv(v.at(-1)?.c, 2)} nghìn đồng, ${chgTxt(v.at(-1)?.c, v.at(-2)?.c, ' nghìn').replace('hôm trước', 'phiên trước')}.`); }
+  for (const c of D.coins || []) if (new RegExp('\\b(' + c.ma.toLowerCase() + '|' + nrm(c.ten) + ')\\b').test(t)) out.push(`${c.ten}: ${nv(c.price, c.price > 100 ? 0 : 2)} đô la, 24 giờ qua ${c.pct24 >= 0 ? 'tăng' : 'giảm'} ${nv(Math.abs(c.pct24), 2)}%.`);
+  if (/dau|xang|diesel/.test(t) && FUEL?.current?.prices) { const P = FUEL.current.prices, H = (FUEL.history || []).filter(h => h.do05); out.push(`Dầu DO 0,05S ${nv(P.do05?.v1, 0)} đồng một lít${H.length > 1 ? `, kỳ ${dmy(H.at(-1).d)} ${H.at(-1).do05 < H.at(-2).do05 ? 'giảm' : 'tăng'} ${nv(Math.abs(H.at(-1).do05 - H.at(-2).do05), 0)} đồng` : ''}. Xăng RON 95-III ${nv(P.ron95_3?.v1, 0)}, E5 RON 92 ${nv(P.e5?.v1, 0)} đồng một lít.`); }
+  if (/usd|ty gia|do la|dola|do my/.test(t)) out.push(`Tỷ giá đô la Mỹ khoảng ${nv(D.world?.usdvnd, 0)} đồng.`);
+  if (/tai san|cua toi|danh muc/.test(t)) { const T = window.finTotals?.(); out.push(T ? `Tổng tài sản ghi trong nhật ký là ${nv(T.tong / 1e9, 2)} tỷ đồng, ${T.tong >= T.von ? 'lãi' : 'lỗ'} ${nv(Math.abs(T.tong - T.von) / 1e6, 1)} triệu so với vốn.` : 'Anh chưa ghi tài sản nào trong mục Tài chính, Nhật ký.'); }
+  if (/tin|ban tin|van tai|cang|phap luat|quy dinh/.test(t) && NEWS) {
+    const cat = /phap luat|quy dinh|luat/.test(t) ? 'phapluat' : 'vantai';
+    const it = uniq(NEWS.items.filter(i => i.cat === cat).sort((a, b) => String(b.t).localeCompare(String(a.t)))).slice(0, 3);
+    if (it.length) out.push((cat === 'vantai' ? 'Tin vận tải mới: ' : 'Quy định mới: ') + it.map((i, k) => `${k + 1}. ${i.title}.`).join(' '));
+  }
+  if (/nha dat|tin rao|bat dong san/.test(t) && typeof WTR !== 'undefined') { const n = WTR.filter(x => x.first_seen > wtSeen()).length; out.push(`Có ${n} tin rao mới khớp tiêu chí theo dõi.`); }
+  return out.length ? out.join('\n') : null;
+}
+function speak(txt) {
+  if (!$('vc-tts').checked || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt.replace(/\n/g, '. ')); u.lang = 'vi-VN'; u.rate = 1.02;
+  const v = speechSynthesis.getVoices().find(x => /^vi/i.test(x.lang)); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+async function askVoice(q) {
+  q = q.trim(); if (!q) return;
+  $('vc-q').textContent = '“' + q + '”'; const a = $('vc-a');
+  const local = quickAnswer(q);
+  if (local) { a.textContent = local; speak(local); return; }
+  if (!(sb && user)) { a.textContent = 'Câu này cần hỏi AI. Anh đăng nhập để dùng.'; return; }
+  a.textContent = 'Đang hỏi AI…';
+  try { const r = await agCall({ mode: 'chat', question: q + ' (Trả lời ngắn gọn 2-4 câu, dễ nghe khi đọc to.)', context: ovContext(), history: [] }); a.textContent = r.text; speak(r.text); }
+  catch (e) { a.textContent = 'AI chưa trả lời được: ' + e.message; }
+}
+function openVoice(auto) { $('vc').hidden = false; $('vc-a').textContent = ''; $('vc-q').textContent = ''; if (!SR) $('vc-st').textContent = 'Trình duyệt này chưa hỗ trợ nhận giọng nói, anh gõ câu hỏi bên dưới.'; else if (auto) listen(); }
+function closeVoice() { $('vc').hidden = true; try { rec?.abort(); } catch {} window.speechSynthesis?.cancel(); }
+function listen() {
+  if (!SR) return; if (recOn) { rec.stop(); return; }
+  rec = new SR(); rec.lang = 'vi-VN'; rec.interimResults = true; rec.maxAlternatives = 1;
+  let finalT = '';
+  rec.onstart = () => { recOn = true; $('vc-mic').classList.add('on'); $('vc-st').textContent = 'Đang nghe… nói xong sẽ tự trả lời.'; window.speechSynthesis?.cancel(); };
+  rec.onresult = e => { let it = ''; for (const r of e.results) (r.isFinal ? (finalT = r[0].transcript) : (it += r[0].transcript)); $('vc-q').textContent = '“' + (finalT || it) + '”'; };
+  rec.onerror = e => { $('vc-st').textContent = e.error === 'not-allowed' ? 'Chưa cho phép dùng micro: vào Cài đặt trình duyệt để cho phép.' : 'Không nghe rõ, anh thử lại.'; };
+  rec.onend = () => { recOn = false; $('vc-mic').classList.remove('on'); $('vc-st').textContent = 'Bấm micro để hỏi tiếp.'; if (finalT) askVoice(finalT); };
+  rec.start();
+}
+$('mic').onclick = () => openVoice(true);
+$('vc-mic').onclick = listen;
+$('vc-x').onclick = closeVoice;
+$('vc').addEventListener('click', e => { if (e.target.id === 'vc') closeVoice(); });
+$('vc-f').onsubmit = e => { e.preventDefault(); askVoice($('vc-in').value); $('vc-in').value = ''; };
+$('vc-sug').onclick = e => { const b = e.target.closest('button'); if (b) askVoice(b.textContent); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('vc').hidden) closeVoice(); });
+
 // Cầu nối cho fin.js
 window.APP = { brief: () => renderBrief(), get D() { return D; }, get sb() { return sb; }, get user() { return user; }, $, esc, num, store, chart };
 }

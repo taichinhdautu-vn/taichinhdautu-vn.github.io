@@ -164,7 +164,7 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 .br-g small{color:var(--mut);display:block}.br-g b{font-size:18px}
 .br h4{margin:12px 0 4px;font-size:15px}.br ul{margin:0;padding-left:18px}.br li{margin:3px 0;font-size:15px}.br li a{color:inherit}
 </style>
-<link rel="stylesheet" href="skin.css?v=4">
+<link rel="stylesheet" href="skin.css?v=5">
 </head>
 <body>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="g-h">
@@ -201,6 +201,18 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
   <div class="theme"><span class="note">Giao diện</span><div class="seg" id="th-seg" role="group" aria-label="Giao diện"><button type="button" data-t="dark">🌙 Tối</button><button type="button" data-t="light">☀️ Sáng</button><button type="button" data-t="auto">Tự động</button></div></div>
 </aside>
 <div id="side-bg" hidden></div>
+<div id="vc" hidden role="dialog" aria-modal="true" aria-labelledby="vc-h">
+ <div class="vc-card">
+  <div class="row" style="justify-content:space-between"><h3 id="vc-h" style="margin:0">🎙️ Hỏi nhanh</h3><button type="button" class="ghost sm" id="vc-x" aria-label="Đóng">✕</button></div>
+  <button type="button" id="vc-mic" class="vc-mic" aria-label="Bấm để nói">🎙️</button>
+  <p class="note" id="vc-st" style="text-align:center">Bấm micro rồi nói, ví dụ: “Giá vàng hôm nay thế nào?”</p>
+  <div class="vc-q" id="vc-q"></div>
+  <div class="vc-a" id="vc-a" aria-live="polite"></div>
+  <form id="vc-f" class="row" style="margin-top:10px"><input id="vc-in" placeholder="Hoặc gõ câu hỏi…" style="flex:1"><button type="submit" class="sm">Hỏi</button></form>
+  <div class="row" id="vc-sug" style="margin-top:10px"><button type="button" class="ghost sm">Giá vàng hôm nay</button><button type="button" class="ghost sm">VN-Index thế nào</button><button type="button" class="ghost sm">Giá dầu diesel</button><button type="button" class="ghost sm">Bitcoin bao nhiêu</button><button type="button" class="ghost sm">Tin vận tải mới</button><button type="button" class="ghost sm">Tài sản của tôi</button></div>
+  <label class="row note" style="margin-top:10px;font-weight:400"><input type="checkbox" id="vc-tts" style="width:auto;min-height:0" checked> Đọc to câu trả lời</label>
+ </div>
+</div>
 <nav id="btm" aria-label="Điều hướng nhanh"><a href="#tong-quan"><i>🏠</i>Trang chủ</a><a href="#tai-chinh"><i>💼</i>Tài sản</a><a href="#chung-khoan" data-mk="1"><i>📈</i>Thị trường</a><a href="#bds"><i>🏡</i>Nhà đất</a><button type="button" id="btm-more"><i>☰</i>Thêm</button></nav>
 <header id="hdr">
   <div class="wrap">
@@ -438,7 +450,7 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=38"></script>
+<script src="app.js?v=39"></script>
 <script src="fin.js?v=4"></script>
 </body>
 </html>
