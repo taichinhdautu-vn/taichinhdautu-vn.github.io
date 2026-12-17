@@ -89,6 +89,10 @@ function route() {
   const k = tabs.includes(hk) ? hk : 'tong-quan';
   for (const t of tabs) $('t-' + t).classList.toggle('on', t === k);
   for (const a of $('nav').querySelectorAll('a')) a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  const mkt = ['vang-bac', 'chung-khoan', 'tien-ao'].includes(k);
+  for (const a of document.querySelectorAll('#btm a')) (a.getAttribute('href') === '#' + k || (a.dataset.mk && mkt)) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  for (const a of document.querySelectorAll('.mk a')) a.getAttribute('href') === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  scrollTo({ top: 0 });
   for (const s of charts.keys()) draw(s);
   if (k === 'bds') initMap();
   if (k === 'tai-chinh') window.finRefresh?.();
@@ -989,6 +993,26 @@ addEventListener('scroll', () => { const c = scrollY > 120 ? true : scrollY < 40
 const wide = () => matchMedia('(min-width:1000px)').matches;
 function sideOpen(on) { document.body.classList.toggle('side-open', on); $('side-bg').hidden = !on; $('menu').setAttribute('aria-expanded', on); }
 function sideMini(on) { document.body.classList.toggle('side-mini', on); store.set('side_mini', on); $('menu').setAttribute('aria-expanded', !on); setTimeout(() => { for (const s of charts.keys()) draw(s); }, 260); }
+// Giao diện tối / sáng / tự động
+function applyTheme(t) {
+  try { localStorage.setItem('theme', t); } catch {}
+  const r = t === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : t;
+  document.documentElement.dataset.theme = r;
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', r === 'light' ? '#ffffff' : '#14161b');
+  for (const b of $('th-seg').children) b.setAttribute('aria-pressed', b.dataset.t === t);
+  setTimeout(() => { for (const s of charts.keys()) draw(s); }, 50);
+}
+$('th-seg').onclick = e => { const b = e.target.closest('[data-t]'); if (b) applyTheme(b.dataset.t); };
+applyTheme((() => { try { return localStorage.getItem('theme') || 'dark'; } catch { return 'dark'; } })());
+$('btm-more').onclick = () => sideOpen(true);
+// Lời chào trang chủ
+function hello() {
+  const h = new Date().getHours(), n = store.get('ten', '');
+  $('hello-d').textContent = new Date().toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
+  $('hello-n').textContent = (h < 11 ? 'Chào buổi sáng' : h < 14 ? 'Chào buổi trưa' : h < 18 ? 'Chào buổi chiều' : 'Chào buổi tối') + (n ? ', ' + n : '') + ' 👋';
+}
+$('hello-n').onclick = () => { const n = prompt('Tên hiển thị trong lời chào:', store.get('ten', '')); if (n != null) { store.set('ten', n.trim().slice(0, 30)); hello(); } };
+hello();
 $('menu').onclick = () => wide() ? sideMini(!document.body.classList.contains('side-mini')) : sideOpen(!document.body.classList.contains('side-open'));
 $('side-x').onclick = () => wide() ? sideMini(!document.body.classList.contains('side-mini')) : sideOpen(false);
 $('side-bg').onclick = () => sideOpen(false);

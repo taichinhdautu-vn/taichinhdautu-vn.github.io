@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trợ lý đầu tư</title>
 <meta name="description" content="Bảng theo dõi vàng bạc, chứng khoán, tiền ảo và sổ theo dõi giá đất có bản đồ.">
-<meta name="theme-color" content="#00463c">
+<meta name="theme-color" content="#14161b">
+<script>try{const t=localStorage.getItem("theme")||"dark";document.documentElement.dataset.theme=t==="auto"?(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"):t}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -163,6 +164,7 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 .br-g small{color:var(--mut);display:block}.br-g b{font-size:18px}
 .br h4{margin:12px 0 4px;font-size:15px}.br ul{margin:0;padding-left:18px}.br li{margin:3px 0;font-size:15px}.br li a{color:inherit}
 </style>
+<link rel="stylesheet" href="skin.css?v=1">
 </head>
 <body>
 <div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="g-h">
@@ -196,8 +198,10 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
     <a href="cntt/" title="Tin CNTT"><span class="ic" aria-hidden="true">💻</span><span class="tx">Tin CNTT ↗</span></a>
     <a href="docbao/" title="Đọc báo"><span class="ic" aria-hidden="true">📰</span><span class="tx">Đọc báo ↗</span></a>
   </nav>
+  <div class="theme"><span class="note">Giao diện</span><div class="seg" id="th-seg" role="group" aria-label="Giao diện"><button type="button" data-t="dark">🌙 Tối</button><button type="button" data-t="light">☀️ Sáng</button><button type="button" data-t="auto">Tự động</button></div></div>
 </aside>
 <div id="side-bg" hidden></div>
+<nav id="btm" aria-label="Điều hướng nhanh"><a href="#tong-quan"><i>🏠</i>Trang chủ</a><a href="#tai-chinh"><i>💼</i>Tài sản</a><a href="#chung-khoan" data-mk="1"><i>📈</i>Thị trường</a><a href="#bds"><i>🏡</i>Nhà đất</a><button type="button" id="btm-more"><i>☰</i>Thêm</button></nav>
 <header id="hdr">
   <div class="wrap">
     <div class="top"><div style="display:flex;align-items:center;gap:12px"><button type="button" id="menu" aria-label="Mở menu chức năng" aria-expanded="false" aria-controls="side">☰</button><h1>Trợ lý đầu tư</h1></div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><p id="upd">Đang tải dữ liệu…</p><div id="who"></div></div></div>
@@ -208,6 +212,8 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 <main class="wrap">
 
 <section class="tab" id="t-tong-quan">
+  <div class="hello"><div><span class="note" id="hello-d"></span><br><b id="hello-n">Xin chào</b></div><button type="button" id="mic" class="ghost" aria-label="Hỏi bằng giọng nói" title="Hỏi bằng giọng nói">🎙️</button></div>
+  <div class="qk"><a href="#vang-bac"><i>🥇</i>Vàng bạc</a><a href="#chung-khoan"><i>📈</i>Chứng khoán</a><a href="#tien-ao"><i>🪙</i>Tiền ảo</a><a href="#bds"><i>🏡</i>Nhà đất</a><a href="#tai-chinh"><i>💼</i>Tài sản</a><a href="#van-tai"><i>🚛</i>Vận tải</a><a href="#phap-luat"><i>⚖️</i>Pháp luật</a><a href="docbao/"><i>📰</i>Đọc báo</a><a href="cntt/"><i>💻</i>Tin CNTT</a><a href="#xu-huong"><i>🔥</i>Xu hướng</a></div>
   <div class="box br" id="brief" aria-live="polite"><div class="row" style="justify-content:space-between"><h3 style="margin:0">☀️ Bản tin hôm nay</h3><span class="note" id="br-d"></span></div><div id="br-body"><div class="skel" style="height:80px"></div></div></div>
   <div class="ai" id="ai-card" aria-live="polite">
     <div class="row" style="justify-content:space-between"><h3>Nhận định AI hôm nay</h3><div class="row"><button class="sm" id="ov-go">Phân tích lại</button></div></div>
@@ -235,6 +241,7 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 <section class="tab" id="t-tai-chinh"></section>
 
 <section class="tab" id="t-vang-bac">
+  <div class="mk" role="group" aria-label="Thị trường"><a href="#vang-bac">🥇 Vàng bạc</a><a href="#chung-khoan">📈 Chứng khoán</a><a href="#tien-ao">🪙 Tiền ảo</a></div>
   <div class="bar"><h2>Vàng bạc</h2></div>
   <div class="grid" id="v-tiles"></div>
   <div class="two">
@@ -249,6 +256,7 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 </section>
 
 <section class="tab" id="t-chung-khoan">
+  <div class="mk" role="group" aria-label="Thị trường"><a href="#vang-bac">🥇 Vàng bạc</a><a href="#chung-khoan">📈 Chứng khoán</a><a href="#tien-ao">🪙 Tiền ảo</a></div>
   <div class="bar"><h2>Chứng khoán</h2></div>
   <div class="grid" id="c-tiles"></div>
   <div class="two">
@@ -271,6 +279,7 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 </section>
 
 <section class="tab" id="t-tien-ao">
+  <div class="mk" role="group" aria-label="Thị trường"><a href="#vang-bac">🥇 Vàng bạc</a><a href="#chung-khoan">📈 Chứng khoán</a><a href="#tien-ao">🪙 Tiền ảo</a></div>
   <div class="bar"><h2>Tiền ảo</h2></div>
   <div class="grid" id="t-tiles"></div>
   <div class="two">
@@ -411,7 +420,7 @@ body.compact #menu{min-height:36px;width:40px;font-size:19px}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=35"></script>
+<script src="app.js?v=36"></script>
 <script src="fin.js?v=4"></script>
 </body>
 </html>
