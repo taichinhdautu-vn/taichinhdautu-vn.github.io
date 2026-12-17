@@ -27,7 +27,7 @@ const lines = html => html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/s
 // Tách HTML thành chuỗi: tiêu đề (h1–h4) và từng dòng bảng (ô nối bằng " | ")
 const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/\s+/g, ' ').trim();
 const tokens = html => [...html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').matchAll(/<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>|Ngày\s*\d{1,2}\/\d{1,2}\/20\d{2}|<tr[\s\S]*?<\/tr>|<table\b|<\/table>/gi)]
-  .map(m => /^Ngày/.test(m[0]) ? { h: m[0] } : m[0].startsWith('<tr') ? { tr: [...m[0].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(c => strip(c[1])) } : m[0].startsWith('<h') ? { h: strip(m[0]) } : { t: m[0] });
+  .map(m => /^ngày/i.test(m[0]) ? { h: m[0] } : m[0].startsWith('<tr') ? { tr: [...m[0].matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(c => strip(c[1])) } : m[0].startsWith('<h') ? { h: strip(m[0]) } : { t: m[0] });
 const prices = s => (s.match(/\b\d{2}[.,]\d{3}\b/g) || []).map(x => +x.replace(/[.,]/, '')).filter(v => v > 8000 && v < 60000);
 const isoOf = s => { const m = s.match(/\b(\d{1,2})[/.-](\d{1,2})[/.-](20\d{2})\b/); return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : null; };
 const match = row => PRODUCTS.find(([, , re]) => re.test(row));
