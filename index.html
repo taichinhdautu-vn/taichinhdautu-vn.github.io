@@ -6,6 +6,11 @@
 <title>Trợ lý đầu tư</title>
 <meta name="description" content="Bảng theo dõi vàng bạc, chứng khoán, tiền ảo và sổ theo dõi giá đất có bản đồ.">
 <meta name="theme-color" content="#00463c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Đầu tư">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -27,24 +32,48 @@ a{color:var(--acc)}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-header{background:var(--g);color:#fff;padding:20px 0 0}
-header h1{font-size:clamp(30px,6vw,44px);color:#fff}
-header p{margin:6px 0 14px;color:var(--lime);font-size:15px}
-nav{display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;color:#d7ead0;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600}
+header{background:linear-gradient(160deg,#00463c 0%,#0a5a4c 60%,#0d6b57 100%);color:#fff;padding:18px 0 0;position:sticky;top:0;z-index:1000;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+header .top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 16px}
+header h1{font-size:clamp(28px,5.5vw,40px);color:#fff;letter-spacing:-.5px}
+header p{margin:4px 0 0;color:var(--lime);font-size:14px}
+#tick{display:flex;gap:8px;overflow-x:auto;margin:12px 0 10px;scrollbar-width:none}
+#tick::-webkit-scrollbar{display:none}
+#tick a{flex:none;display:flex;flex-direction:column;padding:6px 12px;border-radius:10px;background:rgba(255,255,255,.09);color:#fff;text-decoration:none;font-size:12px;line-height:1.3;min-width:104px}
+#tick a b{font:700 16px/1.2 "Inter Tight",sans-serif}
+#tick .u{color:#9ff0b8}#tick .d{color:#ffb3a6}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#d7ead0;text-decoration:none;padding:11px 15px;border-radius:12px 12px 0 0;font-weight:600;font-size:15px;transition:background .15s}
+nav a:hover{background:rgba(255,255,255,.08)}
 nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.ai{background:linear-gradient(135deg,#00463c,#0b6152);color:#fff;border-radius:18px;padding:18px 18px 14px;margin-bottom:18px;box-shadow:0 6px 24px rgba(0,70,60,.25)}
+.ai h3{font-size:20px;color:#fff;margin:0}
+.ai .lead{font-size:17px;margin:10px 0 4px;line-height:1.5}
+.ai .meta{font-size:13px;color:#cfe6dc}
+.ai .pt{background:rgba(255,255,255,.08);border-left:4px solid #8a9aa6;border-radius:0 12px 12px 0;padding:8px 12px;margin:8px 0}
+.ai .pt small{font-weight:700}.ai .pt div{font-size:15px}
+.ai .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 14px}
+.ai button{background:#e6f5c8;color:#00463c}
+.ai button.ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.ai input{background:rgba(255,255,255,.95);color:#10201c}
+.ai .msg{padding:8px 10px;border-radius:10px;margin:6px 0;white-space:pre-wrap;font-size:15px;background:rgba(255,255,255,.1)}
+.ai .msg.me{background:rgba(255,255,255,.22);margin-left:20%}
+.ai a{color:#e6f5c8}
+.skel{background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.18),rgba(255,255,255,.08));background-size:200% 100%;animation:sk 1.4s infinite;border-radius:8px;height:14px;margin:8px 0}
+@keyframes sk{to{background-position:-200% 0}}
 main{padding:20px 0 40px}
 section.tab{display:none}section.tab.on{display:block}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
 .bar h2{font-size:clamp(24px,4.5vw,34px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-bottom:18px}
-.tile{background:var(--card);border-radius:14px;padding:14px}
+.tile{background:var(--card);border-radius:14px;padding:14px;border:1px solid transparent;transition:border-color .15s,transform .15s}
+.tile[data-sym],.tile[data-ma]{cursor:pointer}.tile[data-sym]:hover,.tile[data-ma]:hover{border-color:var(--line);transform:translateY(-1px)}
 .tile small{display:block;color:var(--mut);font-size:13px}
 .tile b{display:block;font:700 clamp(22px,3.5vw,30px)/1.15 "Inter Tight",sans-serif;margin:4px 0}
 .tile span{font-size:14px;font-weight:600}
 .two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
-.box{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+.box{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:18px;background:light-dark(#fff,#0f1b19);box-shadow:0 1px 3px light-dark(rgba(16,32,28,.05),transparent)}
 .box h3{font-size:19px;margin-bottom:10px}
 .seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .seg button{min-height:36px;padding:0 12px;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
@@ -78,10 +107,10 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 </style>
 </head>
 <body>
-<header>
+<header id="hdr">
   <div class="wrap">
-    <h1>Trợ lý đầu tư</h1>
-    <p id="upd">Đang tải dữ liệu…</p>
+    <div class="top"><h1>Trợ lý đầu tư</h1><p id="upd">Đang tải dữ liệu…</p></div>
+    <div id="tick" aria-label="Giá chính"></div>
     <nav id="nav">
       <a href="#tong-quan">Tổng quan</a>
       <a href="#vang-bac">Vàng bạc</a>
@@ -97,6 +126,13 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 <main class="wrap">
 
 <section class="tab" id="t-tong-quan">
+  <div class="ai" id="ai-card" aria-live="polite">
+    <div class="row" style="justify-content:space-between"><h3>Nhận định AI hôm nay</h3><div class="row"><button class="sm" id="ov-go">Phân tích lại</button></div></div>
+    <div id="ov-out"><div class="skel" style="width:90%"></div><div class="skel" style="width:75%"></div><div class="skel" style="width:60%"></div></div>
+    <p class="meta" id="ov-st"></p>
+    <form id="ov-chat" hidden style="margin-top:6px"><div id="ov-msgs"></div><div class="row" style="flex-wrap:nowrap"><input id="ov-q" placeholder="Hỏi thêm: vàng hay chứng khoán đang rủi ro hơn?" style="flex:1"><button type="submit" class="sm">Gửi</button></div></form>
+    <p class="meta" style="margin:8px 0 0">AI đọc toàn bộ số liệu dưới đây và báo cáo sáng. Chỉ để tham khảo, có thể sai; không phải khuyến nghị mua bán.</p>
+  </div>
   <div class="bar"><h2>Tổng quan theo ngày</h2><div class="seg" id="o-range" style="margin:0"><button data-r="7" aria-pressed="false">7 ngày</button><button data-r="30" aria-pressed="true">30 ngày</button><button data-r="90" aria-pressed="false">90 ngày</button></div></div>
   <div class="grid" id="o-tiles"></div>
   <div class="box"><h3>Đánh giá vùng giá và thời điểm</h3>
@@ -108,11 +144,6 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
       <li><b>RSI</b>: trên 70 là quá mua (dễ điều chỉnh), dưới 30 là quá bán (dễ hồi).</li>
       <li>Giá ở vùng thấp nhưng xu hướng vẫn xuống thường có nghĩa là chưa tạo đáy: rẻ hơn chưa chắc là đã đến lúc. Thời điểm thuận hơn thường là khi giá còn ở vùng thấp hoặc giữa và xu hướng bắt đầu chuyển lên.</li>
       <li>Vàng SJC được đánh giá thêm theo mức chênh với giá thế giới: chênh càng cao so với bình thường thì rủi ro giảm càng lớn.</li></ul></details>
-  </div>
-  <div class="box"><div class="bar" style="margin-bottom:6px"><h3 style="margin:0">Agent tổng quan</h3><button id="ov-go">Phân tích điều đáng quan tâm</button></div>
-    <p class="note" style="margin-top:0">Agent đọc bảng trên cùng báo cáo sáng (nếu có), chỉ ra những điểm nổi bật nhất trên tất cả các mảng. Mất khoảng 30–60 giây.</p>
-    <p class="status" id="ov-st"></p><div id="ov-out"></div>
-    <form id="ov-chat" hidden style="margin-top:10px"><div id="ov-msgs"></div><div class="row" style="flex-wrap:nowrap"><input id="ov-q" placeholder="Hỏi thêm, ví dụ: vàng hay chứng khoán đang rủi ro hơn?" style="flex:1"><button type="submit">Gửi</button></div></form>
   </div>
   <div class="box"><h3>So sánh mức tăng giảm (%, mốc 0 = đầu kỳ)</h3><svg class="chart" id="o-chart" style="height:280px"></svg><div class="row note" id="o-legend"></div></div>
   <div class="box"><h3>Bảng giá từng ngày</h3><div class="scroll" id="o-table"></div><p class="note">Giá vàng SJC trong nước bắt đầu ghi từ 17/12/2026. Chứng khoán chỉ có ngày giao dịch; ngày nghỉ lấy giá phiên trước.</p></div>
@@ -244,6 +275,6 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

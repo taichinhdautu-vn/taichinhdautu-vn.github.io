@@ -147,31 +147,50 @@ function zone(series) {
   if (r != null && r > 70) note += ' RSI quá mua.'; if (r != null && r < 30) note += ' RSI quá bán, dễ có nhịp hồi.';
   return { last, pos, trend, r, z, note, from: s[0].d, n: c.length, m1: chgN(c, 21), w1: chgN(c, 5), hiPct: (last / hi - 1) * 100 };
 }
-let ZROWS = [], ZPREM = '', ovHist = [], ovCtx = null;
-$('ov-go').onclick = async () => {
-  const b = $('ov-go'); b.disabled = true; const t0 = Date.now(); $('ov-st').className = 'status';
-  const tick = setInterval(() => $('ov-st').textContent = `Agent đang đọc ${ZROWS.length} tài sản… ${Math.round((Date.now() - t0) / 1000)} giây`, 1000);
-  ovCtx = { tai_san: ZROWS.map(x => ({ ten: x.ten, gia: +x.last.toFixed(2), don_vi: x.unit, vi_tri_pct: Math.round(x.pos), xu_huong: x.trend, rsi: x.r == null ? null : Math.round(x.r), tuan_pct: x.w1 == null ? null : +x.w1.toFixed(2), thang_pct: x.m1 == null ? null : +x.m1.toFixed(2), cach_dinh_pct: +x.hiPct.toFixed(1), tu_ngay: x.from })), sjc: ZPREM.trim(), usd_vnd: D.world?.usdvnd, so_hai_tham_lam: (D.fearGreed || []).at(-1)?.v };
+let ZROWS = [], ZPREM = '', ovHist = [], ovCtx = null, ovBusy = false;
+const vnToday = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+function ovContext() {
+  return { tai_san: ZROWS.map(x => ({ ten: x.ten, gia: +x.last.toFixed(2), don_vi: x.unit, vi_tri_pct: Math.round(x.pos), xu_huong: x.trend, rsi: x.r == null ? null : Math.round(x.r), tuan_pct: x.w1 == null ? null : +x.w1.toFixed(2), thang_pct: x.m1 == null ? null : +x.m1.toFixed(2), cach_dinh_pct: +x.hiPct.toFixed(1), tu_ngay: x.from })), sjc: ZPREM.trim(), usd_vnd: D?.world?.usdvnd, so_hai_tham_lam: (D?.fearGreed || []).at(-1)?.v };
+}
+function renderOv(res) {
+  const d = res?.data, out = $('ov-out');
+  const rep = REPORT?.tong_quan ? `<p class="lead" style="font-size:15px;opacity:.95"><b>Báo cáo sáng ${esc(dmy(REPORT.ngay || ''))}:</b> ${esc(REPORT.tong_quan)}</p>` : '';
+  if (!res) { out.innerHTML = rep || '<p class="lead">Chưa có nhận định nào. Bấm “Phân tích lại” để AI đọc toàn bộ số liệu.</p>'; return; }
+  if (!d) { out.innerHTML = rep + `<p class="lead" style="white-space:pre-wrap">${esc(res.text || '')}</p>`; return; }
+  const ord = { cao: 0, vua: 1, thap: 2 }, col = { cao: '#ffb3a6', vua: '#ffe08a', thap: '#cfe6dc' }, lab = { cao: 'Rất đáng chú ý', vua: 'Đáng chú ý', thap: 'Theo dõi' };
+  const pts = (d.diem_nhan || []).slice().sort((a, b) => (ord[a.muc] ?? 3) - (ord[b.muc] ?? 3));
+  out.innerHTML = `<p class="lead">${esc(d.tom_tat)}</p>
+    <div class="cols">${pts.map(x => `<div class="pt" style="border-left-color:${col[x.muc] || '#cfe6dc'}"><small style="color:${col[x.muc] || '#cfe6dc'}">${esc(lab[x.muc] || 'Theo dõi')}${x.tai_san ? ' · ' + esc(x.tai_san) : ''}</small><div style="font-weight:700">${esc(x.tieu_de)}</div><div>${esc(x.noi_dung)}</div></div>`).join('')}</div>
+    ${d.rui_ro_chung ? `<p style="margin:10px 0 0"><b style="color:#ffb3a6">Rủi ro chung:</b> ${esc(d.rui_ro_chung)}</p>` : ''}
+    ${(d.can_theo_doi || []).length ? `<p style="margin:10px 0 0;font-weight:700">Cần theo dõi</p><ul class="pts" style="margin-top:2px">${d.can_theo_doi.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}${rep}`;
+}
+function ovStamp(t) { $('ov-st').className = 'meta'; $('ov-st').textContent = t ? 'Phân tích lúc ' + new Date(t).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) + (REPORT?.tong_quan ? ' · có dùng báo cáo sáng' : ' · chỉ dựa trên số liệu giá') : ''; }
+async function runOv(auto) {
+  if (ovBusy || !ZROWS.length) return; ovBusy = true;
+  const b = $('ov-go'); b.disabled = true; const t0 = Date.now();
+  if (!store.get('ov_last', null)) $('ov-out').innerHTML = '<div class="skel" style="width:90%"></div><div class="skel" style="width:75%"></div><div class="skel" style="width:60%"></div>';
+  const tick = setInterval(() => { $('ov-st').className = 'meta'; $('ov-st').textContent = `AI đang đọc ${ZROWS.length} tài sản… ${Math.round((Date.now() - t0) / 1000)} giây`; }, 1000);
+  ovCtx = ovContext();
   try {
-    const r = await agCall({ mode: 'overview', context: ovCtx, report: REPORT?.tong_quan || '' }); const d = r.data; $('ov-st').textContent = '';
-    if (!d) $('ov-out').innerHTML = `<p style="white-space:pre-wrap">${esc(r.text)}</p>`;
-    else {
-      const ord = { cao: 0, vua: 1, thap: 2 }, col = { cao: '#ff6f59', vua: '#d9a31c', thap: '#8a9aa6' }, lab = { cao: 'Rất đáng chú ý', vua: 'Đáng chú ý', thap: 'Theo dõi' };
-      $('ov-out').innerHTML = `<p style="font-size:17px;margin:0 0 10px">${esc(d.tom_tat)}</p>
-      ${(d.diem_nhan || []).slice().sort((a, b) => (ord[a.muc] ?? 3) - (ord[b.muc] ?? 3)).map(x => `<div style="border-left:4px solid ${col[x.muc] || '#8a9aa6'};padding:6px 10px;margin:8px 0;background:var(--card);border-radius:0 10px 10px 0"><small style="color:${col[x.muc] || 'inherit'};font-weight:700">${esc(lab[x.muc] || '')}${x.tai_san ? ' · ' + esc(x.tai_san) : ''}</small><div style="font-weight:600">${esc(x.tieu_de)}</div><div style="font-size:15px">${esc(x.noi_dung)}</div></div>`).join('')}
-      ${d.rui_ro_chung ? `<p style="margin:10px 0 0"><b class="down">Rủi ro chung:</b> ${esc(d.rui_ro_chung)}</p>` : ''}
-      ${(d.can_theo_doi || []).length ? `<p style="margin:10px 0 0;font-weight:600">Cần theo dõi</p><ul class="pts">${d.can_theo_doi.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}
-      <p class="note">${REPORT?.tong_quan ? 'Có dùng tin tức từ báo cáo sáng.' : 'Chưa có báo cáo sáng: agent chỉ dựa trên số liệu giá.'}</p>`;
-    }
-    ovHist = [{ role: 'user', text: 'Phân tích tổng quan' }, { role: 'model', text: r.text.slice(0, 2500) }]; $('ov-chat').hidden = false;
-  } catch (e) { $('ov-st').className = 'status err'; $('ov-st').textContent = e.message; }
-  finally { clearInterval(tick); b.disabled = false; }
-};
+    const r = await agCall({ mode: 'overview', context: ovCtx, report: REPORT?.tong_quan || '' });
+    const saved = { t: Date.now(), day: vnToday(), data: r.data, text: r.text };
+    store.set('ov_last', saved); renderOv(saved); clearInterval(tick); ovStamp(saved.t);
+    ovHist = [{ role: 'user', text: 'Phân tích tổng quan' }, { role: 'model', text: (r.text || '').slice(0, 2500) }]; $('ov-chat').hidden = false;
+  } catch (e) { clearInterval(tick); $('ov-st').className = 'meta'; $('ov-st').textContent = (auto ? 'Chưa tự phân tích được: ' : '') + e.message; const s = store.get('ov_last', null); renderOv(s); }
+  finally { b.disabled = false; ovBusy = false; }
+}
+function initOv() {
+  const s = store.get('ov_last', null);
+  renderOv(s); if (s) { ovStamp(s.t); ovCtx = ovContext(); ovHist = [{ role: 'user', text: 'Phân tích tổng quan' }, { role: 'model', text: (s.text || '').slice(0, 2500) }]; $('ov-chat').hidden = !user; }
+  if (!user) { $('ov-st').textContent = (s ? $('ov-st').textContent + ' · ' : '') + 'Đăng nhập (tab Bất động sản) để AI tự phân tích mỗi ngày.'; return; }
+  if (!s || s.day !== vnToday()) runOv(true);
+}
+$('ov-go').onclick = () => runOv(false);
 $('ov-chat').onsubmit = async e => {
   e.preventDefault(); const q = $('ov-q').value.trim(); if (!q) return; $('ov-q').value = '';
-  const add = (who, txt) => { const d = document.createElement('div'); d.style.cssText = `padding:8px 10px;border-radius:10px;margin:6px 0;white-space:pre-wrap;font-size:15px;${who === 'user' ? 'background:var(--card);margin-left:20%' : 'border:1px solid var(--line)'}`; d.textContent = txt; $('ov-msgs').append(d); return d; };
-  add('user', q); const w = add('model', 'Đang trả lời…');
-  try { const r = await agCall({ mode: 'chat', question: q, context: ovCtx, history: ovHist }); w.textContent = r.text; ovHist.push({ role: 'user', text: q }, { role: 'model', text: r.text }); }
+  const add = (me, txt) => { const d = document.createElement('div'); d.className = 'msg' + (me ? ' me' : ''); d.textContent = txt; $('ov-msgs').append(d); return d; };
+  add(true, q); const w = add(false, 'Đang trả lời…');
+  try { const r = await agCall({ mode: 'chat', question: q, context: ovCtx || ovContext(), history: ovHist }); w.textContent = r.text; ovHist.push({ role: 'user', text: q }, { role: 'model', text: r.text }); }
   catch (e2) { w.textContent = e2.message; }
 };
 function renderZones() {
@@ -316,7 +335,7 @@ $('ag-chat').onsubmit = async e => {
   try { const r = await agCall({ sym: cSel, mode: 'chat', question: q, context: agCtx, history: agHist }); w.textContent = r.text; agHist.push({ role: 'user', text: q }, { role: 'model', text: r.text }); }
   catch (e2) { w.textContent = e2.message; }
 };
-fetch(`https://raw.githubusercontent.com/${REPO}/main/data/analysis.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j) { REPORT = j; if (cSel) agReset(); } }).catch(() => {});
+fetch(`https://raw.githubusercontent.com/${REPO}/main/data/analysis.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j) { REPORT = j; if (cSel) agReset(); if (!ovBusy && ZROWS.length) renderOv(store.get('ov_last', null)); } }).catch(() => {});
 
 // ---- Tiền ảo ----
 let tSel = 'BTC', tRange = 90;
@@ -654,18 +673,37 @@ $('k-form').onsubmit = async e => { e.preventDefault(); await addItem({ ten: $('
 renderItems();
 
 // ====== Khởi động ======
-route();
+let dataReady = false, sessionReady = !sb, ovStarted = false;
+function tryInitOv() { if (dataReady && sessionReady && !ovStarted) { ovStarted = true; try { initOv(); } catch (e) { console.error(e); } } }
+function fixHeader() { const hd = $('hdr'), nv = $('nav'); if (hd && nv) hd.style.top = -(hd.offsetHeight - nv.offsetHeight) + 'px'; }
+addEventListener('resize', fixHeader);
+function renderTicker() {
+  const w = D.world || {}, gh = (D.goldHistory || []).filter(p => p.barSell), vn = (D.indices || []).find(i => i.sym === 'VNINDEX')?.series || [], btc = (D.coins || []).find(c => c.ma === 'BTC');
+  const ch = (a, b) => a != null && b ? (a / b - 1) * 100 : null;
+  const items = [
+    ['Vàng SJC', num(gh.at(-1)?.barSell, 1) + ' tr', ch(gh.at(-1)?.barSell, gh.at(-2)?.barSell), '#vang-bac'],
+    ['Vàng TG', num(w.gold, 0) + ' $', w.goldPct, '#vang-bac'],
+    ['VN-Index', num(vn.at(-1)?.c, 1), ch(vn.at(-1)?.c, vn.at(-2)?.c), '#chung-khoan'],
+    ['Bitcoin', num(btc?.price, 0) + ' $', btc?.pct24, '#tien-ao'],
+    ['Bạc TG', num(w.silver, 2) + ' $', w.silverPct, '#vang-bac'],
+    ['USD/VND', num(w.usdvnd, 0), null, '#tong-quan'],
+  ];
+  $('tick').innerHTML = items.map(([t, v, c, href]) => `<a href="${href}"><span style="opacity:.8">${esc(t)}</span><b>${esc(v)}</b>${c == null ? '<span>&nbsp;</span>' : `<span class="${c >= 0 ? 'u' : 'd'}">${c >= 0 ? '▲' : '▼'} ${num(Math.abs(c), 2)}%</span>`}</a>`).join('');
+  fixHeader();
+}
+route(); fixHeader();
 renderAuth(); loadPlots(); loadItems();
 if (sb) {
-  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); });
-  sb.auth.onAuthStateChange((_e, s) => { const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); } });
+  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); sessionReady = true; tryInitOv(); });
+  sb.auth.onAuthStateChange((_e, s) => { const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
 }
 loadData().then(d => {
   if (!d) { $('upd').textContent = 'Chưa có dữ liệu: bộ cập nhật trên GitHub chưa chạy lần nào.'; return; }
   D = d;
-  $('upd').textContent = 'Cập nhật lúc ' + new Date(d.updated).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', year: 'numeric' });
+  $('upd').textContent = 'Cập nhật ' + new Date(d.updated).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' });
   const bad = Object.entries(d.status || {}).filter(([, v]) => v !== 'ok').map(([k]) => k);
   $('src-st').textContent = bad.length ? 'Lần cập nhật gần nhất chưa lấy được: ' + bad.join(', ') + ' (đang hiện số cũ).' : '';
-  for (const f of [renderOverview, renderZones, renderVang, renderCK, renderCoin]) { try { f(); } catch (e) { console.error(e); } }
+  for (const f of [renderTicker, renderOverview, renderZones, renderVang, renderCK, renderCoin]) { try { f(); } catch (e) { console.error(e); } }
+  dataReady = true; tryInitOv();
 });
 }

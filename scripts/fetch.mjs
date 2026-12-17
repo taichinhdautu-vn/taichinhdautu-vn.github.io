@@ -135,7 +135,8 @@ out.world = {
 
 // Vàng trong nước
 const raw = [];
-for (const [name, fn] of [['SJC', sjc], ['DOJI', doji], ['PNJ', pnj], ['Bảo Tín Minh Châu', btmc]]) {
+// SJC, DOJI, Bảo Tín Minh Châu chặn máy chủ GitHub nên chỉ gọi PNJ (có cả giá vàng miếng SJC); giá SJC theo ngày lấy ở phần lịch sử bên dưới
+for (const [name, fn] of [['PNJ', pnj]]) {
   const r = await tryRun('Vàng ' + name, fn); if (r) raw.push(...r);
 }
 const rows = [];
