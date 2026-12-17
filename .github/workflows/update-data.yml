@@ -29,6 +29,9 @@ jobs:
           node-version: 20
       - name: Lấy dữ liệu
         run: node scripts/fetch.mjs
+      - name: Lấy giá xăng dầu
+        run: node scripts/fuel.mjs
+        continue-on-error: true
       - name: Lấy tin CNTT
         run: node scripts/tech.mjs
         continue-on-error: true
