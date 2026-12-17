@@ -1,12 +1,54 @@
 {
- "updated": "2026-12-17T17:06:20.137Z",
+ "updated": "2026-12-17T17:09:09.199Z",
  "nguon": "Giá bán lẻ Petrolimex, tổng hợp từ giaxanghomnay.com",
  "status": {
-  "_len": 239563,
-  "_mau": "RON 95 ## E5 RON 92 ## Giá vùng 1 | ## Giá vùng 2 | ## Xăng E5 RON 92 Mức 2 ## Xăng E10 RON 95 Mức 5",
-  "Giá hiện tại": "lỗi: không thấy giá dầu DO 0,05S",
+  "Giá hiện tại": "ok",
   "Lịch sử": "lỗi: không đọc được bảng lịch sử"
  },
- "current": null,
- "history": []
+ "current": {
+  "d": null,
+  "prices": {
+   "e5": {
+    "ten": "Xăng E5 RON 92-II",
+    "v1": 17340,
+    "v2": 17680
+   },
+   "ron95_5": {
+    "ten": "Xăng E10 RON 95-V",
+    "v1": 20340,
+    "v2": 20740
+   },
+   "ron95_3": {
+    "ten": "Xăng E10 RON 95-III",
+    "v1": 18040,
+    "v2": 18400
+   },
+   "dauhoa": {
+    "ten": "Dầu hỏa 2-K",
+    "v1": 21690,
+    "v2": 22120
+   },
+   "do05": {
+    "ten": "Dầu DO 0,05S-II",
+    "v1": 22180,
+    "v2": 22620
+   },
+   "do001": {
+    "ten": "Dầu DO 0,001S-V",
+    "v1": 24280,
+    "v2": 24760
+   }
+  }
+ },
+ "history": [
+  {
+   "d": "2026-12-18",
+   "e5": 17340,
+   "ron95_5": 20340,
+   "ron95_3": 18040,
+   "dauhoa": 21690,
+   "do05": 22180,
+   "do001": 24280
+  }
+ ]
 }
