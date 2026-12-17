@@ -322,8 +322,9 @@ $('o-plot').addEventListener('submit', async e => {
 
 // Tìm nhanh
 function qLinks() {
-  const q = `${$('q-loai').value} ${$('q-kv').value} ${$('q-gia').value}`.trim();
-  const L = [['Facebook (bài viết)', 'https://www.facebook.com/search/posts?q=' + encodeURIComponent(q)], ['Facebook Marketplace', 'https://www.facebook.com/marketplace/search?query=' + encodeURIComponent(q)], ['Batdongsan (qua Google)', 'https://www.google.com/search?q=' + encodeURIComponent('site:batdongsan.com.vn ' + q)], ['Chợ Tốt', 'https://www.google.com/search?q=' + encodeURIComponent('site:nhatot.com ' + q)], ['Alonhadat', 'https://www.google.com/search?q=' + encodeURIComponent('site:alonhadat.com.vn ' + q)]];
+  const q = `${$('q-loai').value} ${$('q-kv').value} ${$('q-gia').value}`.replace(/[,;]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const fq = `${$('q-loai').value} ${$('q-kv').value}`.replace(/[,;]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const L = [['Facebook (bài viết)', 'https://www.facebook.com/search/posts/?q=' + encodeURIComponent(q)], ['Facebook (nhóm)', 'https://www.facebook.com/search/groups/?q=' + encodeURIComponent(fq)], ['Facebook Marketplace', 'https://www.facebook.com/marketplace/search/?query=' + encodeURIComponent(fq)], ['Batdongsan (qua Google)', 'https://www.google.com/search?q=' + encodeURIComponent('site:batdongsan.com.vn ' + q)], ['Chợ Tốt', 'https://www.google.com/search?q=' + encodeURIComponent('site:nhatot.com ' + q)], ['Alonhadat', 'https://www.google.com/search?q=' + encodeURIComponent('site:alonhadat.com.vn ' + q)]];
   $('q-links').innerHTML = L.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" style="padding:10px 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600">${esc(t)}</a>`).join('');
   store.set('q', { kv: $('q-kv').value, loai: $('q-loai').value, gia: $('q-gia').value });
 }
