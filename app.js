@@ -372,16 +372,63 @@ const dg = (o, p) => o.don_gia != null && o.don_gia !== '' ? +o.don_gia : (o.gia
 function coords(s) { const m = String(s || '').match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/); return m ? { lat: +m[1], lng: +m[2] } : null; }
 const mapUrl = p => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.lat != null ? `${p.lat},${p.lng}` : p.dia_chi || '');
 
+let gMode = 'in';
+const skipKey = 'dt_skip_login';
+const skipped = () => { try { return localStorage.getItem(skipKey) === '1'; } catch { return false; } };
+function gateMode(m) {
+  gMode = m;
+  $('g-t-in').setAttribute('aria-selected', m === 'in'); $('g-t-up').setAttribute('aria-selected', m === 'up');
+  $('g-pw-w').hidden = m === 'forgot'; $('g-pw2-w').hidden = !(m === 'up' || m === 'reset'); $('g-em').parentElement && ($('g-em').hidden = $('g-em').previousElementSibling.hidden = m === 'reset');
+  $('g-pw').autocomplete = m === 'in' ? 'current-password' : 'new-password';
+  $('g-go').textContent = { in: 'Đăng nhập', up: 'Tạo tài khoản', forgot: 'Gửi link đặt lại mật khẩu', reset: 'Lưu mật khẩu mới' }[m];
+  $('g-sub').textContent = { in: 'Đăng nhập để dữ liệu của bạn được lưu và xem được trên mọi máy.', up: 'Tạo tài khoản bằng email. Sau khi đăng ký, mở email và bấm link xác nhận.', forgot: 'Nhập email đã đăng ký, chúng tôi gửi link để đặt mật khẩu mới.', reset: 'Đặt mật khẩu mới cho tài khoản của bạn.' }[m];
+  $('g-forgot').textContent = m === 'in' ? 'Quên mật khẩu?' : '← Quay lại đăng nhập';
+  $('g-st').textContent = ''; $('g-st').className = 'status';
+}
+function showGate(on) { $('gate').hidden = !on; document.body.style.overflow = on ? 'hidden' : ''; if (on) setTimeout(() => (gMode === 'reset' ? $('g-pw') : $('g-em')).focus(), 50); }
+function initGate() {
+  $('g-t-in').onclick = () => gateMode('in'); $('g-t-up').onclick = () => gateMode('up');
+  $('g-forgot').onclick = () => gateMode(gMode === 'in' ? 'forgot' : 'in');
+  $('g-skip').onclick = () => { try { localStorage.setItem(skipKey, '1'); } catch {} showGate(false); };
+  $('g-eye').onclick = () => { const p = $('g-pw'), sh = p.type === 'password'; p.type = sh ? 'text' : 'password'; $('g-eye').textContent = sh ? 'Ẩn' : 'Hiện'; };
+  $('g-f').onsubmit = async e => {
+    e.preventDefault();
+    const st = $('g-st'), em = $('g-em').value.trim(), pw = $('g-pw').value, say = (t, err) => { st.className = err ? 'status err' : 'status'; st.textContent = t; };
+    if (gMode !== 'reset' && !/^\S+@\S+\.\S+$/.test(em)) return say('Email chưa đúng.', 1);
+    if (gMode !== 'forgot' && pw.length < 6) return say('Mật khẩu cần ít nhất 6 ký tự.', 1);
+    if ((gMode === 'up' || gMode === 'reset') && pw !== $('g-pw2').value) return say('Hai mật khẩu chưa khớp.', 1);
+    $('g-go').disabled = true; say('Đang xử lý…');
+    try {
+      if (gMode === 'in') {
+        const { error } = await sb.auth.signInWithPassword({ email: em, password: pw });
+        if (error) say(error.message === 'Invalid login credentials' ? 'Sai email hoặc mật khẩu.' : error.message === 'Email not confirmed' ? 'Email chưa xác nhận: mở hộp thư, bấm link xác nhận rồi đăng nhập lại.' : error.message, 1);
+      } else if (gMode === 'up') {
+        const { data, error } = await sb.auth.signUp({ email: em, password: pw, options: { emailRedirectTo: location.origin + location.pathname } });
+        if (error) say(/registered/i.test(error.message) ? 'Email này đã có tài khoản, hãy đăng nhập.' : error.message, 1);
+        else if (!data.session) { gateMode('in'); say('Đã tạo tài khoản. Mở email, bấm link xác nhận rồi đăng nhập tại đây.'); }
+      } else if (gMode === 'forgot') {
+        const { error } = await sb.auth.resetPasswordForEmail(em, { redirectTo: location.origin + location.pathname });
+        say(error ? error.message : 'Đã gửi. Mở email và bấm link để đặt mật khẩu mới.', !!error);
+      } else {
+        const { error } = await sb.auth.updateUser({ password: pw });
+        if (error) say(error.message, 1); else { say('Đã đổi mật khẩu.'); setTimeout(() => showGate(false), 800); }
+      }
+    } finally { $('g-go').disabled = false; }
+  };
+}
 function renderAuth() {
-  const a = $('auth');
-  if (!sb) { a.innerHTML = '<p class="note" style="margin:0">Đang lưu trong trình duyệt này.</p>'; return; }
-  if (user) { a.innerHTML = `<div class="row" style="justify-content:space-between"><span>Đã đăng nhập: <b>${esc(user.email)}</b> · dữ liệu lưu trên mây, xem được ở mọi máy.</span><button class="ghost sm" id="a-out">Đăng xuất</button></div>`; $('a-out').onclick = () => sb.auth.signOut(); return; }
-  a.innerHTML = `<h3>Đăng nhập để lưu sổ lên mây</h3><p class="note" style="margin-top:-4px">Chưa đăng nhập thì sổ chỉ nằm trong trình duyệt này.</p>
-   <form id="a-f" class="form" style="margin:0"><div><label for="a-em">Email</label><input id="a-em" type="email" autocomplete="email" required></div><div><label for="a-pw">Mật khẩu</label><input id="a-pw" type="password" autocomplete="current-password" minlength="6" required></div>
-   <div class="row" style="align-self:end"><button type="submit">Đăng nhập</button><button type="button" class="ghost" id="a-up">Tạo tài khoản</button></div></form><p class="status" id="a-st"></p>`;
-  const st = $('a-st');
-  $('a-f').onsubmit = async e => { e.preventDefault(); st.className = 'status'; st.textContent = 'Đang đăng nhập…'; const { error } = await sb.auth.signInWithPassword({ email: $('a-em').value, password: $('a-pw').value }); if (error) { st.className = 'status err'; st.textContent = error.message === 'Invalid login credentials' ? 'Sai email hoặc mật khẩu.' : error.message === 'Email not confirmed' ? 'Email chưa xác nhận: mở hộp thư, bấm link xác nhận rồi đăng nhập lại.' : error.message; } };
-  $('a-up').onclick = async () => { if (!$('a-f').reportValidity()) return; st.className = 'status'; st.textContent = 'Đang tạo…'; const { data, error } = await sb.auth.signUp({ email: $('a-em').value, password: $('a-pw').value, options: { emailRedirectTo: location.origin + location.pathname } }); st.className = error ? 'status err' : 'status'; st.textContent = error ? error.message : data.session ? 'Đã tạo và đăng nhập.' : 'Đã tạo. Mở email, bấm link xác nhận, rồi quay lại đăng nhập.'; };
+  const a = $('auth'), w = $('who');
+  if (!sb) { a.innerHTML = '<p class="note" style="margin:0">Đang lưu trong trình duyệt này.</p>'; w.innerHTML = ''; return; }
+  if (user) {
+    w.innerHTML = `<span title="${esc(user.email)}">👤 ${esc(user.email.split('@')[0])}</span><button class="ghost" id="w-out">Đăng xuất</button>`;
+    $('w-out').onclick = () => sb.auth.signOut();
+    a.innerHTML = `<p class="note" style="margin:0">Đã đăng nhập <b>${esc(user.email)}</b> · sổ lưu trên mây, xem được ở mọi máy.</p>`;
+    if (gMode !== 'reset') showGate(false);
+    return;
+  }
+  w.innerHTML = '<button id="w-in">Đăng nhập</button>'; $('w-in').onclick = () => { gateMode('in'); showGate(true); };
+  a.innerHTML = '<div class="row" style="justify-content:space-between"><span class="note" style="margin:0">Chưa đăng nhập: sổ chỉ lưu trong trình duyệt này.</span><button class="sm" id="a-in">Đăng nhập / Đăng ký</button></div>';
+  $('a-in').onclick = () => { gateMode('in'); showGate(true); };
 }
 async function loadPlots() {
   if (sb && user) {
@@ -713,10 +760,10 @@ function renderTicker() {
   fixHeader();
 }
 route(); fixHeader();
-renderAuth(); loadPlots(); loadItems();
+initGate(); renderAuth(); loadPlots(); loadItems();
 if (sb) {
-  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); sessionReady = true; tryInitOv(); });
-  sb.auth.onAuthStateChange((_e, s) => { const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
+  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); sessionReady = true; tryInitOv(); if (!user && !skipped()) showGate(true); });
+  sb.auth.onAuthStateChange((_e, s) => { if (_e === 'PASSWORD_RECOVERY') { gateMode('reset'); showGate(true); } const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
 }
 loadData().then(d => {
   if (!d) { $('upd').textContent = 'Chưa có dữ liệu: bộ cập nhật trên GitHub chưa chạy lần nào.'; return; }

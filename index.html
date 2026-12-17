@@ -104,12 +104,42 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 .status{font-size:14px;color:var(--mut);margin:6px 0}
 .status.err{color:var(--down)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+
+#gate{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#00463c 0%,#0b2a25 55%,#0c1614 100%);overflow:auto}
+#gate .card{width:min(400px,100%);background:var(--bg);color:var(--ink);border-radius:20px;padding:26px 22px 20px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#gate .logo{display:flex;align-items:center;gap:10px;margin-bottom:4px}#gate .logo img{width:40px;height:40px;border-radius:10px}
+#gate h2{margin:0;font-size:22px}#gate .sub{color:var(--mut);margin:4px 0 16px;font-size:14px}
+#gate .tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:12px;padding:4px;margin-bottom:14px}
+#gate .tabs button{background:transparent;color:var(--mut);border:0;min-height:38px;border-radius:9px;font-weight:600}
+#gate .tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+#gate label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}#gate input{width:100%;box-sizing:border-box}
+#gate .pw{position:relative}#gate .pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:30px;padding:0 8px;font-size:12px;background:transparent;color:var(--mut);border:0}
+#gate .go{width:100%;margin-top:16px;min-height:46px;font-size:16px}
+#gate .links{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:14px}
+#gate .links button{background:none;border:0;color:var(--acc);padding:0;min-height:auto;text-decoration:underline;cursor:pointer;font-size:14px}
+#gate .status{min-height:20px;margin:10px 0 0}
+#who{display:flex;align-items:center;gap:8px;font-size:13px}#who button{min-height:30px;padding:0 10px;font-size:13px}
 </style>
 </head>
 <body>
+<div id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="g-h">
+ <div class="card">
+  <div class="logo"><img src="icon-192.png" alt=""><h2 id="g-h">Trợ lý đầu tư</h2></div>
+  <p class="sub" id="g-sub">Đăng nhập để dữ liệu của bạn được lưu và xem được trên mọi máy.</p>
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="g-t-in" aria-selected="true">Đăng nhập</button><button type="button" role="tab" id="g-t-up" aria-selected="false">Đăng ký</button></div>
+  <form id="g-f" novalidate>
+   <label for="g-em">Email</label><input id="g-em" type="email" autocomplete="email" required placeholder="ten@gmail.com">
+   <div id="g-pw-w"><label for="g-pw">Mật khẩu</label><div class="pw"><input id="g-pw" type="password" autocomplete="current-password" minlength="6" required placeholder="Ít nhất 6 ký tự"><button type="button" id="g-eye">Hiện</button></div></div>
+   <div id="g-pw2-w" hidden><label for="g-pw2">Nhập lại mật khẩu</label><input id="g-pw2" type="password" autocomplete="new-password" minlength="6"></div>
+   <button class="go" type="submit" id="g-go">Đăng nhập</button>
+   <p class="status" id="g-st" role="status"></p>
+  </form>
+  <div class="links"><button type="button" id="g-forgot">Quên mật khẩu?</button><button type="button" id="g-skip">Xem trước, chưa đăng nhập</button></div>
+ </div>
+</div>
 <header id="hdr">
   <div class="wrap">
-    <div class="top"><h1>Trợ lý đầu tư</h1><p id="upd">Đang tải dữ liệu…</p></div>
+    <div class="top"><h1>Trợ lý đầu tư</h1><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><p id="upd">Đang tải dữ liệu…</p><div id="who"></div></div></div>
     <div id="tick" aria-label="Giá chính"></div>
     <nav id="nav">
       <a href="#tong-quan">Tổng quan</a>
@@ -277,6 +307,6 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>
