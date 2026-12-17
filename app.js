@@ -608,6 +608,25 @@ $('p-form').onsubmit = async e => {
   $('p-form').reset(); $('p-ngay').value = today10(); $('p-form').hidden = true; $('g-st').textContent = ''; pickMarker?.remove();
   renderPlots();
 };
+// Giấy tờ lô đất: kho riêng tư theo tài khoản (thư mục <user>/<lô>/)
+async function loadFiles(p) {
+  const el = document.querySelector(`.hs-files[data-files="${CSS.escape(String(p?.id || ''))}"]`); if (!el || !sb || !user || !p.id || String(p.id).startsWith('l')) return;
+  const dir = `${user.id}/${p.id}`;
+  const { data, error } = await sb.storage.from('hoso').list(dir, { limit: 100, sortBy: { column: 'created_at', order: 'desc' } });
+  if (error) { el.innerHTML = `<span class="note">Không tải được danh sách: ${esc(error.message)}</span>`; return; }
+  const files = (data || []).filter(f => f.name && f.id);
+  if (!files.length) { el.innerHTML = '<span class="note">Chưa có giấy tờ. Bấm “+ Tải lên” để thêm ảnh sổ, hợp đồng, biên nhận cọc (ảnh hoặc PDF).</span>'; return; }
+  const urls = await sb.storage.from('hoso').createSignedUrls(files.map(f => `${dir}/${f.name}`), 600);
+  el.innerHTML = files.map((f, k) => { const u = urls.data?.[k]?.signedUrl || '', isImg = /^image\//.test(f.metadata?.mimetype || '') || /\.(jpe?g|png|webp|heic)$/i.test(f.name), nm = f.name.replace(/^\d+-/, '');
+    return `<div class="hs-file">${isImg && u ? `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="${esc(nm)}"></a>` : `<a class="hs-pdf" href="${esc(u)}" target="_blank" rel="noopener">📄</a>`}<small title="${esc(nm)}">${esc(nm)}</small><button class="ghost sm" data-del-file="${esc(dir + '/' + f.name)}" aria-label="Xóa ${esc(nm)}">Xóa</button></div>`; }).join('');
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-del-file]'); if (!b) return;
+  if (!b.dataset.c) { b.dataset.c = 1; b.textContent = 'Chắc chắn?'; return; }
+  b.disabled = true; const { error } = await sb.storage.from('hoso').remove([b.dataset.delFile]);
+  if (error) { alert('Chưa xóa được: ' + error.message); b.disabled = false; return; }
+  b.closest('.hs-file').remove();
+});
 function renderPlots(fit = true) {
   const o = $('o-plot'); drawPins(fit);
   if (!plots.length) { o.innerHTML = '<div class="empty">Chưa có vị trí nào. Bấm “+ Thêm vị trí”: nhập địa chỉ rồi ghim bằng địa chỉ, bằng bản đồ hoặc bằng vị trí anh đang đứng.</div>'; return; }
@@ -629,9 +648,22 @@ function renderPlots(fit = true) {
     <table style="margin-top:6px"><thead><tr><th>Ngày</th><th class="n">Giá (tỷ)</th><th class="n">tr/m²</th><th>Nguồn</th></tr></thead><tbody>${ob.map(x => `<tr><td>${esc(dmy(x.d))}/${esc(String(x.d).slice(2, 4))}</td><td class="n">${num(x.gia_ty)}</td><td class="n">${num(dg(x, p), 1)}</td><td>${esc(x.nguon)}</td></tr>`).join('')}</tbody></table>
     <form class="obsf form" hidden style="margin-top:8px"><div><label>Ngày</label><input name="d" type="date" value="${today10()}"></div><div><label>Giá (tỷ)</label><input name="g" type="number" step="0.01" inputmode="decimal"></div><div><label>Hoặc tr/m²</label><input name="u" type="number" step="0.1" inputmode="decimal"></div><div class="wide"><label>Nguồn</label><input name="n"></div><div class="wide"><button type="submit">Ghi giá</button></div></form>
     <form class="geof" hidden style="margin-top:8px"><label>Tọa độ hoặc link Google Maps đầy đủ</label><div class="row"><input name="td" style="flex:1"><button type="submit">Lưu</button></div></form>
+    <div class="hs">
+     <div class="row" style="margin:10px 0 4px"><b style="flex:1">🗺️ Quy hoạch & vị trí</b></div>
+     <div class="row">${p.lat != null ? `<button class="ghost sm" data-a="qh">Xem quy hoạch (Guland)</button><a class="btnl" href="https://www.google.com/maps/@?api=1&map_action=map&center=${p.lat},${p.lng}&zoom=19&basemap=satellite" target="_blank" rel="noopener">Ảnh vệ tinh</a>` : '<span class="note">Ghim tọa độ trước để xem quy hoạch.</span>'}</div>
+     <div class="row" style="margin:12px 0 4px"><b style="flex:1">📞 Liên hệ (${(p.lienhe || []).length})</b><button class="ghost sm" data-a="lh">+ Thêm</button></div>
+     ${(p.lienhe || []).map((c, k) => `<div class="hs-it"><span style="flex:1"><b>${esc(c.ten)}</b> <small class="mut">${esc(c.vt || '')}</small>${c.ghi ? `<br><small>${esc(c.ghi)}</small>` : ''}</span>${c.sdt ? `<a class="btnl" href="tel:${esc(c.sdt.replace(/[^\d+]/g, ''))}">📞 ${esc(c.sdt)}</a><a class="btnl" href="https://zalo.me/${esc(c.sdt.replace(/\D/g, ''))}" target="_blank" rel="noopener">Zalo</a>` : ''}<button class="ghost sm" data-a="lhx" data-k="${k}" aria-label="Xóa liên hệ">✕</button></div>`).join('')}
+     <form class="lhf form" hidden><div><label>Tên</label><input name="ten" required></div><div><label>Vai trò</label><select name="vt"><option>Chủ đất</option><option>Môi giới</option><option>Hàng xóm</option><option>Công chứng</option><option>Khác</option></select></div><div><label>Số điện thoại</label><input name="sdt" type="tel" inputmode="tel"></div><div class="wide"><label>Ghi chú</label><input name="ghi" placeholder="Giá chào, thái độ, giờ liên lạc…"></div><div class="wide"><button type="submit">Lưu liên hệ</button></div></form>
+     <div class="row" style="margin:12px 0 4px"><b style="flex:1">🚶 Các lần đi xem (${(p.dixem || []).length})</b><button class="ghost sm" data-a="dx">+ Ghi lần xem</button></div>
+     ${[...(p.dixem || [])].map((v, k) => ({ v, k })).sort((a, b) => b.v.d.localeCompare(a.v.d)).map(({ v, k }) => `<div class="hs-it"><span style="flex:1"><b>${esc(v.d.split('-').reverse().join('/'))}</b> ${'★'.repeat(+v.sao || 0)}${'☆'.repeat(5 - (+v.sao || 0))}<br><small>${esc(v.ghi)}</small></span><button class="ghost sm" data-a="dxx" data-k="${k}" aria-label="Xóa lần xem">✕</button></div>`).join('')}
+     <form class="dxf form" hidden><div><label>Ngày</label><input name="d" type="date" value="${today10()}"></div><div><label>Đánh giá</label><select name="sao"><option value="5">★★★★★ Rất ưng</option><option value="4">★★★★ Ưng</option><option value="3" selected>★★★ Bình thường</option><option value="2">★★ Chưa ưng</option><option value="1">★ Không hợp</option></select></div><div class="wide"><label>Nhận xét</label><input name="ghi" placeholder="Đường vào, hướng, hàng xóm, ngập nước, tiếng ồn…" required></div><div class="wide"><button type="submit">Lưu</button></div></form>
+     <div class="row" style="margin:12px 0 4px"><b style="flex:1">📁 Giấy tờ</b>${sb && user ? '<button class="ghost sm" data-a="up">+ Tải lên</button>' : ''}</div>
+     <div class="hs-files" data-files="${esc(p.id || '')}">${sb && user ? '<span class="note">Đang tải danh sách…</span>' : '<span class="note">Đăng nhập để lưu ảnh sổ, hợp đồng đặt cọc (lưu riêng tư, chỉ anh xem được).</span>'}</div>
+    </div>
     <div class="row" style="margin-top:8px"><button class="ghost sm" data-a="obs">Thêm giá</button><button class="ghost sm" data-a="img">Thêm ảnh</button>${(p.anh || []).length ? '<button class="ghost sm" data-a="noimg">Xóa ảnh</button>' : ''}<button class="ghost sm" data-a="pin">Ghim theo địa chỉ</button><button class="ghost sm" data-a="fix">Sửa tọa độ</button><button class="ghost sm" data-a="del">Xóa lô</button></div>
    </div>` : ''}
    <p class="status" style="margin:0"></p></div>`; }).join('')}</div>`;
+  if (openPlot >= 0) loadFiles(plots[openPlot]);
   if (openPlot >= 0 && $('pc-' + openPlot)) { const p = plots[openPlot]; chart($('pc-' + openPlot), [{ pts: [...(p.obs || [])].sort((a, z) => a.d < z.d ? -1 : 1).map(x => ({ l: dmy(x.d), v: dg(x, p) })), color: '#00897b' }]); }
 }
 $('o-plot').addEventListener('click', async e => {
@@ -651,11 +683,38 @@ $('o-plot').addEventListener('click', async e => {
     inp.click(); return;
   }
   if (b.dataset.a === 'fix') { const f = card.querySelector('.geof'); f.hidden = !f.hidden; return; }
+  if (b.dataset.a === 'lh') { const f = card.querySelector('.lhf'); f.hidden = !f.hidden; if (!f.hidden) f.ten.focus(); return; }
+  if (b.dataset.a === 'dx') { const f = card.querySelector('.dxf'); f.hidden = !f.hidden; return; }
+  if (b.dataset.a === 'lhx' || b.dataset.a === 'dxx') { const key = b.dataset.a === 'lhx' ? 'lienhe' : 'dixem'; if (!b.dataset.c) { b.dataset.c = 1; b.textContent = 'Xóa?'; return; } p[key].splice(+b.dataset.k, 1); await savePlot(p); renderPlots(false); return; }
+  if (b.dataset.a === 'qh') {
+    const t = `${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}`;
+    try { await navigator.clipboard.writeText(t); st.className = 'status'; st.textContent = `Đã chép tọa độ ${t}. Trên Guland bấm thẻ “Địa điểm” rồi dán vào ô tìm.`; } catch { st.className = 'status'; st.textContent = `Tọa độ: ${t} — trên Guland bấm “Địa điểm” rồi nhập tọa độ này.`; }
+    window.open('https://guland.vn/soi-quy-hoach/hai-phong', '_blank', 'noopener'); return;
+  }
+  if (b.dataset.a === 'up') {
+    if (!p.id || String(p.id).startsWith('l')) { st.className = 'status err'; st.textContent = 'Lô này chưa lưu lên mây, đăng nhập rồi thử lại.'; return; }
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,application/pdf'; inp.multiple = true;
+    inp.onchange = async () => {
+      st.className = 'status'; st.textContent = 'Đang tải lên…';
+      try {
+        for (const f of [...inp.files].slice(0, 10)) {
+          if (f.size > 15 * 1024 * 1024) throw new Error(f.name + ' lớn hơn 15 MB');
+          const safeName = f.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').replace(/[^\w.-]+/g, '_').slice(-80);
+          const { error } = await sb.storage.from('hoso').upload(`${user.id}/${p.id}/${Date.now()}-${safeName}`, f, { contentType: f.type || undefined, upsert: false });
+          if (error) throw error;
+        }
+        st.textContent = 'Đã tải lên.'; loadFiles(p);
+      } catch (er) { st.className = 'status err'; st.textContent = 'Chưa tải lên được: ' + (er.message || er); }
+    };
+    inp.click(); return;
+  }
   if (b.dataset.a === 'del') { if (b.dataset.c) { await delPlot(p); openPlot = -1; renderPlots(); } else { b.dataset.c = 1; b.textContent = 'Bấm lần nữa để xóa'; } return; }
   if (b.dataset.a === 'pin') { b.disabled = true; st.textContent = 'Đang tìm…'; try { const g = await geocode(p.dia_chi); if (!g) throw 0; p.lat = g.lat; p.lng = g.lng; await savePlot(p); await movePrices(p); renderPlots(); } catch { st.className = 'status err'; st.textContent = 'Không tìm được địa chỉ. Dùng “Sửa tọa độ”.'; b.disabled = false; } }
 });
 $('o-plot').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target; const p = plots[+f.closest('[data-i]').dataset.i]; if (!p) return;
+  if (f.classList.contains('lhf')) { (p.lienhe ||= []).push({ ten: f.ten.value.trim(), vt: f.vt.value, sdt: f.sdt.value.trim(), ghi: f.ghi.value.trim() }); await savePlot(p); renderPlots(false); return; }
+  if (f.classList.contains('dxf')) { (p.dixem ||= []).push({ d: f.d.value || today10(), sao: +f.sao.value, ghi: f.ghi.value.trim() }); await savePlot(p); renderPlots(false); return; }
   if (f.classList.contains('geof')) { const c = coords(f.td.value); if (!c) { f.td.value = ''; f.td.placeholder = 'Không đọc được tọa độ'; return; } p.lat = c.lat; p.lng = c.lng; }
   else { const g = parseFloat(f.g.value), u = parseFloat(f.u.value); if (isNaN(g) && isNaN(u)) return; (p.obs ||= []).push({ d: f.d.value || today10(), gia_ty: isNaN(g) ? null : g, don_gia: isNaN(u) ? null : u, nguon: f.n.value.trim() }); }
   await savePlot(p);
