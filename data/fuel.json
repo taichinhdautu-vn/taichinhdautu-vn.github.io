@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-17T17:12:48.828Z",
+ "updated": "2026-12-17T17:16:57.245Z",
  "nguon": "Giá bán lẻ Petrolimex, tổng hợp từ giaxanghomnay.com",
  "status": {
   "Giá hiện tại": "ok",
-  "Lịch sử": "lỗi: không đọc được bảng lịch sử"
+  "Lịch sử": "ok · 2 kỳ"
  },
  "current": {
-  "d": null,
+  "d": "2026-12-18",
   "prices": {
    "e5": {
     "ten": "Xăng E5 RON 92-II",
@@ -42,13 +42,21 @@
  },
  "history": [
   {
-   "d": "2026-12-18",
+   "d": "2026-12-17",
    "e5": 17340,
-   "ron95_5": 20340,
+   "_cu": {
+    "e5": 17920,
+    "ron95_3": 18730,
+    "do05": 23800,
+    "do001": 25900,
+    "dauhoa": 23440,
+    "ron95_5": 21030
+   },
    "ron95_3": 18040,
-   "dauhoa": 21690,
    "do05": 22180,
-   "do001": 24280
+   "do001": 24280,
+   "dauhoa": 21690,
+   "ron95_5": 20340
   }
  ]
 }
