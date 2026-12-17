@@ -2,10 +2,10 @@
 {
 // ====== Cấu hình ======
 const REPO = 'xetaihaidang-boop/tt-dautu';
-const SUPABASE_URL = 'https://sbdgwfervhijmwldtsar.supabase.co';
+const SUPABASE_URL = 'https://ksxstxsbfjehmuzaoixw.supabase.co';
 // Mã Google Programmable Search (cx) để hiện kết quả tìm trên Facebook, Shopee, Chợ Tốt… ngay trong app. Để trống thì app hướng dẫn cách tạo.
 const CSE_CX = '60a37e992b1884ddc';
-const SUPABASE_KEY = 'sb_publishable_T00BX_VCDF5hzlcH3ywL0A_exENhjPZ';
+const SUPABASE_KEY = 'sb_publishable_R0rpqgyslcHWj59xseMLdQ_mYRuJbLT';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
