@@ -251,6 +251,7 @@ const unx = s => String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').re
 const news = { updated: new Date().toISOString(), items: [] };
 const oldNews = await readJSON('news.json', { items: [] });
 for (const [cat, src, url] of FEEDS) {
+  if (url.includes('news.google.com')) await new Promise(r => setTimeout(r, 2500)); // giãn nhịp để không bị chặn 429
   const got = await tryRun('Tin: ' + src, async () => {
     const x = await text(url);
     const out = [];
