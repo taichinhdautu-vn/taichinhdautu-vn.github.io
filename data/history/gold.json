@@ -1,10 +1,101 @@
 [
  {
+  "d": "2026-11-12",
+  "ringSjcBuy": 134.8,
+  "ringSjcSell": null,
+  "noData": true
+ },
+ {
+  "d": "2026-11-13",
+  "ringSjcBuy": 133.8,
+  "ringSjcSell": null,
+  "noData": true
+ },
+ {
+  "d": "2026-11-14",
+  "ringSjcBuy": 133.3,
+  "ringSjcSell": 137.3,
+  "noData": true
+ },
+ {
+  "d": "2026-11-15",
+  "ringSjcBuy": 133.3,
+  "ringSjcSell": 137.3,
+  "noData": true
+ },
+ {
+  "d": "2026-11-16",
+  "ringSjcBuy": 133.3,
+  "ringSjcSell": 137.3,
+  "noData": true
+ },
+ {
+  "d": "2026-11-17",
+  "ringSjcBuy": 133.5,
+  "ringSjcSell": 137.5,
+  "noData": true
+ },
+ {
+  "d": "2026-11-18",
+  "ringSjcBuy": 133,
+  "ringSjcSell": 137,
+  "noData": true
+ },
+ {
+  "d": "2026-11-19",
+  "ringSjcBuy": 132,
+  "ringSjcSell": null,
+  "noData": true
+ },
+ {
+  "d": "2026-11-20",
+  "ringSjcBuy": 128,
+  "ringSjcSell": null,
+  "noData": true
+ },
+ {
+  "d": "2026-11-21",
+  "ringSjcBuy": 127.3,
+  "ringSjcSell": 133.3,
+  "noData": true
+ },
+ {
+  "d": "2026-11-22",
+  "ringSjcBuy": 127.3,
+  "ringSjcSell": 133.3,
+  "noData": true
+ },
+ {
+  "d": "2026-11-23",
+  "ringSjcBuy": 128.8,
+  "ringSjcSell": null,
+  "noData": true
+ },
+ {
+  "d": "2026-11-24",
+  "ringSjcBuy": 128.8,
+  "ringSjcSell": 134.8,
+  "noData": true
+ },
+ {
+  "d": "2026-11-25",
+  "ringSjcBuy": 127.9,
+  "ringSjcSell": 133.9,
+  "noData": true
+ },
+ {
+  "d": "2026-11-26",
+  "ringSjcBuy": 128.3,
+  "ringSjcSell": 134.3,
+  "noData": true
+ },
+ {
   "d": "2026-11-27",
   "barBuy": 131,
   "barSell": null,
   "ringSjcBuy": 130.8,
-  "ringSjcSell": null
+  "ringSjcSell": null,
+  "noData": true
  },
  {
   "d": "2026-11-28",
@@ -46,7 +137,8 @@
   "barBuy": 132,
   "barSell": null,
   "ringSjcBuy": 131.8,
-  "ringSjcSell": null
+  "ringSjcSell": null,
+  "noData": true
  },
  {
   "d": "2026-12-04",
@@ -60,7 +152,8 @@
   "barBuy": 134,
   "barSell": null,
   "ringSjcBuy": 133.8,
-  "ringSjcSell": null
+  "ringSjcSell": null,
+  "noData": true
  },
  {
   "d": "2026-12-06",
@@ -81,7 +174,8 @@
   "barBuy": 132.5,
   "barSell": null,
   "ringSjcBuy": 132.3,
-  "ringSjcSell": null
+  "ringSjcSell": null,
+  "noData": true
  },
  {
   "d": "2026-12-09",
@@ -102,7 +196,8 @@
   "barBuy": 131.3,
   "barSell": null,
   "ringSjcBuy": 131.1,
-  "ringSjcSell": null
+  "ringSjcSell": null,
+  "noData": true
  },
  {
   "d": "2026-12-12",
@@ -145,7 +240,7 @@
   "barSell": 135.5,
   "ringBuy": 125,
   "ringSell": 130,
-  "world": 115.91,
-  "silver": 43.43
+  "world": 115.82,
+  "silver": 43.435
  }
 ]
