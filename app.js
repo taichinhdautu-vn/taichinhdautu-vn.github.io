@@ -338,12 +338,12 @@ const SRC = { batdongsan: 'Batdongsan', nhatot: 'Chợ Tốt', muaban: 'Muaban',
 function scoreTin(t, med) {
   let s = 3; const why = [];
   const dg = t.gia_ty && t.dt ? t.gia_ty * 1000 / t.dt : null;
-  if (dg && med) { const r = dg / med - 1; if (r < -0.15) { s += 1; why.push(`rẻ hơn mặt bằng ${num(-r * 100, 0)}%`); } else if (r > 0.15) { s -= 1; why.push(`đắt hơn mặt bằng ${num(r * 100, 0)}%`); } }
-  if (t.so === false) { s -= 2; why.push('không có sổ'); } else if (t.xac_thuc || t.so) { s += 1; why.push(t.xac_thuc ? 'tin xác thực, có sổ' : 'đã có sổ'); }
+  if (dg && med) { const r = dg / med - 1; if (r < -0.15) { s += r < -0.3 ? 1.5 : 1; why.push(`rẻ hơn mặt bằng ${num(-r * 100, 0)}%`); } else if (r > 0.15) { s -= r > 0.3 ? 2 : 1; why.push(`đắt hơn mặt bằng ${num(r * 100, 0)}%`); } }
+  if (t.so === false) { s -= 3; why.push('không có sổ'); } else if (t.xac_thuc || t.so) { s += 1; why.push(t.xac_thuc ? 'tin xác thực, có sổ' : 'đã có sổ'); }
   if (t.mat_duong) { s += 0.5; why.push('mặt đường'); }
   if (t.chinh_chu) { s += 0.5; why.push('chính chủ'); }
   const age = t.ngay ? (Date.now() - new Date(t.ngay + 'T12:00:00+07:00')) / 864e5 : null;
-  if (age != null) { if (age <= 7) { s += 0.5; why.push('mới đăng'); } else if (age > 21) { s -= 1; why.push(`đăng ${Math.round(age)} ngày trước`); } }
+  if (age != null) { if (age <= 7) why.push('mới đăng'); else if (age > 21) { s -= 1; why.push(`đăng ${Math.round(age)} ngày trước`); } }
   if (t.luu_y) s -= 0.5;
   return { stars: Math.max(1, Math.min(5, Math.round(s))), why, dg };
 }
