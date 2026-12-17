@@ -1,0 +1,64 @@
+{
+  "ngay": "2026-12-18",
+  "tong_quan": "Phiên 17/12 VN-Index giảm 0,54% về 1.648,63 điểm, thanh khoản thấp hơn trung bình 20 phiên khoảng 16%; chỉ số giảm 1,4% trong tuần và 3,2% trong tháng, đang nằm dưới đường trung bình 20 phiên. Ngược lại HNX-Index tăng 2,4% trong phiên và 3,8% trong tuần. Trong danh mục theo dõi, HAH và FPT là hai mã nằm trên trung bình 20 phiên, còn VCB, VHM, SSI, TCB yếu hơn mặt bằng. Ngoài sàn, giá dầu diesel trong nước vừa giảm hơn 1.600 đ/lít từ 15h ngày 17/12, và ba tuyến cao tốc BOT (trong đó có Hà Nội - Hải Phòng) lùi lịch tăng phí.",
+  "ma": {
+    "VNINDEX": {
+      "tom_tat": "Đóng cửa 1.648,63 điểm (-0,54% phiên, -1,40% tuần, -3,19% tháng), thấp hơn trung bình 20 phiên 0,9%. Khối lượng 367 triệu cp, thấp hơn mức trung bình 20 phiên (~436 triệu). VN30 yếu hơn chỉ số chung (-0,78% phiên).",
+      "theo_doi": ["Thanh khoản có trở lại mức trung bình hay không", "Vùng 1.640-1.650 điểm sau chuỗi giảm", "Diễn biến nhóm vốn hóa lớn VN30 so với HNX đang tăng"],
+      "nguon": []
+    },
+    "VCB": {
+      "tom_tat": "Giá 46,85 (-0,85% phiên, -3,70% tuần, -7,78% tháng), thấp hơn trung bình 20 phiên 4,5% — yếu nhất danh mục theo tháng. Khối lượng 4,7 triệu cp, cao hơn trung bình. Không tìm thấy tin mới trong 3 ngày qua; tin gần nhất (11/12) là kế hoạch chào bán riêng lẻ khoảng 357,7 triệu cp giá 49.815 đ/cp cho Mizuho, SCIC, FWD.",
+      "theo_doi": ["Tiến độ đợt chào bán riêng lẻ (giá chào bán cao hơn thị giá hiện tại)", "Áp lực bán khi khối lượng tăng"],
+      "nguon": [{"ten": "VNBA (11/12/2026)", "url": "https://vnba.org.vn/vi/vietcombank-du-kien-chao-ban-rieng-le-hon-357-6-trieu-co-phieu--huy-dong-khoang-17-818-ty-dong-24649.htm"}]
+    },
+    "FPT": {
+      "tom_tat": "Giá 47,75 (đứng giá phiên, -1,14% tuần, +4,04% tháng), cao hơn trung bình 20 phiên 3%. Khối lượng 7 triệu cp, chỉ khoảng một nửa mức trung bình. Không tìm thấy tin mới trong 3 ngày qua; bài ngày 8/12 ghi nhận cổ phiếu hồi hơn 13% từ đáy cuối tháng 11 và khối ngoại mua ròng khoảng 470 tỷ đồng giai đoạn 23/11-4/12.",
+      "theo_doi": ["Thanh khoản thấp trong nhịp đi ngang", "Dòng tiền khối ngoại"],
+      "nguon": [{"ten": "CafeF (08/12/2026)", "url": "https://cafef.vn/niem-vui-cua-fpt-188261208104528096.chn"}]
+    },
+    "HPG": {
+      "tom_tat": "Giá 19,90 (đứng giá phiên, -1,49% tuần, -2,69% tháng), quanh trung bình 20 phiên (-0,7%). Khối lượng 11,2 triệu cp, thấp hơn trung bình 15,4 triệu. Không tìm thấy tin mới trong 3 ngày qua.",
+      "theo_doi": ["Số liệu sản lượng thép tháng 12 (thường công bố đầu tháng sau)"],
+      "nguon": []
+    },
+    "GMD": {
+      "tom_tat": "Giá 49,65 (+0,10% phiên, +1,33% tuần, -3,03% tháng), nhỉnh hơn trung bình 20 phiên 0,6%. Khối lượng thấp (1,3 triệu cp). Tin ngành ngày 17/12 nhắc tới Gemadept và Cảng Hải Phòng trước cơ hội từ cảng nước sâu; cùng thời điểm cảng Lạch Huyện được báo tăng trưởng 47%.",
+      "theo_doi": ["Tin về cảng nước sâu Lạch Huyện/Nam Đình Vũ", "Thanh khoản thấp"],
+      "nguon": [{"ten": "Tin tổng hợp Google News (17/12/2026)", "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWWJKdWFmaFZJdTNIYnYzNnBjWHMwLUxHcmhOc1loalQ1M01WUm9fN0lQNy1DUm1BUXZscFIzWkp5Wmw4ZzFMZWpPeTVkdXVMZENac2dmdDlVejFLTlFsXzdOT1AxQkVhaFRBd2ZsVEJaQ0hXNWFBV3lUY1Y5d2lGYV9DOFhtZXRkV2tMZDJZQ0Q?oc=5"}]
+    },
+    "HAH": {
+      "tom_tat": "Giá 48,00 (+0,84% phiên, +4,58% tuần, +4,12% tháng), cao hơn trung bình 20 phiên 4,9% — mạnh nhất danh mục trong tuần. Khối lượng 0,32 triệu cp, cao hơn trung bình 0,24 triệu. Không tìm thấy tin doanh nghiệp mới trong 3 ngày qua.",
+      "theo_doi": ["Diễn biến cước tàu container", "Thanh khoản mỏng, dễ biến động"],
+      "nguon": []
+    },
+    "VSC": {
+      "tom_tat": "Giá 12,35 (đứng giá phiên, +2,07% tuần, -5,00% tháng), quanh trung bình 20 phiên. Khối lượng 3,7 triệu cp, thấp hơn trung bình. Không tìm thấy tin mới trong 3 ngày qua.",
+      "theo_doi": ["Sản lượng cảng khu vực Hải Phòng", "Liên hệ sở hữu tại HAH"],
+      "nguon": []
+    },
+    "MWG": {
+      "tom_tat": "Giá 69,60 (-1,14% phiên, -1,56% tuần, -4,13% tháng), sát trung bình 20 phiên. Theo công bố ngày 14/12, doanh thu thuần 11 tháng đạt khoảng 185.040 tỷ đồng (+30%), tương đương mục tiêu doanh thu cả năm 185.000 tỷ; Điện Máy Xanh gần 123.400 tỷ (+27%), Bách Hóa Xanh trên 58.000 tỷ (+36%).",
+      "theo_doi": ["Kết quả tháng 12 và lợi nhuận cả năm so với mục tiêu 9.200 tỷ", "Kế hoạch IPO Điện Máy Xanh"],
+      "nguon": [{"ten": "Doanh nhân - Báo Pháp luật (14/12/2026)", "url": "https://doanhnhan.baophapluat.vn/dau-tu-the-gioi-di-dong-mwg-dat-185-000-ty-dong-doanh-thu-sau-11-thang.html"}]
+    },
+    "SSI": {
+      "tom_tat": "Giá 18,35 (-0,81% phiên, -0,54% tuần, -6,14% tháng), thấp hơn trung bình 20 phiên 2,6%. Khối lượng 7,1 triệu cp, chỉ khoảng một nửa trung bình — phù hợp với thanh khoản toàn thị trường đang thấp. Không tìm thấy tin mới trong 3 ngày qua.",
+      "theo_doi": ["Thanh khoản toàn thị trường (ảnh hưởng trực tiếp doanh thu môi giới)"],
+      "nguon": []
+    },
+    "VHM": {
+      "tom_tat": "Giá 55,70 (-2,28% phiên, +1,27% tuần, -8,39% tháng), thấp hơn trung bình 20 phiên 2,8%. Ngày 14/12 cổ phiếu tăng 5,28% lên 57,8 với khối ngoại mua ròng khoảng 160 tỷ đồng; công ty thông qua phương án chào bán tối đa 9.000 tỷ đồng trái phiếu riêng lẻ kỳ hạn tối đa 24 tháng, dự án Hạ Long Xanh điều chỉnh tổng mức đầu tư lên khoảng 528.480 tỷ đồng.",
+      "theo_doi": ["Biến động mạnh sau phiên tăng 14/12", "Tiến độ phát hành trái phiếu"],
+      "nguon": [
+        {"ten": "CafeF (14/12/2026) - Vinhomes bất ngờ tăng giá mạnh", "url": "https://cafef.vn/vinhomes-bat-ngo-tang-gia-manh-188261214152217174.chn"},
+        {"ten": "CafeF (14/12/2026) - kế hoạch phát hành 9.000 tỷ trái phiếu", "url": "https://cafef.vn/vinhomes-len-ke-hoach-phat-hanh-9000-ty-dong-trai-phieu-188261214115711942.chn"}
+      ]
+    },
+    "TCB": {
+      "tom_tat": "Giá 20,40 (-1,69% phiên, -3,09% tuần, -1,69% tháng), thấp hơn trung bình 20 phiên 2,1%. Khối lượng 11,9 triệu cp, xấp xỉ trung bình. Không tìm thấy tin mới trong 3 ngày qua; đầu tháng 12 ngân hàng phát hành 3.000 tỷ đồng trái phiếu và mua lại trước hạn lô 2.000 tỷ.",
+      "theo_doi": ["Xu hướng nhóm ngân hàng cùng VCB"],
+      "nguon": [{"ten": "Doanh nhân - Báo Pháp luật (09/12/2026)", "url": "https://doanhnhan.baophapluat.vn/techcombank-tcb-huy-dong-3-000-ty-dong-trai-phieu-va-mua-lai-truoc-han-lo-trai-phieu-2-000-ty-dong.html"}]
+    }
+  }
+}
