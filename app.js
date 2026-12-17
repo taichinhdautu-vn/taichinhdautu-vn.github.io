@@ -722,6 +722,73 @@ $('o-plot').addEventListener('submit', async e => {
   renderPlots();
 });
 
+// ====== Theo dõi tin rao tự động (Chợ Tốt Nhà) ======
+let WT = [], WTR = [], wtEdit = null, wtF = 'all';
+const wtSeen = () => store.get('wt_seen', '');
+const LOAI_T = { dat: 'Đất', nha: 'Nhà', canho: 'Căn hộ', all: 'Tất cả' };
+async function loadWatch() {
+  if (!$('wt-box')) return;
+  if (!(sb && user)) { $('wt-list').innerHTML = '<p class="note">Đăng nhập để dùng theo dõi tự động.</p>'; $('wt-res').innerHTML = ''; $('wt-flt').innerHTML = ''; return; }
+  const [{ data: w }, { data: r }] = await Promise.all([
+    sb.from('dt_fin').select('id,data').eq('kind', 'theodoi').order('created_at'),
+    sb.from('dt_listing').select('id,ext_id,watch_id,data,gia,gia_truoc,ha_gia_luc,first_seen,last_seen,an').eq('an', false).order('first_seen', { ascending: false }).limit(200),
+  ]);
+  WT = (w || []).map(x => ({ ...x.data, id: x.id })); WTR = r || [];
+  renderWatch(); renderBrief();
+}
+function wtSum(w) { return [w.khu || 'Mọi khu', LOAI_T[w.loai] || 'Đất', (w.gia_min || w.gia_max) ? `${w.gia_min || 0}–${w.gia_max || '∞'} tỷ` : '', (w.dt_min || w.dt_max) ? `${w.dt_min || 0}–${w.dt_max || '∞'} m²` : '', w.tu_khoa ? '“' + w.tu_khoa + '”' : ''].filter(Boolean).join(' · '); }
+function renderWatch() {
+  const seen = wtSeen();
+  $('wt-list').innerHTML = WT.length ? WT.map(w => `<div class="wt-c"><span style="flex:1"><b>${esc(w.ten)}</b>${w.on === false ? ' <small class="mut">(tạm dừng)</small>' : ''}<br><small class="mut">${esc(wtSum(w))}</small></span><button class="ghost sm" data-wt="on" data-id="${w.id}">${w.on === false ? 'Bật' : 'Tạm dừng'}</button><button class="ghost sm" data-wt="ed" data-id="${w.id}">Sửa</button><button class="ghost sm" data-wt="del" data-id="${w.id}">Xóa</button></div>`).join('') : '<p class="note">Chưa có tiêu chí. Bấm “+ Tiêu chí”.</p>';
+  const recentDrop = x => x.ha_gia_luc && Date.now() - Date.parse(x.ha_gia_luc) < 14 * 864e5;
+  const nNew = WTR.filter(x => x.first_seen > seen).length, nDrop = WTR.filter(recentDrop).length;
+  $('wt-flt').innerHTML = [['all', `Tất cả (${WTR.length})`], ['new', `Mới (${nNew})`], ['drop', `Hạ giá (${nDrop})`], ...WT.map(w => [w.id, w.ten])].map(([k, t]) => `<button type="button" class="${k === wtF ? '' : 'ghost'} sm" data-f="${esc(k)}">${esc(t)}</button>`).join('');
+  const rows = WTR.filter(x => wtF === 'all' || (wtF === 'new' ? x.first_seen > seen : wtF === 'drop' ? recentDrop(x) : x.watch_id === wtF));
+  const tCnt = WTR.length ? `Lần quét gần nhất: ${new Date(WTR.map(x => x.last_seen).sort().at(-1)).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' })}.` : '';
+  $('wt-info').textContent = `App tự quét Chợ Tốt Nhà (Hải Phòng) 2 giờ một lần theo tiêu chí của anh. ${tCnt}`;
+  $('wt-res').innerHTML = rows.map(x => { const d = x.data || {}, isNew = x.first_seen > seen, drop = recentDrop(x) && x.gia_truoc, dg = d.dt && x.gia ? x.gia / 1e6 / d.dt : null;
+    return `<div class="wt-r">${/^https:\/\//.test(d.img || '') ? `<img src="${esc(d.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span></span>'}<div>
+      <div class="t">${isNew ? '<span class="tagb new">MỚI</span>' : ''}${drop ? `<span class="tagb down">↓ ${num((1 - x.gia / x.gia_truoc) * 100, 1)}%</span>` : ''}${esc(d.title)}</div>
+      <div><span class="p">${x.gia ? num(x.gia / 1e9, 2) + ' tỷ' : 'Thỏa thuận'}</span>${drop ? ` <s class="mut">${num(x.gia_truoc / 1e9, 2)} tỷ</s>` : ''} <small class="mut">${d.dt ? num(d.dt, 0) + ' m²' : ''}${dg ? ' · ' + num(dg, 1) + ' tr/m²' : ''}</small></div>
+      <small class="mut">${esc([d.phuong, d.khu].filter(Boolean).join(', '))} · thấy lần đầu ${new Date(x.first_seen).toLocaleDateString('vi-VN')}</small>
+      <div class="row" style="margin-top:6px"><a class="btnl" href="${esc(/^https:\/\//.test(d.url || '') ? d.url : '#')}" target="_blank" rel="noopener">Xem tin</a><button class="ghost sm" data-wr="pin" data-id="${x.id}">Ghim</button><button class="ghost sm" data-wr="hide" data-id="${x.id}">Ẩn</button></div></div></div>`; }).join('') || `<p class="note">${WT.length ? 'Chưa có tin khớp. App sẽ tự quét tiếp; anh có thể nới khoảng giá/diện tích.' : ''}</p>`;
+}
+$('wt-flt').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (!b) return; wtF = b.dataset.f; renderWatch(); if (wtF === 'all') store.set('wt_seen', new Date().toISOString()); });
+$('wt-add').onclick = () => { wtEdit = null; $('wt-f').reset(); $('wt-f').hidden = false; $('wt-ten').focus(); };
+$('wt-cancel').onclick = () => { $('wt-f').hidden = true; };
+$('wt-f').onsubmit = async e => {
+  e.preventDefault(); if (!(sb && user)) return;
+  const n = id => { const v = parseFloat($(id).value); return isNaN(v) ? null : v; };
+  const d = { ten: $('wt-ten').value.trim(), khu: $('wt-khu').value.trim(), loai: $('wt-loai').value, gia_min: n('wt-g1'), gia_max: n('wt-g2'), dt_min: n('wt-d1'), dt_max: n('wt-d2'), tu_khoa: $('wt-kw').value.trim(), on: true };
+  const st = $('wt-st'); st.textContent = 'Đang lưu…';
+  const { error } = wtEdit ? await sb.from('dt_fin').update({ data: { ...WT.find(w => w.id === wtEdit), ...d, id: undefined } }).eq('id', wtEdit) : await sb.from('dt_fin').insert({ kind: 'theodoi', data: d });
+  if (error) { st.textContent = 'Chưa lưu được: ' + error.message; return; }
+  st.textContent = ''; $('wt-f').hidden = true; await loadWatch(); $('wt-scan').click();
+};
+$('wt-list').addEventListener('click', async e => {
+  const b = e.target.closest('[data-wt]'); if (!b) return; const w = WT.find(x => x.id === b.dataset.id); if (!w) return;
+  if (b.dataset.wt === 'ed') { wtEdit = w.id; $('wt-f').hidden = false; $('wt-ten').value = w.ten || ''; $('wt-khu').value = w.khu || ''; $('wt-loai').value = w.loai || 'dat'; $('wt-g1').value = w.gia_min ?? ''; $('wt-g2').value = w.gia_max ?? ''; $('wt-d1').value = w.dt_min ?? ''; $('wt-d2').value = w.dt_max ?? ''; $('wt-kw').value = w.tu_khoa || ''; return; }
+  if (b.dataset.wt === 'on') { const { id, ...d } = w; d.on = w.on === false; await sb.from('dt_fin').update({ data: d }).eq('id', id); loadWatch(); return; }
+  if (b.dataset.wt === 'del') { if (!b.dataset.c) { b.dataset.c = 1; b.textContent = 'Xóa?'; return; } await sb.from('dt_fin').delete().eq('id', w.id); loadWatch(); }
+});
+$('wt-res').addEventListener('click', async e => {
+  const b = e.target.closest('[data-wr]'); if (!b) return; const x = WTR.find(r => r.id === b.dataset.id); if (!x) return;
+  if (b.dataset.wr === 'hide') { await sb.from('dt_listing').update({ an: true }).eq('id', x.id); WTR = WTR.filter(r => r !== x); renderWatch(); return; }
+  if (b.dataset.wr === 'pin') {
+    const d = x.data || {}, had = plots.find(p => p.url && p.url === d.url); if (had) { focusPlot(had); return; }
+    b.disabled = true; b.textContent = 'Đang ghim…';
+    const p = { ten: d.title, dia_chi: [d.duong, d.phuong, d.khu, 'Hải Phòng'].filter(Boolean).join(', '), url: d.url, lat: d.lat ?? null, lng: d.lng ?? null, dt: d.dt, loai: LOAI_T[(WT.find(w => w.id === x.watch_id) || {}).loai] === 'Nhà' ? 'Nhà riêng' : 'Đất nền / thổ cư', muc: d.lat ? 'theo tin rao' : undefined, obs: [{ d: (d.dang || x.first_seen).slice(0, 10), gia_ty: x.gia ? x.gia / 1e9 : null, don_gia: null, nguon: 'Tin Chợ Tốt Nhà' }] };
+    if (p.lat == null) { try { const g = await geocode(p.dia_chi); if (g) { p.lat = g.lat; p.lng = g.lng; p.muc = g.how; } } catch {} }
+    plots.push(p); await savePlot(p); await addPrice(p, p.obs[0]); renderPlots(false); b.textContent = 'Đã ghim'; if (p.lat != null) focusPlot(p);
+  }
+});
+$('wt-scan').onclick = async () => {
+  if (!(sb && user)) return; const b = $('wt-scan'); b.disabled = true; b.textContent = 'Đang quét…';
+  try { const { data, error } = await sb.functions.invoke('bds-watch'); if (error) throw error; const k = data?.ket_qua || {}; $('wt-info').textContent = `Đã quét ${k.quet ?? 0} tin: ${k.khop ?? 0} khớp, ${k.moi ?? 0} mới, ${k.ha_gia ?? 0} hạ giá.`; await loadWatch(); }
+  catch (er) { $('wt-info').textContent = 'Chưa quét được: ' + (er.message || er); }
+  finally { b.disabled = false; b.textContent = 'Quét ngay'; }
+};
+
 // Tìm nhanh
 function priceRange() {
   const s = String($('q-gia')?.value || '').replace(/,/g, '.').toLowerCase();
@@ -888,7 +955,9 @@ function renderBrief() {
   const pl = uniq((NEWS?.items || []).filter(i => i.cat === 'phapluat' && fresh(i)).sort((a, b) => String(b.t).localeCompare(String(a.t)))).slice(0, 3);
   const tc = (TECH?.items || []).filter(i => i.vung === 'vn' && fresh(i) && (i.chude || []).some(c => ['ai', 'baomat'].includes(c))).slice(0, 2).concat((TECH?.items || []).filter(i => i.vung === 'tg' && fresh(i) && (i.chude || []).includes('ai')).slice(0, 1));
   const due = window.finDue?.() || 0;
+  const wtNew = (typeof WTR !== 'undefined' ? WTR : []).filter(x => x.first_seen > wtSeen()).length, wtDrop = (typeof WTR !== 'undefined' ? WTR : []).filter(x => x.ha_gia_luc && Date.now() - Date.parse(x.ha_gia_luc) < 2 * 864e5).length;
   el.innerHTML = `<div class="br-g">${tiles.map(([h, t, v, c, sub]) => `<a href="${h}"><small>${esc(t)}</small><b>${esc(v)}</b><small>${c == null ? (sub ? esc(sub) : '&nbsp;') : pct(c)}${sub && c != null ? ' ' + esc(sub) : ''}</small></a>`).join('')}</div>
+    ${wtNew || wtDrop ? `<p style="margin:6px 0">🔔 <a href="#bds">Nhà đất: ${wtNew} tin mới khớp tiêu chí${wtDrop ? `, ${wtDrop} tin vừa hạ giá` : ''}</a></p>` : ''}
     ${due ? `<p style="margin:6px 0">⏰ <a href="#tai-chinh">${due} quyết định trong Nhật ký đến hạn xem lại</a></p>` : ''}
     ${vt.length ? `<h4>🚛 Vận tải cần chú ý</h4><ul>${vt.map(i => li(i)).join('')}</ul>` : ''}
     ${pl.length ? `<h4>⚖️ Quy định mới</h4><ul>${pl.map(i => li(i)).join('')}</ul>` : ''}
@@ -1096,8 +1165,8 @@ function renderTicker() {
 route(); fixHeader();
 initGate(); renderAuth(); loadPlots(); loadItems(); loadDocs();
 if (sb) {
-  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); loadDocs(); window.finReload?.(); sessionReady = true; tryInitOv(); if (!user) showGate(true); });
-  sb.auth.onAuthStateChange((_e, s) => { if (_e === 'PASSWORD_RECOVERY') { gateMode('reset'); showGate(true); } if (_e === 'SIGNED_OUT') { gateMode('in'); showGate(true); } const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); loadDocs(); window.finReload?.(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
+  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); loadDocs(); window.finReload?.(); loadWatch(); sessionReady = true; tryInitOv(); if (!user) showGate(true); });
+  sb.auth.onAuthStateChange((_e, s) => { if (_e === 'PASSWORD_RECOVERY') { gateMode('reset'); showGate(true); } if (_e === 'SIGNED_OUT') { gateMode('in'); showGate(true); } const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); loadDocs(); window.finReload?.(); loadWatch(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
 }
 loadData().then(d => {
   if (!d) { $('upd').textContent = 'Chưa có dữ liệu: bộ cập nhật trên GitHub chưa chạy lần nào.'; return; }
