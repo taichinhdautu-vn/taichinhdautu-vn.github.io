@@ -1,12 +1,52 @@
 {
- "updated": "2026-12-17T17:18:52.150Z",
+ "updated": "2026-12-17T19:44:55.912Z",
  "items": [
+  {
+   "cat": "trends",
+   "src": "Google Trends VN",
+   "title": "união de leiria đấu với porto",
+   "link": "https://trends.google.com/trending/rss?geo=VN",
+   "t": "2026-12-17T19:20:00.000Z",
+   "traffic": "100+"
+  },
+  {
+   "cat": "trends",
+   "src": "Google Trends VN",
+   "title": "uefa europa conference",
+   "link": "https://trends.google.com/trending/rss?geo=VN",
+   "t": "2026-12-17T19:20:00.000Z",
+   "traffic": "100+"
+  },
+  {
+   "cat": "trends",
+   "src": "Google Trends VN",
+   "title": "fleetwood đấu với everton",
+   "link": "https://trends.google.com/trending/rss?geo=VN",
+   "t": "2026-12-17T19:10:00.000Z",
+   "traffic": "500+"
+  },
+  {
+   "cat": "trends",
+   "src": "Google Trends VN",
+   "title": "stark solutions",
+   "link": "https://trends.google.com/trending/rss?geo=VN",
+   "t": "2026-12-17T18:00:00.000Z",
+   "traffic": "100+"
+  },
   {
    "cat": "trends",
    "src": "Google Trends VN",
    "title": "marvel",
    "link": "https://trends.google.com/trending/rss?geo=VN",
    "t": "2026-12-17T16:50:00.000Z",
+   "traffic": "500+"
+  },
+  {
+   "cat": "trends",
+   "src": "Google Trends VN",
+   "title": "ghép thận",
+   "link": "https://trends.google.com/trending/rss?geo=VN",
+   "t": "2026-12-17T16:30:00.000Z",
    "traffic": "100+"
   },
   {
@@ -15,7 +55,7 @@
    "title": "avengers secret wars",
    "link": "https://trends.google.com/trending/rss?geo=VN",
    "t": "2026-12-17T16:00:00.000Z",
-   "traffic": "200+"
+   "traffic": "500+"
   },
   {
    "cat": "trends",
@@ -23,15 +63,7 @@
    "title": "after credit doomsday",
    "link": "https://trends.google.com/trending/rss?geo=VN",
    "t": "2026-12-17T16:00:00.000Z",
-   "traffic": "200+"
-  },
-  {
-   "cat": "trends",
-   "src": "Google Trends VN",
-   "title": "avengers",
-   "link": "https://trends.google.com/trending/rss?geo=VN",
-   "t": "2026-12-17T15:40:00.000Z",
-   "traffic": "200+"
+   "traffic": "500+"
   },
   {
    "cat": "trends",
@@ -39,7 +71,7 @@
    "title": "al hilal đấu với abha",
    "link": "https://trends.google.com/trending/rss?geo=VN",
    "t": "2026-12-17T15:30:00.000Z",
-   "traffic": "1000+"
+   "traffic": "2000+"
   },
   {
    "cat": "trends",
@@ -48,38 +80,6 @@
    "link": "https://trends.google.com/trending/rss?geo=VN",
    "t": "2026-12-17T14:50:00.000Z",
    "traffic": "100+"
-  },
-  {
-   "cat": "trends",
-   "src": "Google Trends VN",
-   "title": "lực lượng tên lửa chiến lược nga",
-   "link": "https://trends.google.com/trending/rss?geo=VN",
-   "t": "2026-12-17T14:50:00.000Z",
-   "traffic": "100+"
-  },
-  {
-   "cat": "trends",
-   "src": "Google Trends VN",
-   "title": "thái lan",
-   "link": "https://trends.google.com/trending/rss?geo=VN",
-   "t": "2026-12-17T14:40:00.000Z",
-   "traffic": "500+"
-  },
-  {
-   "cat": "trends",
-   "src": "Google Trends VN",
-   "title": "thứ hạng của cahn gặp câu lạc bộ bóng đá hải phòng",
-   "link": "https://trends.google.com/trending/rss?geo=VN",
-   "t": "2026-12-17T14:10:00.000Z",
-   "traffic": "20000+"
-  },
-  {
-   "cat": "trends",
-   "src": "Google Trends VN",
-   "title": "al-riyadh đấu với al ittihad",
-   "link": "https://trends.google.com/trending/rss?geo=VN",
-   "t": "2026-12-17T14:10:00.000Z",
-   "traffic": "1000+"
   },
   {
    "cat": "kinhdoanh",
@@ -259,6 +259,20 @@
   {
    "cat": "kinhdoanh",
    "src": "VnExpress Bất động sản",
+   "title": "Hơn 80% dự án chung cư Hà Nội giảm giá rao bán",
+   "link": "https://vnexpress.net/hon-80-du-an-chung-cu-ha-noi-giam-gia-rao-ban-5157125.html",
+   "t": "2026-12-17T17:30:00.000Z"
+  },
+  {
+   "cat": "kinhdoanh",
+   "src": "VnExpress Bất động sản",
+   "title": "Ngôi nhà xẻ chéo mái cho cây mọc xuyên qua",
+   "link": "https://vnexpress.net/ngoi-nha-xe-cheo-mai-cho-cay-moc-xuyen-qua-5157325.html",
+   "t": "2026-12-17T17:01:01.000Z"
+  },
+  {
+   "cat": "kinhdoanh",
+   "src": "VnExpress Bất động sản",
    "title": "Giá nhà xã hội tại TP Hải Dương cũ đắt nhất hơn 2,1 tỷ đồng",
    "link": "https://vnexpress.net/gia-nha-xa-hoi-tai-tp-hai-duong-cu-dat-nhat-hon-2-1-ty-dong-5157257.html",
    "t": "2026-12-17T13:13:29.000Z"
@@ -416,20 +430,6 @@
    "title": "Cải tạo căn hộ cổ theo nhu cầu sống của vợ chồng U70",
    "link": "https://vnexpress.net/cai-tao-can-ho-co-theo-nhu-cau-song-cua-vo-chong-u70-5156003.html",
    "t": "2026-12-14T17:00:00.000Z"
-  },
-  {
-   "cat": "kinhdoanh",
-   "src": "VnExpress Bất động sản",
-   "title": "UOA Parc Tower nhận giải thiết kế nội thất văn phòng châu Á",
-   "link": "https://vnexpress.net/uoa-parc-tower-nhan-giai-thiet-ke-noi-that-van-phong-chau-a-5156288.html",
-   "t": "2026-12-15T04:00:00.000Z"
-  },
-  {
-   "cat": "kinhdoanh",
-   "src": "VnExpress Bất động sản",
-   "title": "Tập đoàn Trump muốn thúc đẩy dự án Tháp Trump tại Hà Nội",
-   "link": "https://vnexpress.net/tap-doan-trump-muon-thuc-day-du-an-thap-trump-tai-ha-noi-5156057.html",
-   "t": "2026-12-14T09:40:22.000Z"
   },
   {
    "cat": "kinhdoanh",
@@ -959,9 +959,86 @@
   {
    "cat": "thegioi",
    "src": "Hacker News",
+   "title": "macOS Binaries for FFmpeg",
+   "link": "https://github.com/jauderho/ffmpeg4apple",
+   "t": "2026-12-17T19:32:04.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "Mojo v1.3.0 Release",
+   "link": "https://mojolang.org/releases/v1.3.0/",
+   "t": "2026-12-17T19:02:31.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "Mistral 5 Nano and Flash",
+   "link": "https://mistral.ai/news/mistral-5/",
+   "t": "2026-12-17T18:33:57.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "Finished 32GB DDR5 RDIMM spot prices fall roughly 38%",
+   "link": "https://www.tomshardware.com/pc-components/ddr5/finished-32gb-ddr5-rdimm-spot-prices-fall-roughly-38-percent-signaling-possible-downstream-relief-while-contract-pricing-remains-stubbornly-high",
+   "t": "2026-12-17T18:30:56.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "A newly discovered material superconducts at a record-breaking 0°C",
+   "link": "https://www.economist.com/science-and-technology/2026/12/16/a-newly-discovered-material-superconducts-at-a-record-breaking-0c",
+   "t": "2026-12-17T17:45:38.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "1Password autofill leaked name, email and partial card numbers",
+   "link": "https://www.terra.security/blog/1leak-1password-autofill-leak",
+   "t": "2026-12-17T17:43:42.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "Technical analysis of the November 2026 security incident",
+   "link": "https://1password.com/blog/security-incident-technical-analysis-nov-2026",
+   "t": "2026-12-17T17:40:40.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "Go 1.28 Release Candidate is released",
+   "link": "https://go.dev/doc/go1.28",
+   "t": "2026-12-17T17:08:18.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "Claude Conjectures",
+   "link": "https://www.anthropic.com/conjectures",
+   "t": "2026-12-17T17:05:34.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "The Shrinking Half-Life of an Inference Advantage",
+   "link": "https://edwingao.com/posts/shrinking-half-life-of-an-inference-advantage",
+   "t": "2026-12-17T17:02:18.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
    "title": "Tasklet (YC P26) Is Hiring for Customer Success in SF",
    "link": "https://tasklet.ai/careers/customer-success-engineer",
    "t": "2026-12-17T17:00:14.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+   "link": "https://canarics.com/blog/google-suspended-our-gcp-project",
+   "t": "2026-12-17T16:45:43.000Z"
   },
   {
    "cat": "thegioi",
@@ -973,30 +1050,9 @@
   {
    "cat": "thegioi",
    "src": "Hacker News",
-   "title": "I Miss My Humans",
-   "link": "https://www.parand.com/i-miss-my-humans.html",
-   "t": "2026-12-17T16:38:20.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "Mistral 5 Flash and Nano",
-   "link": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
-   "t": "2026-12-17T16:05:10.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "Spotify Shocked to Learn Someone Else Distributing Music Without Paying Artists",
-   "link": "https://bloatberg.com/2026/12/17/spotify-shocked-to-learn-someone-else-distributing-music-without-paying-artists",
-   "t": "2026-12-17T15:52:14.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "New Mistral Model",
-   "link": "https://twitter.com/MistralAI/status/2133584867233268201",
-   "t": "2026-12-17T15:30:01.000Z"
+   "title": "Is it time to build a new Vulkan runtime?",
+   "link": "https://www.collabora.com/news-and-blog/blog/2026/12/16/is-it-time-to-build-a-new-vulkan-runtime/",
+   "t": "2026-12-17T16:17:13.000Z"
   },
   {
    "cat": "thegioi",
@@ -1008,16 +1064,9 @@
   {
    "cat": "thegioi",
    "src": "Hacker News",
-   "title": "OpenCode ditches Electron for native Rust: up to 100x faster, 40 MB RAM",
+   "title": "Goodbye Electron: Native desktop and web on Rune",
    "link": "https://opencode.ai/changelog/v2.6.0",
    "t": "2026-12-17T15:01:06.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "Bill C-22 Creates the Data Target Ottawa's Own Threat Assessment Warns About",
-   "link": "https://www.michaelgeist.ca/2026/12/lawful-access-vs-cyber-security-how-bill-c-22-creates-the-data-target-the-governments-own-threat-assessment-warns-about/",
-   "t": "2026-12-17T14:45:10.000Z"
   },
   {
    "cat": "thegioi",
@@ -1043,58 +1092,65 @@
   {
    "cat": "thegioi",
    "src": "Hacker News",
-   "title": "PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38, 8.2.37 (Release notes and GitHub Issues)",
-   "link": "https://news.ycombinator.com/item?id=50936068",
-   "t": "2026-12-17T14:18:13.000Z"
+   "title": "Christianity as an alignment technology",
+   "link": "https://asteriskmag.com/issues/16/christianity-as-an-alignment-technology",
+   "t": "2026-12-17T13:50:11.000Z"
   },
   {
    "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "The campaign to push Northstar web browser into Linux distributions",
-   "link": "https://lwn.net/Articles/1102738/",
-   "t": "2026-12-17T14:06:34.000Z"
+   "src": "TechCrunch",
+   "title": "Small pipes could be a big business—if Autofac can automate it",
+   "link": "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it/",
+   "t": "2026-12-17T19:30:32.000Z"
   },
   {
    "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "Opus5.5 safeguards trigger when asking about Huawei GPU and local models",
-   "link": "https://news.ycombinator.com/item?id=50933107",
-   "t": "2026-12-17T09:18:12.000Z"
+   "src": "TechCrunch",
+   "title": "Google Finance lands on iPhone with a dedicated iOS app",
+   "link": "https://techcrunch.com/2026/12/17/google-finance-lands-on-iphone-with-a-dedicated-ios-app/",
+   "t": "2026-12-17T19:01:29.000Z"
   },
   {
    "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "The case of the bug that caused network cards to catch fire",
-   "link": "https://devblogs.microsoft.com/oldnewthing/20261215-00/?p=112952/",
-   "t": "2026-12-17T08:25:49.000Z"
+   "src": "TechCrunch",
+   "title": "Mistral takes aim at China’s open AI dominance with two new models",
+   "link": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+   "t": "2026-12-17T18:29:37.000Z"
   },
   {
    "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "PgBouncer 1.26.2 fixes 10 CVEs, including login with the password 'MD5'",
-   "link": "https://www.pgbouncer.org/changelog.html#pgbouncer-126x",
-   "t": "2026-12-17T01:12:08.000Z"
+   "src": "TechCrunch",
+   "title": "Lovable now lets you vibe-code native iOS and Android apps",
+   "link": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+   "t": "2026-12-17T18:09:35.000Z"
   },
   {
    "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "Linux privilege escalation on every kernel from v4.20",
-   "link": "https://seclists.org/oss-sec/2026/q4/1214",
-   "t": "2026-12-17T00:04:32.000Z"
+   "src": "TechCrunch",
+   "title": "Meta&#8217;s Muse wants to be the voice of your app",
+   "link": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
+   "t": "2026-12-17T18:00:31.000Z"
   },
   {
    "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "Tell HN: Canada just passed privacy-destroying Bill C-22, companies are leaving",
-   "link": "https://news.ycombinator.com/item?id=50927980",
-   "t": "2026-12-16T23:44:46.000Z"
+   "src": "TechCrunch",
+   "title": "Claude will now let you trigger tasks and write emails by voice",
+   "link": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+   "t": "2026-12-17T18:00:08.000Z"
   },
   {
    "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "Show HN: I'm 80 and built a wisdom playground with AI",
-   "link": "https://wisdomtable.ai/",
-   "t": "2026-12-16T23:02:25.000Z"
+   "src": "TechCrunch",
+   "title": "Nvidia&#8217;s board told to testify publicly about chip smuggling next year",
+   "link": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/",
+   "t": "2026-12-17T17:42:57.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "TechCrunch",
+   "title": "Suno&#8217;s new Spin feature lets users remix AI music without writing prompts",
+   "link": "https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/",
+   "t": "2026-12-17T17:30:00.000Z"
   },
   {
    "cat": "thegioi",
@@ -1162,7 +1218,7 @@
   {
    "cat": "thegioi",
    "src": "TechCrunch",
-   "title": "Cybersecurity leaders are not alright",
+   "title": "Cybersecurity leaders are not all right",
    "link": "https://techcrunch.com/2026/12/17/cybersecurity-leaders-are-not-alright/",
    "t": "2026-12-17T13:45:00.000Z"
   },
@@ -1179,62 +1235,6 @@
    "title": "Apple&#8217;s Vision Pro &#8220;feels like a dead product&#8221; to its own retail staff",
    "link": "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/",
    "t": "2026-12-17T01:25:21.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "TechCrunch",
-   "title": "Meta&#8217;s Muse can now make images and videos, so brace for holiday AI slop",
-   "link": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
-   "t": "2026-12-17T01:09:22.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "TechCrunch",
-   "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
-   "link": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
-   "t": "2026-12-17T00:21:58.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "TechCrunch",
-   "title": "Fintech VC Ribbit Capital eyes $1.5B across 3 new funds",
-   "link": "https://techcrunch.com/2026/12/16/fintech-vc-ribbit-capital-eyes-1-5b-across-three-new-funds/",
-   "t": "2026-12-16T22:40:04.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "TechCrunch",
-   "title": "Tesla kicks off regulatory push to bring robotaxi service to California",
-   "link": "https://techcrunch.com/2026/12/16/tesla-kicks-off-regulatory-push-to-bring-robotaxi-service-to-california/",
-   "t": "2026-12-16T22:30:49.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "TechCrunch",
-   "title": "Google launches Titanium, its first dedicated frontier cyber model",
-   "link": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
-   "t": "2026-12-16T22:01:11.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "TechCrunch",
-   "title": "Moonshots, money, and the minds behind Silicon Valley’s biggest bets: StrictlyVC at Google X",
-   "link": "https://techcrunch.com/2026/12/16/moonshots-money-and-the-minds-behind-silicon-valleys-biggest-bets-strictlyvc-at-google-x/",
-   "t": "2026-12-16T21:51:20.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "TechCrunch",
-   "title": "State AGs say they don’t need new laws to rein in frontier AI",
-   "link": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
-   "t": "2026-12-16T20:48:54.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "TechCrunch",
-   "title": "UC Berkeley professor launches platform to help academics protect and publish their work in the AI age",
-   "link": "https://techcrunch.com/2026/12/16/uc-berkeley-professor-launches-platform-to-help-academics-protect-and-publish-their-work-in-the-ai-age/",
-   "t": "2026-12-16T20:40:08.000Z"
   },
   {
    "cat": "vantai",
@@ -1279,10 +1279,10 @@
   {
    "cat": "vantai",
    "src": "vận tải container",
-   "bao": "Báo Dân trí",
-   "title": "Cước vận tải tăng mạnh, doanh nghiệp xuất khẩu lo bị bào mòn lợi nhuận",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSTRwYnlCUi12VnB4Zk5SalN6Vktubk94ZlpCM2ZJdnowMGVnM3E2MklXMW9tS2dXLU5xUHZiaXhNRTFJd1g2VVZvanc1MmdhNkV2R20tbGlDV3dPanZuZ04wTHJVdUJSREt0VEZwVXZIUnVqSE1OclgyYll2d2Q0b0FOUHprc2hFQzY0M0hhS1lHTFJyNDRWNFZCQkN5UUJuUm9OaXIxeTJ5RS1RcHI5X1hRbDFyTkFzOExtNDFEQk5JQQ?oc=5",
-   "t": "2026-12-10T23:00:00.000Z"
+   "bao": "Vietstock",
+   "title": "Tập đoàn vận tải container hàng đầu thế giới muốn mở rộng đầu tư tại Việt Nam",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSVk4c09hVXJ6emRIQTIxQ1JXMEdISnpGbnlEVDZBR3JyRC15RzNlUFhqVDctVXBvTTgxa2Vpb0JIZUt6QWpwR3ZCM0poUHg1cUdCb3BFUXhqSXgyWklkWGpNY2ltQ3ZvbHN2bmNaOHIzYlFfN1VDcm42a0xrbndUNWFKZGEyT2NrWko1VjNWWXQ1SEs4LXoydExxbURjMzNXQlNHZUQ5SmgtbGVkSlczQ1ZmV3ZYa0gwQ1FDUWdOYw?oc=5",
+   "t": "2026-10-10T07:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -1295,6 +1295,14 @@
   {
    "cat": "vantai",
    "src": "vận tải container",
+   "bao": "Báo Dân trí",
+   "title": "Cước vận tải tăng mạnh, doanh nghiệp xuất khẩu lo bị bào mòn lợi nhuận",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNSTRwYnlCUi12VnB4Zk5SalN6Vktubk94ZlpCM2ZJdnowMGVnM3E2MklXMW9tS2dXLU5xUHZiaXhNRTFJd1g2VVZvanc1MmdhNkV2R20tbGlDV3dPanZuZ04wTHJVdUJSREt0VEZwVXZIUnVqSE1OclgyYll2d2Q0b0FOUHprc2hFQzY0M0hhS1lHTFJyNDRWNFZCQkN5UUJuUm9OaXIxeTJ5RS1RcHI5X1hRbDFyTkFzOExtNDFEQk5JQQ?oc=5",
+   "t": "2026-12-10T23:00:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "vận tải container",
    "bao": "Thanh Niên",
    "title": "Vận tải vẫn khó đăng kiểm sơ mi rơ moóc",
    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQQ0tJZFM1THpEN1YxNFRKeUF4MnVlV3NsWmR0LUZEYWdnU04tRHNPLVNMeUZlWTFRdnFEWVVTRC0ybVpjcmMxdndBdVl5S0VxbjZFY0VZLTBSejhubjlYWklRZ3VCT20wVkhDcndQMlJxaHA3UGJSbUloaERYakFobElrWllNeWhJY2JN?oc=5",
@@ -1303,10 +1311,10 @@
   {
    "cat": "vantai",
    "src": "vận tải container",
-   "bao": "Vietstock",
-   "title": "Tập đoàn vận tải container hàng đầu thế giới muốn mở rộng đầu tư tại Việt Nam",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSVk4c09hVXJ6emRIQTIxQ1JXMEdISnpGbnlEVDZBR3JyRC15RzNlUFhqVDctVXBvTTgxa2Vpb0JIZUt6QWpwR3ZCM0poUHg1cUdCb3BFUXhqSXgyWklkWGpNY2ltQ3ZvbHN2bmNaOHIzYlFfN1VDcm42a0xrbndUNWFKZGEyT2NrWko1VjNWWXQ1SEs4LXoydExxbURjMzNXQlNHZUQ5SmgtbGVkSlczQ1ZmV3ZYa0gwQ1FDUWdOYw?oc=5",
-   "t": "2026-10-10T07:00:00.000Z"
+   "bao": "Baodautu.vn",
+   "title": "Gỡ nút thắt, khơi tiềm năng vận tải thủy phía Bắc",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOWZ6bmlQR2VIX0xsaGdtR2NWdmlMWllRMUJ3TjNZaXZqVmdZcEhYSFdwbHR2YkoyVFBFSkN6V3hLdF9MWFhRRzBJNWI3dkhMaUhNeVdTRV9DdldSRmMzeG5feUhZOFp4MGhYbXBaTlBESXZjRWpnNmxiSGdnejR1dHFsUUk0SzBB?oc=5",
+   "t": "2026-10-25T07:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -1323,14 +1331,6 @@
    "title": "Mở tuyến vận tải container trực tiếp từ Cần Thơ đi Trung Quốc",
    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWHNiSV9aZ2hBS3hIQkJPeHg4bjRreFBST01fVlZmdDhMaWh1WjFmNzRNcWFCZlNuTDdnVVF2TFRGeW1NZm9YTzFVemo4RF9CVl9fMm5vaVlPY2RNVFFuNGhGbmcyV1I5YlNYcDdWaWlSbWtyNFUtSUJvd3RzS1dDeWFMYnNTc1VSR0JqTWJzblB0b1IwTTUxWXZyYkJZXzU3TWV5bg?oc=5",
    "t": "2026-09-24T07:00:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "vận tải container",
-   "bao": "Baodautu.vn",
-   "title": "Gỡ nút thắt, khơi tiềm năng vận tải thủy phía Bắc",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOWZ6bmlQR2VIX0xsaGdtR2NWdmlMWllRMUJ3TjNZaXZqVmdZcEhYSFdwbHR2YkoyVFBFSkN6V3hLdF9MWFhRRzBJNWI3dkhMaUhNeVdTRV9DdldSRmMzeG5feUhZOFp4MGhYbXBaTlBESXZjRWpnNmxiSGdnejR1dHFsUUk0SzBB?oc=5",
-   "t": "2026-10-25T07:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -1359,6 +1359,14 @@
   {
    "cat": "vantai",
    "src": "vận tải container",
+   "bao": "Báo Tuổi Trẻ",
+   "title": "Tài xế container ít lên cao tốc Hà Nội - Hải Phòng vì hàng, nhà máy bám quốc lộ 5",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNako1dWJ3X3pjNjhOOWhiRG9oRGR2VXphMEg0YXlnMlR5STRUcVVoODVLbVk5azFxMFlIT0ZsMkdGNmJsRXhTTmM5OVRCUHl5cTNrRTZ4UUgyZXJ6UzA1RjlJbkdyUmJUZDVyVm0xWTQ4eGxQaEN6MHVCWk10NmNIOWwyTWtTUldHbjV5WFYwUEc4dmQ4RUZVWTMxb01hWE1OZnpJcUROUWgxNnQ0SmN4RTdzWWxNM0gxdjJrVw?oc=5",
+   "t": "2026-10-03T07:00:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "vận tải container",
    "bao": "dangcongsan.vn",
    "title": "Thử nghiệm thành công xe không người lái, vận chuyển thông minh tại cửa khẩu Hữu Nghị",
    "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQZmFPaGUzdkNRb2g0b2hJTzY4RTFnT2xxcERPVGV5aGZ6X0ZHU3VNTUlkVFBRTGs5N3kzMS1fb0ljblFwQlZmLXNHNzJCZnVVcVVFSUs0S1JmQ1E2anBxX1k3M2RKMC1jdkNkR1ltME1VZURKcTRWV0R6WjJmbWRSYV9iQnpMR1JDMmNqMG5iU1NJazRDM2RRYndpLUliVmM0RHRZcTdiNkd6NjNPQ29NUThqbmRIWl9NNzkzRjNhVVhLaXZHQlhhMGhyaVJHa2pKcURRc19SVmdCdw?oc=5",
@@ -1375,18 +1383,18 @@
   {
    "cat": "vantai",
    "src": "vận tải container",
-   "bao": "Baodautu.vn",
-   "title": "Cước vận tải biển tăng, thêm áp lực lên xuất khẩu",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSkk2ZnhmTmJSVlJTZ0h6ek9ESDlPSXQ3ZzcyczdyTFBNWmxTQzQ4U3dsNzhtT01HYndTWmR1UjF6YzRBejBnN25DZzFyT1VacDVPbXp2dWlvUzJ5UHVvLXdUdG1xVXBhbG1jZHNxMTJqcXNzYi11Q0hBaC1fbzQ3bnNHcnV4bHpR?oc=5",
-   "t": "2026-06-18T07:00:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "vận tải container",
    "bao": "CafeF",
    "title": "Sáng nay, tàu container dài hơn ba sân bóng đá đến Hải Phòng, sức chở hơn 13.000 TEU, kết nối Việt Nam với bờ Tây nước Mỹ",
    "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOSEdvWkhzX2YtNWdCRjJrZGVWbVF1bzF6bDhtMkplWTNCU05BcHlzcmowcWx6NkZYd05PQ0lOdW4xOFJqbjF5MHJ5ZjBTdWt1ZHduaUdUMlhTaGt4bjFUSE93c20zMHFJMC1RNjR1bm9pT1JiYnlJZTJSTGRWc2JoNGNjUGZpZ3VuT1JMWjlkM3NKclNxYW5QcnYxeVpGTks5RWNoOUhZM0JPaWgtRTFZaWcxeUNGZldIT2IycDc0N0JBdWViMGtlazhEc0hwenNhczIzUmU5a1NoTGdHVE9jNmlTdTM3bHIySUd6b3ln?oc=5",
    "t": "2026-12-10T04:18:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "vận tải container",
+   "bao": "Baodautu.vn",
+   "title": "Cước vận tải biển tăng, thêm áp lực lên xuất khẩu",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSkk2ZnhmTmJSVlJTZ0h6ek9ESDlPSXQ3ZzcyczdyTFBNWmxTQzQ4U3dsNzhtT01HYndTWmR1UjF6YzRBejBnN25DZzFyT1VacDVPbXp2dWlvUzJ5UHVvLXdUdG1xVXBhbG1jZHNxMTJqcXNzYi11Q0hBaC1fbzQ3bnNHcnV4bHpR?oc=5",
+   "t": "2026-06-18T07:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -1399,14 +1407,6 @@
   {
    "cat": "vantai",
    "src": "vận tải container",
-   "bao": "Tạp chí Kinh tế - Tài chính Online",
-   "title": "Cước vận tải container tăng mạnh, doanh nghiệp thủy sản cần chủ động kế hoạch xuất khẩu",
-   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTkQxb0tXRF8taGd3eEJza28zZ1dTNXJ4UkhaWVhGWFJPem5rOFBacEZzMmhSSXpsUDVONHlTaUE0QzA3VHJ3NTJYdjFjbzExUERDZ2NjVjF4cUp6WHJwTy1nWWQ3Sm5EZmJzay1XY3ZLYzRkZjNIRFZaSnhsSTNGSEJ3YkdheG5iWWJOeWpMNm1TVHNjQ0hwclNxQ094U0V3WXFNaF8zekFRdlBrcmowcjJTRXktUWt1REQxYzNTZ0JDUTZEdmhhZV91ZE45LVk1X2x1Y2Ezb2tndw?oc=5",
-   "t": "2026-07-13T07:00:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "vận tải container",
    "bao": "Tạp chí Nhịp sống thị trường",
    "title": "Vì sao thị phần vận chuyển container bằng đường thủy nội địa khu vực phía Bắc chỉ đạt khoảng 2,3% tổng sản lượng hàng hóa thông qua cảng cửa ngõ quốc tế Hải Phòng?",
    "link": "https://news.google.com/rss/articles/CBMiogJBVV95cUxOLXN1eVhhTDZGQTY3REJuQkkzbUxmRnhXWTR2cDZqZlk5ZmVveUZkM0VYTE9QWDMyTUhoNVpBaEMwdnBvd1A5WE9XWU5wbDFPQVE3STFVRWZSR3pUZjJrZ2RHMnhoZUI2V3VsV0wzR3BCT0VjOFNoS0hhTVpZV1pfaFBuQ3pNQkpwY3ppY1pqem9MNWhTZjUwanpQNUVWVnQtR0VkejBvSkVjWUZfbWlFeVpHQmZPc0xtVGdDQ3l6VFZaaEJ2YTIza0I2T0tpaS1sS0NIRXBYTml3SWJqWWlSWUp4aVYtVWp1N091Yzk5Z3lSSlJGZjFMYURJaWcwUjhiTmFsYTFqaEl0V2ZHX3FyX25TZ3NJWDgyazUxdElNQmdhUQ?oc=5",
@@ -1415,18 +1415,18 @@
   {
    "cat": "vantai",
    "src": "vận tải container",
-   "bao": "Báo Tiền Phong",
-   "title": "Sắp có tuyến vận tải container nối trực tiếp Cần Thơ - Trung Quốc",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNS3cxNXlrMlZubVNpYlRJZG00azZaUFV3bTFmQ3Y0VkYxUWl2SmRfYUpWQ3lRWUFEYlZMdGFuWjAzOWRqRmJFT1NrSHlZLVMySS1IQUFwY243LTdFUUJzRVhzUk5RQnBIdVRlY2VXR2lxRUY4b3dMQ1VQZUFvRHVqY243dWlmSVB5Y3dFSVRBWWJVVEItX004eXJkVE1XeGU3NkE?oc=5",
-   "t": "2026-08-10T07:00:00.000Z"
+   "bao": "Tạp chí Kinh tế - Tài chính Online",
+   "title": "Cước vận tải container tăng mạnh, doanh nghiệp thủy sản cần chủ động kế hoạch xuất khẩu",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTkQxb0tXRF8taGd3eEJza28zZ1dTNXJ4UkhaWVhGWFJPem5rOFBacEZzMmhSSXpsUDVONHlTaUE0QzA3VHJ3NTJYdjFjbzExUERDZ2NjVjF4cUp6WHJwTy1nWWQ3Sm5EZmJzay1XY3ZLYzRkZjNIRFZaSnhsSTNGSEJ3YkdheG5iWWJOeWpMNm1TVHNjQ0hwclNxQ094U0V3WXFNaF8zekFRdlBrcmowcjJTRXktUWt1REQxYzNTZ0JDUTZEdmhhZV91ZE45LVk1X2x1Y2Ezb2tndw?oc=5",
+   "t": "2026-07-13T07:00:00.000Z"
   },
   {
    "cat": "vantai",
    "src": "vận tải container",
-   "bao": "Báo Tuổi Trẻ",
-   "title": "Tài xế container ít lên cao tốc Hà Nội - Hải Phòng vì hàng, nhà máy bám quốc lộ 5",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNako1dWJ3X3pjNjhOOWhiRG9oRGR2VXphMEg0YXlnMlR5STRUcVVoODVLbVk5azFxMFlIT0ZsMkdGNmJsRXhTTmM5OVRCUHl5cTNrRTZ4UUgyZXJ6UzA1RjlJbkdyUmJUZDVyVm0xWTQ4eGxQaEN6MHVCWk10NmNIOWwyTWtTUldHbjV5WFYwUEc4dmQ4RUZVWTMxb01hWE1OZnpJcUROUWgxNnQ0SmN4RTdzWWxNM0gxdjJrVw?oc=5",
-   "t": "2026-10-03T07:00:00.000Z"
+   "bao": "Báo Tiền Phong",
+   "title": "Sắp có tuyến vận tải container nối trực tiếp Cần Thơ - Trung Quốc",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNS3cxNXlrMlZubVNpYlRJZG00azZaUFV3bTFmQ3Y0VkYxUWl2SmRfYUpWQ3lRWUFEYlZMdGFuWjAzOWRqRmJFT1NrSHlZLVMySS1IQUFwY243LTdFUUJzRVhzUk5RQnBIdVRlY2VXR2lxRUY4b3dMQ1VQZUFvRHVqY243dWlmSVB5Y3dFSVRBWWJVVEItX004eXJkVE1XeGU3NkE?oc=5",
+   "t": "2026-08-10T07:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -1471,34 +1471,18 @@
   {
    "cat": "vantai",
    "src": "cảng Hải Phòng",
-   "bao": "Techz.vn",
-   "title": "VTV trực tiếp bóng chuyền nữ Việt Nam hôm nay 17/12 - Link xem trực tiếp Cảng Hải Phòng đấu Vĩnh Long",
-   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPXzJnZVdRT05hakV4S3FjRHQxWnNvTlFMWmwtY0Foc1JzSnhwWkNCX2RlQjlURk1KM015NVRPUzVGLWlxY2JfSVBYVEo0TlE1YWhkZUFBRVRnNjFCTzdLN1ZiVzFZdTJ3SXMwcGRDajFweG1jc1d4d3RSZnY4WFhQTjg3UGtZQ1dIT2xTajBwYzFwQ0pCSi16UXMzaXFscm80QjhSX0JHcXhtaTRkeHUzZzlkeW9RQVdZU05YU0V1X1FxMV9ZX1ZidDlQd0VlRVpIOGRXWC02bVBRQ25PMnNF?oc=5",
-   "t": "2026-12-17T07:48:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "cảng Hải Phòng",
-   "bao": "Thông tấn xã Việt Nam (TTXVN)",
-   "title": "Hải Phòng ứng dụng công nghệ, tạo đột phá trong khai thác cảng biển",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPLUwtTGdxcFVGd1pORU5ZZmh2OHliN0FJUWR4Wm15TGl6YU1YX1VVamp3QlBSVDBpUmRwTmJfTzd4QTVUZkh4MnVETkNzNTNqcFJieWozMnpLa2hqUWNIRW50eElxMXdjYnpzNVJtUjBjYTJqZGtNeEwyZVNjUENMSU5TQ1NPZmd3eEZheS1VcWFUUXNCSUx3Y1hGOFRlcS1FNUF0ZmR3QXNkWWNoSzBucFQ5MkpvOWt6V1JaLVBEYkF0OEE?oc=5",
-   "t": "2026-11-21T08:00:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "cảng Hải Phòng",
-   "bao": "Báo và Phát thanh, truyền hình Hải Phòng",
-   "title": "Dự kiến sản lượng hợp nhất của Cảng Hải Phòng năm 2026 đạt gần 54 triệu tấn",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRkpOUGhoZDQ5NjJzNi1fYU9xV3FCMGk3MWVZNzdXM3dpaHd6SEdGc1p3MlhUNXJSTjIxdk8xSWhTUkgyVkZRaWZJLXU0YmpSZU9RRTNIQzNNdUQ1Z1Y2c3RwOUNXVFB4Tk5IWVlTa2M2ZzJsNDRrMkFmUjd1ZmFtSUJ5X0pYT08zb3V0eTdkQ2ZfRkt1Vkk1WWpRNnQyRHJ1NHBFZg?oc=5",
-   "t": "2026-11-29T07:13:54.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "cảng Hải Phòng",
    "bao": "Laodong.vn",
    "title": "Hải Phòng khởi công siêu dự án cảng biển gần 25.000 tỉ đồng tại Lạch Huyện",
    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOQ3R2SmVOTGtTZWFhTFdvNlJrQ1ZTX1diUTdlT0JwZjBLWUE2OU82RTZaOWNZZHdjQThEdzVaRlJRckw1LWRyclRZeW4wR3hSbjFFTXhqcFdlT29OODdSS1RVZFEzcDJqU1docVlMY0gxY1pjUzlja1gtZDFfdkduam5LeTZ2alh1OUM0UFBNVDg2bjJrdkVDdEZneTNLMlZ2M1pGNndqMVZsZUdsRlRDY213?oc=5",
    "t": "2026-11-23T08:00:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "cảng Hải Phòng",
+   "bao": "Techz.vn",
+   "title": "VTV trực tiếp bóng chuyền nữ Việt Nam hôm nay 17/12 - Link xem trực tiếp Cảng Hải Phòng đấu Vĩnh Long",
+   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPXzJnZVdRT05hakV4S3FjRHQxWnNvTlFMWmwtY0Foc1JzSnhwWkNCX2RlQjlURk1KM015NVRPUzVGLWlxY2JfSVBYVEo0TlE1YWhkZUFBRVRnNjFCTzdLN1ZiVzFZdTJ3SXMwcGRDajFweG1jc1d4d3RSZnY4WFhQTjg3UGtZQ1dIT2xTajBwYzFwQ0pCSi16UXMzaXFscm80QjhSX0JHcXhtaTRkeHUzZzlkeW9RQVdZU05YU0V1X1FxMV9ZX1ZidDlQd0VlRVpIOGRXWC02bVBRQ25PMnNF?oc=5",
+   "t": "2026-12-17T07:48:00.000Z"
   },
   {
    "cat": "vantai",
@@ -1511,10 +1495,18 @@
   {
    "cat": "vantai",
    "src": "cảng Hải Phòng",
-   "bao": "Báo VietNamNet",
-   "title": "Sau đấu giá, Toyota Highlander 2016 bỏ quên ở cảng Hải Phòng chào bán lại 1,6 tỷ",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQVzBUSWJvWEVVc0pCeVlSQnZwWFcxMFhGMk5fY0hFdmxUbFFYN244Vi1KaWg4ODJxMU01TGRXelJEQTl6cHhTWlpwS1ltb2pManhHaDJrSTljWXBmV1huSG13b3JxNVhGdWpHbTNPM3V2LWM0RHRCZjN1Rm90cklDbW85OVgzc3VBUXAwNzVpUXhCM2dZNFYteklxSU54N0VwMWRaMXdJeFVOVDBVZmc?oc=5",
-   "t": "2026-11-25T08:00:00.000Z"
+   "bao": "Thông tấn xã Việt Nam (TTXVN)",
+   "title": "Hải Phòng ứng dụng công nghệ, tạo đột phá trong khai thác cảng biển",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPLUwtTGdxcFVGd1pORU5ZZmh2OHliN0FJUWR4Wm15TGl6YU1YX1VVamp3QlBSVDBpUmRwTmJfTzd4QTVUZkh4MnVETkNzNTNqcFJieWozMnpLa2hqUWNIRW50eElxMXdjYnpzNVJtUjBjYTJqZGtNeEwyZVNjUENMSU5TQ1NPZmd3eEZheS1VcWFUUXNCSUx3Y1hGOFRlcS1FNUF0ZmR3QXNkWWNoSzBucFQ5MkpvOWt6V1JaLVBEYkF0OEE?oc=5",
+   "t": "2026-11-21T08:00:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "cảng Hải Phòng",
+   "bao": "Báo Xây dựng",
+   "title": "Cảng biển Lạch Huyện tăng trưởng 47%, đón làn sóng đầu tư hàng chục nghìn tỷ đồng",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTUZOZnAwb1J6M0FUYWZRQjREcW5zdXpxTzRNQUNGd1ZGcUFlVnJlcWR1a2tfSXROZHFweV9yR2xaV1o2OGxLUGZMNHdjUVRJem1Gd3BwclBkNHRPOGg5RFZtaGlicTBPNHBDTUluemZfQ21LTXFaajloZ3ZhdEtWeE82ZzM4QlhQWFhDWHBKQUR1WXpZMjI5U3B4VkRIeU0wRE1WSXg3clU2SVJBbWtOOHdTSUttNU1GakUxV2RYY2FrZw?oc=5",
+   "t": "2026-12-15T07:56:00.000Z"
   },
   {
    "cat": "vantai",
@@ -1527,10 +1519,10 @@
   {
    "cat": "vantai",
    "src": "cảng Hải Phòng",
-   "bao": "Báo Xây dựng",
-   "title": "Cảng biển Lạch Huyện tăng trưởng 47%, đón làn sóng đầu tư hàng chục nghìn tỷ đồng",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTUZOZnAwb1J6M0FUYWZRQjREcW5zdXpxTzRNQUNGd1ZGcUFlVnJlcWR1a2tfSXROZHFweV9yR2xaV1o2OGxLUGZMNHdjUVRJem1Gd3BwclBkNHRPOGg5RFZtaGlicTBPNHBDTUluemZfQ21LTXFaajloZ3ZhdEtWeE82ZzM4QlhQWFhDWHBKQUR1WXpZMjI5U3B4VkRIeU0wRE1WSXg3clU2SVJBbWtOOHdTSUttNU1GakUxV2RYY2FrZw?oc=5",
-   "t": "2026-12-15T07:56:00.000Z"
+   "bao": "Báo và Phát thanh, truyền hình Hải Phòng",
+   "title": "Dự kiến sản lượng hợp nhất của Cảng Hải Phòng năm 2026 đạt gần 54 triệu tấn",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRkpOUGhoZDQ5NjJzNi1fYU9xV3FCMGk3MWVZNzdXM3dpaHd6SEdGc1p3MlhUNXJSTjIxdk8xSWhTUkgyVkZRaWZJLXU0YmpSZU9RRTNIQzNNdUQ1Z1Y2c3RwOUNXVFB4Tk5IWVlTa2M2ZzJsNDRrMkFmUjd1ZmFtSUJ5X0pYT08zb3V0eTdkQ2ZfRkt1Vkk1WWpRNnQyRHJ1NHBFZg?oc=5",
+   "t": "2026-11-29T07:13:54.000Z"
   },
   {
    "cat": "vantai",
@@ -1559,26 +1551,10 @@
   {
    "cat": "vantai",
    "src": "cảng Hải Phòng",
-   "bao": "VnEconomy",
-   "title": "Hải Phòng: Kinh tế tuần hoàn là động lực, phát triển cảng xanh là đột phá",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNSTRya3dHbllQTFpadF9lZnJyUDlPNlhNZVZEamNEcWNIdlktN1l0cmNIUzR0VnQ5aGFqZXZkX25iYzZ4SW93LVVid29kMU1HdGtWaUNOaWptVjJlRnJMdV9MNV84NXczdkY3bkFCQm5FajBOelVwdnFXMVlzOHNPNE5nc0tRSEZnVlo2TDNtV1RKNTB1dXdobXAtYlk?oc=5",
-   "t": "2026-11-28T08:00:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "cảng Hải Phòng",
    "bao": "Báo Hải Phòng",
    "title": "Cảng biển Hải Phòng bứt phá",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1jY1h4MGZ4RzRVbnpzYVM5SFQ2aU9xZUdOVzFaRVpBaU03S3hjYXh0NjdwSzNWRWVjaHBpY0RlX0hwMmxiTGRFR2pFTXdJa2lnZW1SZmtJemRfN3JIdHo5Mi1fUU1zb0pMeWxOQ2pGZw?oc=5",
    "t": "2026-11-09T08:00:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "cảng Hải Phòng",
-   "bao": "Tạp chí Công Thương",
-   "title": "Cảng Hải Phòng (PHP): Lãi quý 2 cao kỷ lục, nắm hơn 2.200 tỷ đồng tiền mặt",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTkN1cTBNd3VIeFRXY1k1bGpYRDhuMEZ6dWRlRWd4NTc2NGFjbnpRR29QZmpwM1BCMzJPRElWb1R5QlYzYkxnVExpNTkyUWNoUmRhSmZqWHhKSkRvTUNnOHhZbG5LZ05WX3pSeXN0bzF6OVM3YjgtelZ3YWVsZnZxOUlwMVkzY2hVWVJYdG1MR1dGUXgtZGFFX1hhT3VGVmwxVmNudFpjMkdKT1ZrSmtSNQ?oc=5",
-   "t": "2026-07-31T07:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -1591,10 +1567,34 @@
   {
    "cat": "vantai",
    "src": "cảng Hải Phòng",
-   "bao": "dangcongsan.vn",
-   "title": "Hải Phòng đánh thức \"sức mạnh mềm\" từ mạch nguồn văn hóa đất Cảng",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSFMtSHAwTE9YQzNscjgwZXZUdUY3T2t2ZUZ0YTlxcDNRQzdqN3V3QmFuTTN1bDdYWTVoeDFCZW1XSTRCdTluMDg0c1dlNzJHc0hPdmdPekhBZkJRS2xMZVQwYTZzTmh0YzFnOHV1elpUY2VGNVhBYmZIX2trWkNnZ0l2bi1UT2NxQVVYeUU1UVFzZUlIbmN3VTkzbGh2VktDeWxPdVd4RmdWVVRBQWdqVHJtanVzOXVBZlE?oc=5",
-   "t": "2026-12-10T09:32:10.000Z"
+   "bao": "Tạp chí Công Thương",
+   "title": "Cảng Hải Phòng (PHP): Lãi quý 2 cao kỷ lục, nắm hơn 2.200 tỷ đồng tiền mặt",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTkN1cTBNd3VIeFRXY1k1bGpYRDhuMEZ6dWRlRWd4NTc2NGFjbnpRR29QZmpwM1BCMzJPRElWb1R5QlYzYkxnVExpNTkyUWNoUmRhSmZqWHhKSkRvTUNnOHhZbG5LZ05WX3pSeXN0bzF6OVM3YjgtelZ3YWVsZnZxOUlwMVkzY2hVWVJYdG1MR1dGUXgtZGFFX1hhT3VGVmwxVmNudFpjMkdKT1ZrSmtSNQ?oc=5",
+   "t": "2026-07-31T07:00:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "cảng Hải Phòng",
+   "bao": "CafeF",
+   "title": "Gần 40.000 tỷ đồng đổ vào cảng biển Hải Phòng, Lạch Huyện chuẩn bị có bước ngoặt lớn",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQdk93Ylh2UEhybGxUd2RhdmV1b05seGRpNWlxaVBDcFpBVUZKVmx1OTRKaVQ4RzVFVEVKWnYwcmdoMms0NnlXTm5uUzF4T18yUmRWbFF6MnJYV291bkVNSWtObE15ZTNGTXNkeWMxNXpoUDNqMVM3WlhLT2lsSEpwZjVXbm9LM2xERmVQTFZqWms2ajNWYkZ1NmtPdTBtOEhNUWV2WlRERmZFTXJjNjI3SFplQ2xpNmxuTWNsN1pWZw?oc=5",
+   "t": "2026-11-22T08:00:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "cảng Hải Phòng",
+   "bao": "Tạp chí Công Thương",
+   "title": "Bến số 3, 4 Lạch Huyện tạo cú hích, Cảng Hải Phòng (PHP) tăng tốc với loạt dự án mới",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOeTRBSEs4ZGw2THdncjE0cXVUVzVmYlRNSmdKYVpILUs2djhiS3kyRWlVMmljZ01NZE81T0pmY2NoUzJ3SlkwalYydWdNUEd1dTJQOENiZksyd3pacjBqV3VCcVJFSGFkMUhIVDAxb2RPUzRreENZZGZzOGo2Q3ppbGF6Wmh1NmpoVDJyd3dVZ19NTlMxTHBUSVcybmVSdl9qY2VOcERaNHc1bmxtdm9DSzFPX2tkREpCdllCaGNxeXA?oc=5",
+   "t": "2026-06-13T07:00:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "cảng Hải Phòng",
+   "bao": "Báo Hải Phòng",
+   "title": "Cảng Hải Phòng tăng trưởng ấn tượng",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE12QVVBUzd1VW9ZTEVtVkt3X0t3bWpnTXVpTFVzUGpCUHVDQUFyUEM5MDgyT3dIUGw2SXFDVVR6ZXpmdG43d0cxSjFpakk3TUZnN1VlQmFnMHRaaVVjZ3JkTXJ6Vzc1bGxBLUJZRFlVaE1rN29CZmZKbEFn?oc=5",
+   "t": "2026-08-02T07:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -1607,34 +1607,34 @@
   {
    "cat": "vantai",
    "src": "cảng Hải Phòng",
-   "bao": "Báo Biên phòng",
-   "title": "Siết chặt kiểm soát, giữ vững an ninh, trật tự khu vực cửa khẩu cảng Hải Phòng",
-   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQbU9Wd3RXZlFwczFFTUFhUXVnWEZLOEZIYVFGYThyckY2aVczMDF3UFNCNjJJVTJzTm94MDdOYXZUa3llRTZQWXdyUnVTdUI1dFA1UmFCVnFBU0VabkM3SldDbmtkLXI3ZDVDNlVpYTlrRlZyV3cwbGVmQjZCY3lTTVRtUnNWWGFfQTVRZFhrOHVlb1hzcXNvQmtKODV5aXRsdWFhcDZCRmVnQWExTnptNl9vSUN5NThYQzJHOXpn?oc=5",
-   "t": "2026-12-08T08:00:00.000Z"
+   "bao": "banduong.vn",
+   "title": "Thí điểm phân làn đường Đình Vũ, Hải Phòng: Cần sự đồng tình, ủng hộ từ các tài xế",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQTXUySXdreVE2TU54eHp0a2duc21UVWhkLVlBLUxGN21ocTVlLWNJdDRpdUpOTXF6TFVYdTF5TWlUQlRsbWNIdzdWZmZOQ2FVWHRnUTRwRkt0SzBFQl9lZlpFZklBdk52S2RQQ0J2cmY3OVd0cnRMbXdGVG1fZUs1bWZZM21nZUo2QnFTbjZ0RGkzaFRubDkxbURfWUpSQWh0ZVN5VjJzSTktcFR2bHpXRg?oc=5",
+   "t": "2026-12-14T03:19:00.000Z"
   },
   {
    "cat": "vantai",
    "src": "cảng Hải Phòng",
-   "bao": "moitruong.net.vn",
-   "title": "Hải Phòng khởi công hai dự án lớn, hướng tới phát triển cảng biển xanh",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPOVR3MEh1T3hYX191eTFCQWVIOTU2UHRkTDFjcFpzTmY4OUNORXBnNXpsMXgzOHNVTFo5U0VfSWdQSVpVZnJxcmdLeWYxZmg5ZkczY2VUWW9YOWJFZXVyV0thaTBOQmY2dzkzWE1ES3hkYTZlZGY2T29mNENrSkNDVXROYWxuWGdYMUFWa1NzMGpvQkFlbWhxQ0dTZG11aGI1OUlGR1dOcGsyUQ?oc=5",
-   "t": "2026-11-24T08:00:00.000Z"
+   "bao": "Mekong ASEAN",
+   "title": "Di dời bến Hoàng Diệu tại Hải Phòng: Bài toán mặt bằng, tài sản và di sản",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOazFXbHI2S3NKeTVNbXNjdENzdFhyNk5WMFlxX1NsTnl4WjBMLUI0OVVtSjUwUUNqckRxQThqZVNZWWF3R0VfdHU4YmE3VkpBWFMza0V5Yy04ZVNuYV9BZy0xVlRCUXFUUzR5Vk82WTNaemRfSGZsV3RsVUlrUzc2VlZfOG5wUDRpMzBjRHJMb1dZdWNiTVo5eDB4NWNVNTg4TURzZVVzWmg?oc=5",
+   "t": "2026-11-13T08:00:00.000Z"
   },
   {
    "cat": "vantai",
    "src": "cảng Hải Phòng",
-   "bao": "VietinBank",
-   "title": "Thông báo bán đấu giá cổ phần của Ngân hàng TMCP Công Thương Việt Nam tại Công ty Cổ phần Cảng Hải Phòng",
-   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNZEFuSk1zaG9qT1RRSHNsX2pSVE4xZ3R4aGtMVXhpdGpnSDQwUURXckIxcUNnOW92cUxNRmVHWmpZeDNlb2xUaFhRV0ZPanRLMDhfdEtUbHdmTXJNQTdiUFlseVJSS184cENyczlUNmw2THlrMEgwRXQ2SzZVZkFiQmdqTWc0eEJWSXhqQV9VdlExb180V1NKZ3lQZERjOUN3V0xqSlhGUmY1QllHSUQ3ekpJdkFXZlZDNENFMEdDSnVhWTJhNHF2bC00eVNqSUlLZ0lnNlF3M0FoR3NzWXBRYnVFX0hUYUE?oc=5",
-   "t": "2026-08-22T07:00:00.000Z"
+   "bao": "Mekong ASEAN",
+   "title": "Cảng Hải Phòng lập kỷ lục doanh thu và lợi nhuận trong quý 2",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOT2hHdUptX3RURXBLbWhRcWF1YjNheF9aSktmQ05qNlZzQzlLc1dEb3BOVlVRVjQ4V3BrX1A1MzBpd3drSlloZUdfSVRGcE1uUUp0RzFrSVJWd2M2cWVXOWFWUWZ4SGN3b1h5d3NHaVlRdU1WeXJGY0pWWWRiTENhUmdHSE5TZ09kUTlyb2dSdFV0eGJxZW9TaEhB?oc=5",
+   "t": "2026-07-29T07:00:00.000Z"
   },
   {
    "cat": "vantai",
    "src": "cảng Hải Phòng",
-   "bao": "Tạp chí Công Thương",
-   "title": "Bến số 3, 4 Lạch Huyện tạo cú hích, Cảng Hải Phòng (PHP) tăng tốc với loạt dự án mới",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOeTRBSEs4ZGw2THdncjE0cXVUVzVmYlRNSmdKYVpILUs2djhiS3kyRWlVMmljZ01NZE81T0pmY2NoUzJ3SlkwalYydWdNUEd1dTJQOENiZksyd3pacjBqV3VCcVJFSGFkMUhIVDAxb2RPUzRreENZZGZzOGo2Q3ppbGF6Wmh1NmpoVDJyd3dVZ19NTlMxTHBUSVcybmVSdl9qY2VOcERaNHc1bmxtdm9DSzFPX2tkREpCdllCaGNxeXA?oc=5",
-   "t": "2026-06-13T07:00:00.000Z"
+   "bao": "VnEconomy",
+   "title": "Hải Phòng: Kinh tế tuần hoàn là động lực, phát triển cảng xanh là đột phá",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNSTRya3dHbllQTFpadF9lZnJyUDlPNlhNZVZEamNEcWNIdlktN1l0cmNIUzR0VnQ5aGFqZXZkX25iYzZ4SW93LVVid29kMU1HdGtWaUNOaWptVjJlRnJMdV9MNV84NXczdkY3bkFCQm5FajBOelVwdnFXMVlzOHNPNE5nc0tRSEZnVlo2TDNtV1RKNTB1dXdobXAtYlk?oc=5",
+   "t": "2026-11-28T08:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -1679,42 +1679,10 @@
   {
    "cat": "vantai",
    "src": "giá xăng dầu",
-   "bao": "Báo Thanh Niên",
-   "title": "Giá xăng dầu hôm nay 17.12.2026: Trong nước và thế giới trái chiều",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPcUFsREI3YkdUOXdOTlNQUHo2ZVVyUk5NbG1lelVPMGdjaGFVZTFndVhPdmhmZkxOQUE2OHFwZG9BeDVIOHAtcjRVQkc3WUw3aDEzZkJpZ3E5ZFlfWWtZOW1aeEEwTmlqdW0xdEdmZkx0MmcyUU14TzNtUzR0QUlXdDg3VFZraXN3ak1CWlZtQkFBLWVpdXBGWENEYnZfcXVjd1UyWWxtUVdBOEk?oc=5",
-   "t": "2026-12-17T01:55:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "giá xăng dầu",
    "bao": "VnEconomy",
    "title": "Giá xăng dầu đồng loạt giảm mạnh",
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBEZUljV05jOHY0RmNJZ2drYUpWaDAyMTRQYW50WTBLSGstYW1pUGJ6OXJXNWczaGoycVlDR0IySjc1eHlENFpzVVNVUDZTS3lROTNUejAxUTNzUks4cURRcUdJUzFMci1MNlR5LXZqNVJYV0k?oc=5",
    "t": "2026-12-17T09:00:39.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "giá xăng dầu",
-   "bao": "Báo Dân trí",
-   "title": "Giá xăng dầu giảm mạnh, có loại giảm hơn 1.600 đồng/lít",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaExQUGtUc1VVbE5pdm5qOGNORmx5ZFlJUmNXOFA5Yno3emRjT1pjRXRmRDBfNTB3NXMtSDlxbnpnN2VVS01GcWpPUThGY1NFb0tqM1N4WjVLWl9hQW5PY0xOb1VDNktGZ3hPOGplS0FuZTNFSEdlazNHd0VGMGVoZUtRQk1fcUg4RzNHNUJ1MU5rZ1dqVzJoMDV1ZWpmc252QTYxSk40alFTY00?oc=5",
-   "t": "2026-12-17T07:39:44.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "giá xăng dầu",
-   "bao": "Người Quan Sát",
-   "title": "Từ 15h hôm nay, giá xăng dầu đồng loạt giảm sâu, xăng E10 về sát 18.000 đồng/lít",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOd09EaHlBYjIzRTh4M0xGNUM5aWJ0R19HMVpmS0RFdWV5RlNaT3dnWkt2cVU1TkpHeEFDbTJ4RENXSmZ6RGZDM1hTUElvR19NRzgxNUJNNExnQTdCT28zSE5pOU5LaThLdkdaWmpFUnRNNEpJSXUxTmxWMWxhT1JHRlRjNVZERWNmcDR5bGZOeWJiaEhZOW1DZS1SSXVQMlkzR2dFbUloTnhta1RmY1VXNFJFMHk?oc=5",
-   "t": "2026-12-17T12:07:01.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "giá xăng dầu",
-   "bao": "Báo Quân đội nhân dân",
-   "title": "Giá xăng dầu hôm nay (17-12): Giá dầu thế giới tăng khoảng 3%",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTDZicFdWR25laGw4R2d2MnNaTnlnOC1iZUpva1k1S2xiTmVDR1h5Q09ia19rYUozVmlLQUt3QV9OVlBQUW5ENkhaVjNEQjEwMVAtQ19OQkVxSkgwdXBKSHhhS25mNnEycnBlYTA1dVFKYzZ3X3lXMVV1aU1tVHR0S3M5X01sWG05alRDbGVUZGlKeE1oWlptU3oybUdnamtja2pZ?oc=5",
-   "t": "2026-12-16T22:45:30.000Z"
   },
   {
    "cat": "vantai",
@@ -1727,18 +1695,42 @@
   {
    "cat": "vantai",
    "src": "giá xăng dầu",
-   "bao": "Techz.vn",
-   "title": "Dự báo giá xăng dầu chiều nay 17/12: Dầu diesel có thể giảm hơn 1.000 đồng/lít, xăng E10 giảm bao nhiêu?",
-   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQeG5fRVFybUxBWENaUDBHSjBsTXN5Uk45dVNDcDNGdjM1OFNUNXlncEZtWlpSLS03d1EzczZBQTVYVEl1Z1ZpSWczRXFiSVlnT0V3b25OODhvZ2RUZm40OHRmUFVQUEJHSkcxMGhmM2RzV1ZQSFBZYWQ1U3AtaldQWGNlNG4tNkVsbGxMMHkyU3hfTFd1ck1lYTdzRHhCVldyTC1pcmpIRzRQU0pfc2dQN3p1ZVFhdU5aVlJldGRwYzVyU3JRcE0tbW9kR09Cd0hoTzFCdkVMM3Z4bVFFaWt6cg?oc=5",
-   "t": "2026-12-17T02:49:07.000Z"
+   "bao": "Báo Quân đội nhân dân",
+   "title": "Giá xăng dầu hôm nay (17-12): Giá dầu thế giới tăng khoảng 3%",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTDZicFdWR25laGw4R2d2MnNaTnlnOC1iZUpva1k1S2xiTmVDR1h5Q09ia19rYUozVmlLQUt3QV9OVlBQUW5ENkhaVjNEQjEwMVAtQ19OQkVxSkgwdXBKSHhhS25mNnEycnBlYTA1dVFKYzZ3X3lXMVV1aU1tVHR0S3M5X01sWG05alRDbGVUZGlKeE1oWlptU3oybUdnamtja2pZ?oc=5",
+   "t": "2026-12-16T22:45:30.000Z"
   },
   {
    "cat": "vantai",
    "src": "giá xăng dầu",
-   "bao": "VOV.VN",
-   "title": "Giá xăng dầu đồng loạt giảm từ 15h hôm nay, xăng E10RON95-V còn 20.340 đồng/lít",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOUx1dVpLUko3cjBSZ2hvNkQtUkpIek05RXJOd0FiUVVVNFp4YXo1c3Mxc3JXYklqUkM3bzNya0hTRkVXZnVTTmFrX1RQZmJzTGYxX2FZREpJUzFpaC1MWGs2RkdObXVCcndtX1JwckVnbFhZVDdTN1M1MVoyR3NDZ0lKaVI1cHVJbVctbjY0ZEFJMFIwY216bkY0a2NiLWpOUldralI4czltbmwxNG1uZVMwUzUyQU4tOXc?oc=5",
-   "t": "2026-12-17T07:51:00.000Z"
+   "bao": "Báo Thanh Niên",
+   "title": "Giá xăng dầu hôm nay 17.12.2026: Trong nước và thế giới trái chiều",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPcUFsREI3YkdUOXdOTlNQUHo2ZVVyUk5NbG1lelVPMGdjaGFVZTFndVhPdmhmZkxOQUE2OHFwZG9BeDVIOHAtcjRVQkc3WUw3aDEzZkJpZ3E5ZFlfWWtZOW1aeEEwTmlqdW0xdEdmZkx0MmcyUU14TzNtUzR0QUlXdDg3VFZraXN3ak1CWlZtQkFBLWVpdXBGWENEYnZfcXVjd1UyWWxtUVdBOEk?oc=5",
+   "t": "2026-12-17T01:55:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "giá xăng dầu",
+   "bao": "Báo Hànộimới",
+   "title": "Dự kiến giá xăng, dầu sẽ giảm?",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFA0Y1ZpV1k1VTNDR3VUQXhuZmktMHdVOGxjSDZSR0c0MzBsQmJMbXVRT3dwczNPa281QmRoWGFjb1poTlRSWnd6TG56YnJFSFhTWGxXSUpzNVl5U2o5ODh4aTNVNlNRUUVMY29Ybk5B?oc=5",
+   "t": "2026-12-17T01:19:27.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "giá xăng dầu",
+   "bao": "Người Quan Sát",
+   "title": "Từ 15h hôm nay, giá xăng dầu đồng loạt giảm sâu, xăng E10 về sát 18.000 đồng/lít",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOd09EaHlBYjIzRTh4M0xGNUM5aWJ0R19HMVpmS0RFdWV5RlNaT3dnWkt2cVU1TkpHeEFDbTJ4RENXSmZ6RGZDM1hTUElvR19NRzgxNUJNNExnQTdCT28zSE5pOU5LaThLdkdaWmpFUnRNNEpJSXUxTmxWMWxhT1JHRlRjNVZERWNmcDR5bGZOeWJiaEhZOW1DZS1SSXVQMlkzR2dFbUloTnhta1RmY1VXNFJFMHk?oc=5",
+   "t": "2026-12-17T12:07:01.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "giá xăng dầu",
+   "bao": "Báo Dân trí",
+   "title": "Giá xăng dầu giảm mạnh, có loại giảm hơn 1.600 đồng/lít",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaExQUGtUc1VVbE5pdm5qOGNORmx5ZFlJUmNXOFA5Yno3emRjT1pjRXRmRDBfNTB3NXMtSDlxbnpnN2VVS01GcWpPUThGY1NFb0tqM1N4WjVLWl9hQW5PY0xOb1VDNktGZ3hPOGplS0FuZTNFSEdlazNHd0VGMGVoZUtRQk1fcUg4RzNHNUJ1MU5rZ1dqVzJoMDV1ZWpmc252QTYxSk40alFTY00?oc=5",
+   "t": "2026-12-17T07:39:44.000Z"
   },
   {
    "cat": "vantai",
@@ -1751,26 +1743,10 @@
   {
    "cat": "vantai",
    "src": "giá xăng dầu",
-   "bao": "Báo Đồng Nai điện tử",
-   "title": "Giá xăng, dầu đồng loạt giảm",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE15dkQ4dWd6eElLUFNEUEdUaXJOd0VDX1ZaYmxOemlDc05FTkdlR0YxcXdPckxVREFBQUpXbi1oOWpnX05tb2ZiMHEzVVlZbWtrc0RvNFFTbkRRQl9EY3ZERGRPaVBmMFoyTEtodEVZdDE0UUk?oc=5",
-   "t": "2026-12-17T09:02:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "giá xăng dầu",
    "bao": "Laodong.vn",
    "title": "Giá xăng dầu bán lẻ hôm nay 15.12",
    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4waVFGNEFiV0VBWHYxakpPQ0pnaWVJQWF2LV9KU0w4VEV0VjJnSmFpTE5SaWl6ZU1nZkJad0UtUkprTndHY1B0Q1MxTk5VNHVuc3NkbGVJR19xaWFjQWJ5NV96WU5RTzZLeUo4Qk9teTI4aFQ3VmFXNFJkb0VHMTA?oc=5",
    "t": "2026-12-15T03:44:34.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "giá xăng dầu",
-   "bao": "HTV",
-   "title": "Từ 15 giờ hôm nay, giá xăng dầu đồng loạt giảm",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNck1oZXFMbm9RZ0psYnVKRS1uUzZGSU1lMzhJbl81dzVKOEprZVFrazhDVzFyOGVlZ2x6a09qR3d4cnBFN2xzSTlFUURJT2VpeE5KSU1hM0IzZ2tWcmRWSnRnOFFTdDZpWkR2RzZ4QVctYTRuLUJhSS1JWHFtT2ZZWUlMbHdQODQ?oc=5",
-   "t": "2026-12-17T08:49:00.000Z"
   },
   {
    "cat": "vantai",
@@ -1783,14 +1759,6 @@
   {
    "cat": "vantai",
    "src": "giá xăng dầu",
-   "bao": "Báo Lào Cai điện tử",
-   "title": "Giá xăng, dầu cùng giảm, có loại giảm hơn 1.600 đồng/lít",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeHZ2SzhuMGJZR0g4YXlzdEhxU05Bb1MxMzdwQnUxa3FKNjlmOFp2Ymk2OHBvVHFzbWRndS1DQ1BPd3htWFM5OUM3QTVDUW1KaDB2TVgtT1phSjRveXdZa1RQcTVIRTJEd2hCREJUS2VvZWVqWGRqTjNfZm03UnZmVFo0TXFGR211M2h4OEUteEw2VXc?oc=5",
-   "t": "2026-12-17T07:52:47.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "giá xăng dầu",
    "bao": "Báo VietNamNet",
    "title": "Giá xăng dầu hôm nay 16/12: Thế giới giảm, trong nước chiều mai điều chỉnh",
    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVklteWFYV0x3b0JuNTBhS2g2QXVkVmdVTXppcDRaNFNUR0FNVm1Fb3J1UzhoUU1BdUhsd2FmXzNTeFlwcXNYUzdJeVh0WlFRUzRuS2JkdTBFaUR1VUVKZ1ExbFJLSl9lSjgyNW0tYUV6dXJoeVdwVG5VZFVGUFF0YTdUaHdXaW9CYktRU1NWS0JNeVR2Z0FCU2pzTklXdw?oc=5",
@@ -1799,10 +1767,50 @@
   {
    "cat": "vantai",
    "src": "giá xăng dầu",
-   "bao": "Vietstock",
-   "title": "Giá xăng, dầu đồng loạt giảm mạnh, có loại giảm hơn 1,600 đồng/lít",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWEhOOWg4ckhHbE5EcDN3cE94ZUNrdnJxQUFXTGl5eFRrTXpXTGZGanV5Z29Rd3ZPMWFSSEtfNmpRb2YxMHBzYTFMMjN4c1d4VXJMcjZZVG15U212M1dwRDhCTmNZUTdBZy1YRF9wNFdXN19yWEZPQVhVQmdxMXFZaW00SGtiRGFXRk1weXNKNnVaUVZEclhwZVlna0JBZ3JxcmllT1J2SXRjQQ?oc=5",
-   "t": "2026-12-17T08:52:00.000Z"
+   "bao": "VOV.VN",
+   "title": "Giá xăng dầu đồng loạt giảm từ 15h hôm nay, xăng E10RON95-V còn 20.340 đồng/lít",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOUx1dVpLUko3cjBSZ2hvNkQtUkpIek05RXJOd0FiUVVVNFp4YXo1c3Mxc3JXYklqUkM3bzNya0hTRkVXZnVTTmFrX1RQZmJzTGYxX2FZREpJUzFpaC1MWGs2RkdObXVCcndtX1JwckVnbFhZVDdTN1M1MVoyR3NDZ0lKaVI1cHVJbVctbjY0ZEFJMFIwY216bkY0a2NiLWpOUldralI4czltbmwxNG1uZVMwUzUyQU4tOXc?oc=5",
+   "t": "2026-12-17T07:51:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "giá xăng dầu",
+   "bao": "Báo Đồng Nai điện tử",
+   "title": "Giá xăng, dầu đồng loạt giảm",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE15dkQ4dWd6eElLUFNEUEdUaXJOd0VDX1ZaYmxOemlDc05FTkdlR0YxcXdPckxVREFBQUpXbi1oOWpnX05tb2ZiMHEzVVlZbWtrc0RvNFFTbkRRQl9EY3ZERGRPaVBmMFoyTEtodEVZdDE0UUk?oc=5",
+   "t": "2026-12-17T09:02:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "giá xăng dầu",
+   "bao": "Báo Lào Cai điện tử",
+   "title": "Giá xăng, dầu cùng giảm, có loại giảm hơn 1.600 đồng/lít",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeHZ2SzhuMGJZR0g4YXlzdEhxU05Bb1MxMzdwQnUxa3FKNjlmOFp2Ymk2OHBvVHFzbWRndS1DQ1BPd3htWFM5OUM3QTVDUW1KaDB2TVgtT1phSjRveXdZa1RQcTVIRTJEd2hCREJUS2VvZWVqWGRqTjNfZm03UnZmVFo0TXFGR211M2h4OEUteEw2VXc?oc=5",
+   "t": "2026-12-17T07:52:47.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "giá xăng dầu",
+   "bao": "HTV",
+   "title": "Từ 15 giờ hôm nay, giá xăng dầu đồng loạt giảm",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNck1oZXFMbm9RZ0psYnVKRS1uUzZGSU1lMzhJbl81dzVKOEprZVFrazhDVzFyOGVlZ2x6a09qR3d4cnBFN2xzSTlFUURJT2VpeE5KSU1hM0IzZ2tWcmRWSnRnOFFTdDZpWkR2RzZ4QVctYTRuLUJhSS1JWHFtT2ZZWUlMbHdQODQ?oc=5",
+   "t": "2026-12-17T08:49:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "giá xăng dầu",
+   "bao": "Thuonghieucongluan.com.vn",
+   "title": "Giá xăng dầu hôm nay 16/12: Dầu thế giới giảm sâu",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQd1VoRmRDc29fY1BzZkFBa2w1QWQtMDBaNW9HMm41Slp2akZMQlJxWnpUeHhONHc4Z1pmSnJrWGFZSGtyMUMtNERxR3ZYaUloWldkNmtMQWp2U0lqSW94SU5RamE4UlREUjR6RU9oNG1KZ2FZTHhtLUpEeHJFaFdvTEY4WFd3dFZoQnRneUJkYXIyMko1M1BuTmh1Zw?oc=5",
+   "t": "2026-12-15T22:58:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "giá xăng dầu",
+   "bao": "PetroTimes",
+   "title": "Giá xăng dầu đồng loạt giảm, diesel giảm hơn 1.600 đồng/lít",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQalp2b2drbjhUMEw0cGlfT3FBRkVjYlZ3bUFnV2M5MWFja0Q4bXhzNXRrRFFSUTFWZ1pTdUkzcVJ0UTBXQ1Z4dS1wTWE4M2E2WGVMbUVXX2UxQ2gzN2JHb2pQNVZ2N1IxaHF1cWpfVTE2ZmppOVB4UGttNGgxNE9Pa01pbTZsRXZMMmVGNnRBU2NuaUtoSkUw?oc=5",
+   "t": "2026-12-17T08:07:03.000Z"
   },
   {
    "cat": "vantai",
@@ -1823,18 +1831,10 @@
   {
    "cat": "vantai",
    "src": "giá xăng dầu",
-   "bao": "PetroTimes",
-   "title": "Giá xăng dầu đồng loạt giảm, diesel giảm hơn 1.600 đồng/lít",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQalp2b2drbjhUMEw0cGlfT3FBRkVjYlZ3bUFnV2M5MWFja0Q4bXhzNXRrRFFSUTFWZ1pTdUkzcVJ0UTBXQ1Z4dS1wTWE4M2E2WGVMbUVXX2UxQ2gzN2JHb2pQNVZ2N1IxaHF1cWpfVTE2ZmppOVB4UGttNGgxNE9Pa01pbTZsRXZMMmVGNnRBU2NuaUtoSkUw?oc=5",
-   "t": "2026-12-17T08:07:03.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "giá xăng dầu",
-   "bao": "Pháp Luật Plus",
-   "title": "Giá xăng, dầu trong nước đồng loạt giảm mạnh",
-   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNWVRCbEhsb1RUb1ZpU19yU1VISEtnVUpQUkVRbHBsTnNXaGhlaFR1SUlDYjQtdHJZQ1NOM21yNXA4UlVKczFPLVp3V0ZGemtDQ1NUSzV4N1RaWUNKRlp5aU9PYVhkbjhEc2VBU3hiM2FhamVTSXBiQ1dXYlpSQ3BOdFA1U0N4dWZDRzBuRA?oc=5",
-   "t": "2026-12-17T10:25:00.000Z"
+   "bao": "Báo Dân Việt",
+   "title": "Giá xăng dầu hôm nay: đồng loạt giảm mạnh",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbUlKbkx3dEtXNEJUVVhsVHgxRXdPR1hiUFFqZGlIU3g5NDNzaXY0MGE2cGowOTV1SXo1OThzWDRSdUlYbzh5eE9SMVJ2VENSQ1BVYTByZGVFV2dzV2N6NVVPclZMczlnY1JRcko4VTQyM3B5U25KYTZDcmczZWJQUGZLcUxlSDVwcnBTSHh2eF9HekN1ZjFFaEloNXV3V00wdFhMNGw2bU51WHBlY0Zhb2ttQWJTTjR6?oc=5",
+   "t": "2026-12-17T07:48:26.000Z"
   },
   {
    "cat": "vantai",
@@ -2079,10 +2079,18 @@
   {
    "cat": "vantai",
    "src": "cước vận tải biển",
-   "bao": "Tạp chí Thủy sản Việt Nam",
-   "title": "Cước vận tải biển đi Mỹ vượt mốc mốc 9.200 USD/container 40 feet",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQklvNUZ5b3ZWcXh2WVh2TVYwY1l0X014ZE1Pb2RMRHNPTHdoN0lXVVhvMkstV2hoNUx2OGtmTDdScTVybHlXeGI0RDBvWEx2MFpGcUdTTU9TMXBSU0tfWUllQjVkWkp5UXJ6czdzWm1LNm00UnBudkFLMThGQ053NWhqbUVzS3BPVDRjYzI3YlhHY1c4VDhmanNGaw?oc=5",
-   "t": "2026-07-15T07:00:00.000Z"
+   "bao": "Baodautu.vn",
+   "title": "Cước vận tải biển tăng, thêm áp lực lên xuất khẩu",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSkk2ZnhmTmJSVlJTZ0h6ek9ESDlPSXQ3ZzcyczdyTFBNWmxTQzQ4U3dsNzhtT01HYndTWmR1UjF6YzRBejBnN25DZzFyT1VacDVPbXp2dWlvUzJ5UHVvLXdUdG1xVXBhbG1jZHNxMTJqcXNzYi11Q0hBaC1fbzQ3bnNHcnV4bHpR?oc=5",
+   "t": "2026-06-18T07:00:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "cước vận tải biển",
+   "bao": "Vietstock",
+   "title": "Nghịch lý vận tải biển (Kỳ 1): Tàu đặt đóng mới kỷ lục, vì sao cước container vẫn neo đỉnh?",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdkxPUzU0cWhpU3FUdmZBN1M5b2lQZVNRcmhyMEJNWlB6T2JibXdOXzNvMjZqNW1MWDdGWFNfaGFOMzhic3hxU1JjN0E1ckJqQXliMElVQ2puWExyTWg3UVdmYmR0dzJXWVV6aW5ORGYwblRDZU1wZTFCZnBmNnhzVHFMbERPSlphLXpxV0NBUGcwR3ZkNl8zZkFIQmxLLUpjbE5zSmdGQzVob1FubXBBZFpPUDdYdG1XSmlHZ2tPV1dpSk50VDgxSkdn?oc=5",
+   "t": "2026-10-02T07:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -2095,10 +2103,10 @@
   {
    "cat": "vantai",
    "src": "cước vận tải biển",
-   "bao": "Baodautu.vn",
-   "title": "Cước vận tải biển tăng, thêm áp lực lên xuất khẩu",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNSkk2ZnhmTmJSVlJTZ0h6ek9ESDlPSXQ3ZzcyczdyTFBNWmxTQzQ4U3dsNzhtT01HYndTWmR1UjF6YzRBejBnN25DZzFyT1VacDVPbXp2dWlvUzJ5UHVvLXdUdG1xVXBhbG1jZHNxMTJqcXNzYi11Q0hBaC1fbzQ3bnNHcnV4bHpR?oc=5",
-   "t": "2026-06-18T07:00:00.000Z"
+   "bao": "Tạp chí Thủy sản Việt Nam",
+   "title": "Cước vận tải biển đi Mỹ vượt mốc mốc 9.200 USD/container 40 feet",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQklvNUZ5b3ZWcXh2WVh2TVYwY1l0X014ZE1Pb2RMRHNPTHdoN0lXVVhvMkstV2hoNUx2OGtmTDdScTVybHlXeGI0RDBvWEx2MFpGcUdTTU9TMXBSU0tfWUllQjVkWkp5UXJ6czdzWm1LNm00UnBudkFLMThGQ053NWhqbUVzS3BPVDRjYzI3YlhHY1c4VDhmanNGaw?oc=5",
+   "t": "2026-07-15T07:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -2135,14 +2143,6 @@
   {
    "cat": "vantai",
    "src": "cước vận tải biển",
-   "bao": "Vietstock",
-   "title": "Nghịch lý vận tải biển (Kỳ 1): Tàu đặt đóng mới kỷ lục, vì sao cước container vẫn neo đỉnh?",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQdkxPUzU0cWhpU3FUdmZBN1M5b2lQZVNRcmhyMEJNWlB6T2JibXdOXzNvMjZqNW1MWDdGWFNfaGFOMzhic3hxU1JjN0E1ckJqQXliMElVQ2puWExyTWg3UVdmYmR0dzJXWVV6aW5ORGYwblRDZU1wZTFCZnBmNnhzVHFMbERPSlphLXpxV0NBUGcwR3ZkNl8zZkFIQmxLLUpjbE5zSmdGQzVob1FubXBBZFpPUDdYdG1XSmlHZ2tPV1dpSk50VDgxSkdn?oc=5",
-   "t": "2026-10-02T07:00:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "cước vận tải biển",
    "bao": "Znews",
    "title": "Cước vận tải biển tăng đột biến, doanh nghiệp xuất khẩu lao đao",
    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbkI4OGZPZTNxb1N4MkJVQ1RYNzVjaURzSHVVOEcwMXZtcFVYckJEREdIYmY5NW5Cc3ZuQWJramtIc3BBRGtnNjYwTUVJdG5oRUtYdUs2aEEtNERYMnBWOWk5YzFaTUdCYXV3ZC1Qd1ZQelBEbUQyRDRZb1ZrTmVDTGY4MHpsUVN0aDRhaDViLUlERlVoSjd3VXBYN08?oc=5",
@@ -2151,26 +2151,10 @@
   {
    "cat": "vantai",
    "src": "cước vận tải biển",
-   "bao": "Tạp chí Kinh tế - Tài chính Online",
-   "title": "Cước vận tải container tăng mạnh, doanh nghiệp thủy sản cần chủ động kế hoạch xuất khẩu",
-   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTkQxb0tXRF8taGd3eEJza28zZ1dTNXJ4UkhaWVhGWFJPem5rOFBacEZzMmhSSXpsUDVONHlTaUE0QzA3VHJ3NTJYdjFjbzExUERDZ2NjVjF4cUp6WHJwTy1nWWQ3Sm5EZmJzay1XY3ZLYzRkZjNIRFZaSnhsSTNGSEJ3YkdheG5iWWJOeWpMNm1TVHNjQ0hwclNxQ094U0V3WXFNaF8zekFRdlBrcmowcjJTRXktUWt1REQxYzNTZ0JDUTZEdmhhZV91ZE45LVk1X2x1Y2Ezb2tndw?oc=5",
-   "t": "2026-07-13T07:00:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "cước vận tải biển",
-   "bao": "Tập đoàn dệt may Việt Nam - Vinatex",
-   "title": "Cước vận tải biển tăng mạnh khi mùa cao điểm đến sớm, áp lực chi phí logistics gia tăng",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZDNSQXBYSXZkX0FieF9Uc21tNkViRWJUQzJVcklDX0k5QlNXRzctV1hfaWxFU0lYWnUwWXdFcFNvb1J2amYwSnM1WHFLU1hFZ24xVEl3T3NkUTZodVR4NzZSYzMtNXhtU0VVYnEyWWF2TDFOY3c2c0t5RmJvYXpyajVRVFViNG1nSVFNY2trWTBocXBuUEVTVE9KcUloR3h0dkE3cWlxWm5jcGR1MEkw?oc=5",
-   "t": "2026-06-09T07:00:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "cước vận tải biển",
-   "bao": "dangcongsan.vn",
-   "title": "Cục Hàng hải và Đường thủy Việt Nam yêu cầu kiểm soát chặt việc tăng giá cước vận tải",
-   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVEFCRVl0S3UyaXVlNnZOd3paWV80QzJaZUJlZDVHZWJTSkkxR3JIN0xDUGZId0JFMjh5Vl9iZjFONWk0NjJrbWprN3BxazYwV1Z0QkJDdXpENXdVSUhpV3hLcngySmZhdl9KZW5ONjlzUFBLb2plcHVvN1hBa1RHUDZ2SGY0cm5Wa2JhZDlnOWxvaHdqMjJ1blJySWNkMmxtVEw5NmR1SW1vSHd5UmtwYkRBNnRGU0NJMnFzTzYxc2ZOd09ZWTBLVzFZWFhBZUVZRW53aVZwdEw?oc=5",
-   "t": "2026-12-10T14:21:43.000Z"
+   "bao": "VietnamBiz",
+   "title": "Cước vận tải container đường biển sẽ sớm hạ nhiệt trong những tháng cuối năm?",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZElPY0JiOWNRVElfNFVhWEFpSHRVUGR2QVZRTEpGN1l2cXhxaDRFVjJhUjNDR2ZPN0VGSGNlNG0tVmNzYVVRRy1TcXVfdFVCNU9ISWV0bi1JZktiV0tBMUFYLTdGNVIxQ29UbkpjNk44NE41SzNoQmh4TldkU3RYeURZNUpIZnp4SjhrbW1IQk1jelVhWi1nSTNYQnN2Zm1WVHQxSkpNOGpua2I5dkpOOFhNWVR1U0dJ?oc=5",
+   "t": "2026-07-14T07:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -2179,6 +2163,14 @@
    "title": "Cước tàu xuất khẩu đi Tây Phi gánh thêm 800 USD/container",
    "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPTm0wRm5mOTY5d1NqcEVqaGtyUGtPRjlkNDdraWZjTUx3N2xrdW45YU9ZblNxWExxTGEtV3djaHJjUjhTWVYwV04zUVBWV2JnalpobkJ3SHZxbDZhY05fblVod2oxLUNuX2FwT1dURjE3dllFTE1UQUNkaEk5Sl9SM0xQVk5hY05GeHN1SEx6b1lQcjE3ZjZKZENZeEZUTzRDd3A4Wjlrb0NvX1g4N0lBTA?oc=5",
    "t": "2026-11-08T08:00:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "cước vận tải biển",
+   "bao": "dangcongsan.vn",
+   "title": "Cục Hàng hải và Đường thủy Việt Nam yêu cầu kiểm soát chặt việc tăng giá cước vận tải",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVEFCRVl0S3UyaXVlNnZOd3paWV80QzJaZUJlZDVHZWJTSkkxR3JIN0xDUGZId0JFMjh5Vl9iZjFONWk0NjJrbWprN3BxazYwV1Z0QkJDdXpENXdVSUhpV3hLcngySmZhdl9KZW5ONjlzUFBLb2plcHVvN1hBa1RHUDZ2SGY0cm5Wa2JhZDlnOWxvaHdqMjJ1blJySWNkMmxtVEw5NmR1SW1vSHd5UmtwYkRBNnRGU0NJMnFzTzYxc2ZOd09ZWTBLVzFZWFhBZUVZRW53aVZwdEw?oc=5",
+   "t": "2026-12-10T14:21:43.000Z"
   },
   {
    "cat": "vantai",
@@ -2199,18 +2191,26 @@
   {
    "cat": "vantai",
    "src": "cước vận tải biển",
-   "bao": "CafeF",
-   "title": "Cước container đi Mỹ tăng dựng đứng, doanh nghiệp xuất khẩu như 'ngồi trên lửa'",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPN2RlbC1zNFJnTWhHU1dCYzJkWG41bW9CckJwOENKZkVvSk80VlMzWDY3UnhhYkVpS3FKaHBFWGxfN0RUY2RTcWJNUWlydDhzWGNaWVpfeWxWdGpuSU1pOXVqbEJ3M0ZOT2hWT1BKVmI1czUzZ282M19nUFNIQjlaT2RDN0RzM3I5UUxNXzFzWWpXZ3hISnAtVXRaemlYS3dkU29VNWpOR3BYVGhqV0hhVng2Rjk?oc=5",
-   "t": "2026-07-15T07:00:00.000Z"
+   "bao": "Tạp chí Kinh tế - Tài chính Online",
+   "title": "Cước vận tải container tăng mạnh, doanh nghiệp thủy sản cần chủ động kế hoạch xuất khẩu",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOTkQxb0tXRF8taGd3eEJza28zZ1dTNXJ4UkhaWVhGWFJPem5rOFBacEZzMmhSSXpsUDVONHlTaUE0QzA3VHJ3NTJYdjFjbzExUERDZ2NjVjF4cUp6WHJwTy1nWWQ3Sm5EZmJzay1XY3ZLYzRkZjNIRFZaSnhsSTNGSEJ3YkdheG5iWWJOeWpMNm1TVHNjQ0hwclNxQ094U0V3WXFNaF8zekFRdlBrcmowcjJTRXktUWt1REQxYzNTZ0JDUTZEdmhhZV91ZE45LVk1X2x1Y2Ezb2tndw?oc=5",
+   "t": "2026-07-13T07:00:00.000Z"
   },
   {
    "cat": "vantai",
    "src": "cước vận tải biển",
-   "bao": "Tạp chí Thủy sản Việt Nam",
-   "title": "Cước vận tải biển phân hóa, xuất khẩu thủy sản chịu thêm áp lực",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRFd3aFJkWGp1Y2s5OGJpdkFtM1pIUzkxYTNjTXhwNmNvYUtOeDdFVTJuUGxjTDFPOEVKLU5iZWU3eGlhd2dta3NWaUhYdi1IdWNsVzRaczZuM1l6aTlqVUMxTl9SNTF1M2xHUlFhaWYyWkQtVUFnOEMzRk9uanh5SDhzQ0tFVTNBeG9DX2NHQVBwN29KQ19wag?oc=5",
-   "t": "2026-09-15T07:00:00.000Z"
+   "bao": "Tập đoàn dệt may Việt Nam - Vinatex",
+   "title": "Cước vận tải biển tăng mạnh khi mùa cao điểm đến sớm, áp lực chi phí logistics gia tăng",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZDNSQXBYSXZkX0FieF9Uc21tNkViRWJUQzJVcklDX0k5QlNXRzctV1hfaWxFU0lYWnUwWXdFcFNvb1J2amYwSnM1WHFLU1hFZ24xVEl3T3NkUTZodVR4NzZSYzMtNXhtU0VVYnEyWWF2TDFOY3c2c0t5RmJvYXpyajVRVFViNG1nSVFNY2trWTBocXBuUEVTVE9KcUloR3h0dkE3cWlxWm5jcGR1MEkw?oc=5",
+   "t": "2026-06-09T07:00:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "cước vận tải biển",
+   "bao": "CafeF",
+   "title": "Cước container đi Mỹ tăng dựng đứng, doanh nghiệp xuất khẩu như 'ngồi trên lửa'",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPN2RlbC1zNFJnTWhHU1dCYzJkWG41bW9CckJwOENKZkVvSk80VlMzWDY3UnhhYkVpS3FKaHBFWGxfN0RUY2RTcWJNUWlydDhzWGNaWVpfeWxWdGpuSU1pOXVqbEJ3M0ZOT2hWT1BKVmI1czUzZ282M19nUFNIQjlaT2RDN0RzM3I5UUxNXzFzWWpXZ3hISnAtVXRaemlYS3dkU29VNWpOR3BYVGhqV0hhVng2Rjk?oc=5",
+   "t": "2026-07-15T07:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -2231,10 +2231,10 @@
   {
    "cat": "vantai",
    "src": "cước vận tải biển",
-   "bao": "Tin nhanh chứng khoán",
-   "title": "Ngành vận tải biển: Giá cước neo cao, cổ phiếu đi lùi",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOZ3FCMnZrS0ZfbzBfcmN5ZXFvZTlfMGhTT3ZkQXNncUNFdUJ5RWNJUmJBNlB1LWJEaEZDMEp3amNEamdPWUhQLURvTkdNMWNFcjV2WjEzQWdZY3lST2lXa0FaRXpJSmxrSVo4cDVxU2hKQlpxX2l1NXkyV2pGbTRhSEhXcDZxeUJtVFZoSVg3N1R6NHV1V1IxSTU2aTF0b0t1N3ZR0gGfAUFVX3lxTFBZYzhmR2dmMFNQYU10UGxESzRXLVpSYy11MTRWb2w1MDdoWTU2NC1rSEpyNUZtYUt1cWpvcWxOVXlkY0l6RUVZdGZ4ZU9KMkJkMWp5ZnljRjJLUFVIVHZqNEUwVjBCa0RwSTVLUjgyN2R1UkZtTHRyZmk0WVdsUnN4bHFCcnFqWGl3Qy1nWFVRQVlOVW95ck04VTRnU19saw?oc=5",
-   "t": "2026-06-17T07:00:00.000Z"
+   "bao": "Báo Dân trí",
+   "title": "Cước vận tải biển cao nhất 2 năm, doanh nghiệp thủy sản lo trễ đơn hàng",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOdk53b0NLbC1tZjBab1lFVl9qMy1tSHJuYXF0RGJXU21rZ3B3a2JkQ1Z1aklnZW5FYm1Ub1JoNWVRdFduWVB1Tm0yT2xHR1hLX1FGbWZ4VGhfRi0zSU9SemxOempXMmtWVmM5WDczMkNZMGVueGh6eDVqVlpvcjZiRlRsdDQtbjA5ekN5alVKRzlheXdra1J3SFNQaHpQUlQ2cDVtOThPNjQyZnczUHM4eC1JeVc2YmJyd3dkWkZMdkJGem8?oc=5",
+   "t": "2026-07-03T07:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -2243,14 +2243,6 @@
    "title": "Cao tốc Nha Trang – Cam Lâm lùi thời điểm tăng phí BOT đến tháng 6/2027",
    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMzlnYU1qcndJbmtlLWtGQWdtYlA1RHRySllHdmc5NjRtMWxvbldoZzZQWUxqcExxakl0MDR0b3JMYjFtekEzVHlGQkxDVzhUZXN0akZJY3JaajVHNHdNYjl3aGJmZDBncG8wRmc1TXh6NXB0eGluQzJSVkRHTUZtb3MzaHJiRWRLbVQ4WWVwbk1fak14cTZnSkJGZWNrcjBFdDkyUW1hdHFHZ0RTNjQyeGlqLUcxQQ?oc=5",
    "t": "2026-12-16T07:04:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "phí BOT cao tốc",
-   "bao": "Báo Dân trí",
-   "title": "Lùi thời điểm tăng phí 3 tuyến cao tốc BOT",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNWjNVcVJKbUtBY01YZVBTVjVwbkxUX2ZsTVBBMWxhd0dqR2MzQVYzdzNmd2VRbGxsdFE2VGRJVTNqQjgybWF5SFg4NGVySVRsLW5XbFN1ZHctcmkzbUNGLS1qQ2JNSHdXRnRrV3REX0RVdzhmY1FTN0FRVWdGZVNWbzh0d0RQRE9VNVVTZ3h6cDZOZVhOUldiaWNR?oc=5",
-   "t": "2026-12-15T10:08:08.000Z"
   },
   {
    "cat": "vantai",
@@ -2279,14 +2271,6 @@
   {
    "cat": "vantai",
    "src": "phí BOT cao tốc",
-   "bao": "VnExpress",
-   "title": "Lùi thời điểm tăng phí trên ba tuyến cao tốc",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPWHFKZzRNbEdTNFI5cWtGV2lPRWRyWEZOekhpLWNFcjM5ZnVlaW0tZ25vMGRQbWIyYnBMNWFxaUREa1ItXzlIU0lTSzV0a25Nam5YS3MyUTlXemh2MWV1SEVnZl9RcVk0ajh5LTU0a2hsR0VHMEFOZWtVemZlUXRtZFBPNmZVUQ?oc=5",
-   "t": "2026-12-15T11:05:05.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "phí BOT cao tốc",
    "bao": "Báo Tuổi Trẻ",
    "title": "Cao tốc Hà Nội - Hải Phòng tăng phí, ô tô phải trả thêm bao nhiêu?",
    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxONGZpdjJFNHZmaFJ1RnE2T2JuV1RIYmt5NDBtbmRROUJkOUZ0ajFSMFpGbmhHclhmcUdLWXU1Q2ZaMVpHTUU0dXpSVTNGd3dUUlB0UHN5TmI5emo5Mk9nSTNvaVlaMUhTMnZYZjhlYWJQVC1ZMlF2dVpjSGRKd2trMW5senlJRXA0SDM4dlVmZ1BrdndLUWRnOE5RSTR4Xzc4d010Ym84WQ?oc=5",
@@ -2295,18 +2279,18 @@
   {
    "cat": "vantai",
    "src": "phí BOT cao tốc",
-   "bao": "Baodautu.vn",
-   "title": "Lùi thời điểm tăng giá dịch vụ sử dụng đường bộ tại 3 tuyến cao tốc BOT",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQM3p4b3g5ckNhOFJYTWgzWEtDZUJNLU8xMnhBd3RGS2o2UzAwOUduVFliQkNPR25WQTZDRVlLM3BUOUpOQVpaY3RoRTk1ZjRseklFS0lBdkI2eUVod1h4dlVPSW5JNmZhMGpFTXlzRTZVSDdKakVDWHpaT25memxoQl82UE80OVFqMVRydVVDT2JjUWNIZU5YQURfVEpnM2tVSkdkZG4tcw?oc=5",
-   "t": "2026-12-15T10:00:00.000Z"
+   "bao": "Báo Dân trí",
+   "title": "Lùi thời điểm tăng phí 3 tuyến cao tốc BOT",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNWjNVcVJKbUtBY01YZVBTVjVwbkxUX2ZsTVBBMWxhd0dqR2MzQVYzdzNmd2VRbGxsdFE2VGRJVTNqQjgybWF5SFg4NGVySVRsLW5XbFN1ZHctcmkzbUNGLS1qQ2JNSHdXRnRrV3REX0RVdzhmY1FTN0FRVWdGZVNWbzh0d0RQRE9VNVVTZ3h6cDZOZVhOUldiaWNR?oc=5",
+   "t": "2026-12-15T10:08:08.000Z"
   },
   {
    "cat": "vantai",
    "src": "phí BOT cao tốc",
-   "bao": "Người Quan Sát",
-   "title": "Chốt lịch mới tăng phí 3 tuyến cao tốc BOT: Pháp Vân - Cầu Giẽ, Hà Nội - Hải Phòng và Cam Lâm - Vĩnh Hảo",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQTEJROURsWWNwUFRGMlYyYWt2THVUb2ViOHYwcHBUenRjNEdMTFJ6MjlFSk83aWJDWDhFTlVjMkw4S0NGQWFENExoN1BRc3A3bkxCWmNBMHdOT3BtVEFydi1uLThMZVoyeWJIYnNJYzhGeEhTUFd1ZXZ4TmtFam05cm4tVi1xYU0zbUZuQWt1OGtRQnNnWWpndF8tWHlQa3pIdnRXVHQwQy1pckRtX2VZcFh5MGdCU0gwX0ttY2JVZFAtMnQ2UjFCS2dKWE0?oc=5",
-   "t": "2026-12-16T07:02:01.000Z"
+   "bao": "VnExpress",
+   "title": "Lùi thời điểm tăng phí trên ba tuyến cao tốc",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPWHFKZzRNbEdTNFI5cWtGV2lPRWRyWEZOekhpLWNFcjM5ZnVlaW0tZ25vMGRQbWIyYnBMNWFxaUREa1ItXzlIU0lTSzV0a25Nam5YS3MyUTlXemh2MWV1SEVnZl9RcVk0ajh5LTU0a2hsR0VHMEFOZWtVemZlUXRtZFBPNmZVUQ?oc=5",
+   "t": "2026-12-15T11:05:05.000Z"
   },
   {
    "cat": "vantai",
@@ -2315,6 +2299,14 @@
    "title": "Lùi thời hạn tăng phí trên 3 tuyến đường cao tốc",
    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNWnEtM20zdHp4R1ZyQ1lWT2NDbTlyYldYeGFBUlpFSnN6YlEtZ0U2U1ptd2E4LW5OV3JZUVEwN2RlWlRqUS1id1hPbk1QbmRraGlLN0J3blBHdWppSWo3VHZFckFCMjFPUEFoUU5CNkE5ZGRENXV2QkFmSHowUGtjaVVOdklNdnBvbnhFclpnSTZQU0k?oc=5",
    "t": "2026-12-15T09:52:39.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "phí BOT cao tốc",
+   "bao": "Baodautu.vn",
+   "title": "Lùi thời điểm tăng giá dịch vụ sử dụng đường bộ tại 3 tuyến cao tốc BOT",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQM3p4b3g5ckNhOFJYTWgzWEtDZUJNLU8xMnhBd3RGS2o2UzAwOUduVFliQkNPR25WQTZDRVlLM3BUOUpOQVpaY3RoRTk1ZjRseklFS0lBdkI2eUVod1h4dlVPSW5JNmZhMGpFTXlzRTZVSDdKakVDWHpaT25memxoQl82UE80OVFqMVRydVVDT2JjUWNIZU5YQURfVEpnM2tVSkdkZG4tcw?oc=5",
+   "t": "2026-12-15T10:00:00.000Z"
   },
   {
    "cat": "vantai",
@@ -2335,6 +2327,14 @@
   {
    "cat": "vantai",
    "src": "phí BOT cao tốc",
+   "bao": "Người Quan Sát",
+   "title": "Chốt lịch mới tăng phí 3 tuyến cao tốc BOT: Pháp Vân - Cầu Giẽ, Hà Nội - Hải Phòng và Cam Lâm - Vĩnh Hảo",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQTEJROURsWWNwUFRGMlYyYWt2THVUb2ViOHYwcHBUenRjNEdMTFJ6MjlFSk83aWJDWDhFTlVjMkw4S0NGQWFENExoN1BRc3A3bkxCWmNBMHdOT3BtVEFydi1uLThMZVoyeWJIYnNJYzhGeEhTUFd1ZXZ4TmtFam05cm4tVi1xYU0zbUZuQWt1OGtRQnNnWWpndF8tWHlQa3pIdnRXVHQwQy1pckRtX2VZcFh5MGdCU0gwX0ttY2JVZFAtMnQ2UjFCS2dKWE0?oc=5",
+   "t": "2026-12-16T07:02:01.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "phí BOT cao tốc",
    "bao": "baochinhphu.vn",
    "title": "Lùi tăng phí 3 tuyến cao tốc trọng điểm, giảm áp lực chi phí cận Tết",
    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdnI3RDRjMHVrRWFibVRjN2RzTFR3WFdqQUgybnpnV0stUmVieGN3bEduWFZXN3hEVW52MGxYdkpwbnJoOGh2LUtKTkxuYmJYVDNZYVQtYzBEbXF0TTZPMFNxWHozRE1obXJGT3hKNWpGQWVsSl81Vk5uV01zSHZrLWo3bHpLTkV3NWtxRE8ybk1NeEJVM2d3Tjdzc0hpZDJlMlRSdjFrZmdBTlVoMWs3ZmJuaw?oc=5",
@@ -2351,42 +2351,10 @@
   {
    "cat": "vantai",
    "src": "phí BOT cao tốc",
-   "bao": "Báo Xây dựng",
-   "title": "Thêm một tuyến cao tốc BOT lùi thời điểm tăng giá dịch vụ",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNaUluc3ZjUFlVdTBvRHVCbW90LWpfc2o4QXVoc21EZHYwRk9tT3F4THhRM0xhUHFFQzJDNlZ1aGctdS1oYWZBTDZVT3dHVk9UVVBfeDhaQ1ZvZm9Pa0otX0laY25jRHlXdWNlN2tQblZCRS03YU5TbDVwaG9ldzc3S0wxcVdxWjFUbTBCX1Bwc0tzZ0lIcDhvbHNkTVJwSVNPUmg2VA?oc=5",
-   "t": "2026-12-16T08:33:00.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "phí BOT cao tốc",
-   "bao": "Vietnam+ (VietnamPlus)",
-   "title": "Cao tốc Nha Trang-Cam Lâm lùi tăng giá dịch vụ đường bộ đến ngày 1/6/2027",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeEdIeWtyY1lQOVBrMU1XOGM2VEhOUmZYTl9HeDVleUxkXzc0eWxkMlNQb3NQVGlRcURuWEMzOENyZDBEMVREenpqQVdBSFdtLWstSVdLRmV4bWh3d2JBT0FJV215TkYyU2JHRTRvVU9YQW5EeTUwc3pLZHlmNTYzcURGYm02bV9rR25uUEEyN3dCamxOZlRWUkZVRmxwXzB0bUJ1TlJ6ZERYeXgzU0tMTmpXNXo?oc=5",
-   "t": "2026-12-16T07:07:51.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "phí BOT cao tốc",
    "bao": "Báo Tiền Phong",
    "title": "Lý do lùi tăng phí cao tốc Hà Nội - Hải Phòng",
    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxONmEycU1sV3NJc3Fac3p2Z29hUDE5eHBreTNITHNURjR1TmZDaGlmV1hiUF9zaXJqbXE0eW1sQ04tVWFPaTJ0RXo3LURhNHhpU3NFT0hmOHQ4MURZT0MtazRPaXNrWGYzZUZqOWsycGZ5OFZldGhTcjdkOThVT2xBSGlDUHd1WVk?oc=5",
    "t": "2026-12-15T13:05:03.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "phí BOT cao tốc",
-   "bao": "Báo Hà Tĩnh",
-   "title": "Tài chính thị trường ngày 17/12: Lùi thời gian tăng phí loạt tuyến cao tốc",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVWZLSWstdWp3VkFDUHRTZjBCNHc0LTJvbGxJTFNLZ05oR2dSZnFnXzFIYWhZdHNPUEdSYVpNaTdJMENtU01rOF84aEZiVmNkb1l1T0Y2bl92cmV6dlhsVkFJbzBMOVlMRktYMGRWeHd5aUFuVDdxWmp0NTI4akU0QzNNV1ktempxcUZmdWlvNG5RNlg5OFphTGVyWU1wbURtOFkzODg5YkF4Z0hiWVE?oc=5",
-   "t": "2026-12-17T00:45:35.000Z"
-  },
-  {
-   "cat": "vantai",
-   "src": "phí BOT cao tốc",
-   "bao": "Báo Dân trí",
-   "title": "Ba tuyến cao tốc đổi lịch tăng phí, có tuyến hoãn cả năm 2027",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNHp0WXRCT0p1RVIzeUdfV01BU2dkdjE0em5FckVMWUxNZVgzRGt4N0lpLWE5SXFNajE2Ym1WR0ppSDZnZG4wb3B1aXNKc01IbTBiUlZjSU1tNUVjQUVlSlpOTFRwbTBtNUQ5UVM2LTVndUtQZWhfZjFmeXB6cTZjTnhtNjRrN3MteWUwMGpBT1NHdWhVSXB3MUZSOENYWHFuU3lNUzVjakZreUFGZTdaNnFhYUVqZw?oc=5",
-   "t": "2026-12-15T10:00:45.000Z"
   },
   {
    "cat": "vantai",
@@ -2399,10 +2367,18 @@
   {
    "cat": "vantai",
    "src": "phí BOT cao tốc",
-   "bao": "Báo Thanh Niên",
-   "title": "4 tuyến cao tốc tăng phí từ 1.1.2027: Tài xế tốn thêm bao nhiêu tiền?",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOb3AtRWl6VHYyUEx6VFNSb0tXZWhxWm5nMWlSSVVlV3RlaFpaWC1fNmNQOGJFVWg3Z0ZIWHpFNDQ5T0tNRlN0X3RSQXhHMWROX1BFUTFKME1rTnE5T0s1dW5WYjhFR0oxWHZGVVhfVUFURTBHMVBCVGlHb29nY19mMC1aelg5TUgzSEZRTnJ6SkJwdE9JYWxoUGg4Z2hnaXlYdG00NnMxeGxzeU9xVmc?oc=5",
-   "t": "2026-12-10T08:01:00.000Z"
+   "bao": "Báo Xây dựng",
+   "title": "Thêm một tuyến cao tốc BOT lùi thời điểm tăng giá dịch vụ",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNaUluc3ZjUFlVdTBvRHVCbW90LWpfc2o4QXVoc21EZHYwRk9tT3F4THhRM0xhUHFFQzJDNlZ1aGctdS1oYWZBTDZVT3dHVk9UVVBfeDhaQ1ZvZm9Pa0otX0laY25jRHlXdWNlN2tQblZCRS03YU5TbDVwaG9ldzc3S0wxcVdxWjFUbTBCX1Bwc0tzZ0lIcDhvbHNkTVJwSVNPUmg2VA?oc=5",
+   "t": "2026-12-16T08:33:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "phí BOT cao tốc",
+   "bao": "Báo Hà Tĩnh",
+   "title": "Tài chính thị trường ngày 17/12: Lùi thời gian tăng phí loạt tuyến cao tốc",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNVWZLSWstdWp3VkFDUHRTZjBCNHc0LTJvbGxJTFNLZ05oR2dSZnFnXzFIYWhZdHNPUEdSYVpNaTdJMENtU01rOF84aEZiVmNkb1l1T0Y2bl92cmV6dlhsVkFJbzBMOVlMRktYMGRWeHd5aUFuVDdxWmp0NTI4akU0QzNNV1ktempxcUZmdWlvNG5RNlg5OFphTGVyWU1wbURtOFkzODg5YkF4Z0hiWVE?oc=5",
+   "t": "2026-12-17T00:45:35.000Z"
   },
   {
    "cat": "vantai",
@@ -2423,6 +2399,14 @@
   {
    "cat": "vantai",
    "src": "phí BOT cao tốc",
+   "bao": "Vietnam+ (VietnamPlus)",
+   "title": "Cao tốc Nha Trang-Cam Lâm lùi tăng giá dịch vụ đường bộ đến ngày 1/6/2027",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNeEdIeWtyY1lQOVBrMU1XOGM2VEhOUmZYTl9HeDVleUxkXzc0eWxkMlNQb3NQVGlRcURuWEMzOENyZDBEMVREenpqQVdBSFdtLWstSVdLRmV4bWh3d2JBT0FJV215TkYyU2JHRTRvVU9YQW5EeTUwc3pLZHlmNTYzcURGYm02bV9rR25uUEEyN3dCamxOZlRWUkZVRmxwXzB0bUJ1TlJ6ZERYeXgzU0tMTmpXNXo?oc=5",
+   "t": "2026-12-16T07:07:51.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "phí BOT cao tốc",
    "bao": "dangcongsan.vn",
    "title": "Lùi thời điểm tăng phí cao tốc Hà Nội - Hải Phòng đến tháng 4/2027",
    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQzRiSGJwckN2cW96b0R4dXdNVDNiMTFTWGNnODBXelJEd3dQd3JpRVEwaGwtREwyakNiNmc0MnVod0VHM0JDLXdtay1IWGE0VlY5S1BpZWhMOVJlQU1senBvRlViYmxFcHNCN1MzMmpmb3NQb3dIZms2V3FSME9FVzdIMHlvblB0bTZ3UHN0YWVfRHZzeUcxbWhOMmdIN29nMVBJdEFBVExsVXdnaUQxU2tWVmZzd09LM05vck5aS0hJUQ?oc=5",
@@ -2431,10 +2415,34 @@
   {
    "cat": "vantai",
    "src": "phí BOT cao tốc",
-   "bao": "VnExpress",
-   "title": "Cao tốc Hà Nội - Hải Phòng tăng phí từ năm 2027",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOcWlEZFU0X3BsVjB1bmt5RmhZVVRwUkI2N0FfUnFYejVEYno0ZEl1bjNOZzFwT2NRbjB2SlBuZGJaSG56LTBiMlBvQzVCYnZxbVlCaHlKWWp2TGVaWFV4VG1hRGJVTGZTUDJuTjg5LWg1NGxPeXZLOWR6R05tSGozLVVPQk9vVnM?oc=5",
-   "t": "2026-12-03T08:00:00.000Z"
+   "bao": "Báo Dân trí",
+   "title": "Ba tuyến cao tốc đổi lịch tăng phí, có tuyến hoãn cả năm 2027",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQNHp0WXRCT0p1RVIzeUdfV01BU2dkdjE0em5FckVMWUxNZVgzRGt4N0lpLWE5SXFNajE2Ym1WR0ppSDZnZG4wb3B1aXNKc01IbTBiUlZjSU1tNUVjQUVlSlpOTFRwbTBtNUQ5UVM2LTVndUtQZWhfZjFmeXB6cTZjTnhtNjRrN3MteWUwMGpBT1NHdWhVSXB3MUZSOENYWHFuU3lNUzVjakZreUFGZTdaNnFhYUVqZw?oc=5",
+   "t": "2026-12-15T10:00:45.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "phí BOT cao tốc",
+   "bao": "Báo Thanh Niên",
+   "title": "4 tuyến cao tốc tăng phí từ 1.1.2027: Tài xế tốn thêm bao nhiêu tiền?",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOb3AtRWl6VHYyUEx6VFNSb0tXZWhxWm5nMWlSSVVlV3RlaFpaWC1fNmNQOGJFVWg3Z0ZIWHpFNDQ5T0tNRlN0X3RSQXhHMWROX1BFUTFKME1rTnE5T0s1dW5WYjhFR0oxWHZGVVhfVUFURTBHMVBCVGlHb29nY19mMC1aelg5TUgzSEZRTnJ6SkJwdE9JYWxoUGg4Z2hnaXlYdG00NnMxeGxzeU9xVmc?oc=5",
+   "t": "2026-12-10T08:01:00.000Z"
+  },
+  {
+   "cat": "vantai",
+   "src": "phí BOT cao tốc",
+   "bao": "dangcongsan.vn",
+   "title": "Tăng mức thu phí với phương tiện lưu thông trên cao tốc Diễn Châu - Bãi Vọt từ 1/1/2027",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNVTJDdlJPQjVkOEZFeW9NVHN0UHRSQzRRX05VT2N1MElEb090R0VkT0xMd1Azd0tOdXA1NmF5N0wzemIxaVdCbDVCOGpHbmFOZzN2cHAycTczNElmY2NNcnBTTzQ4Q25pZW5Nb2NpM0NGUGhrOGVpeG00bFdILTQ3SC11ZWpCMi13WVNib3pWanByYmp5Qks4akhkOUdHbmFEMEVEZDJqSmJoT2c3MnpFR3NoUGY4WFV0RjR0dDBWOEpTd1BOM1BESmJyS3FVSXpuNnlLVVNHbXQ?oc=5",
+   "t": "2026-11-30T08:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "văn bản mới có hiệu lực",
+   "bao": "LuatVietnam",
+   "title": "Từ hôm nay, 15/12/2026, bãi bỏ Thông tư 04/2021/TT-BTC về bảo hiểm bắt buộc của chủ xe cơ giới",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOR2RSTkJZQlVnUEVSYnZiTUxOZmZ3VWtXb3BpbUw5Zk1KOF9fSlJsdTZ6UjVVV0pBOFlUMUowT3dqbXNlZHpsNmZyc2lUUHRpYzF6Q2Q3U19OaTF3aURBdzFwWHk5UGI5QWRDZ3cxb0NWZGpuZkM1bDF2NDRSejZwOWlNd3J6eUJET0VLQmx3MWJOblcxVndobWpNWUY2cnp0TkdlVGlhcFJrdUtiT0tUTjUyb1llYlExcTdHY2Z5aE5OSXVuUEZMeElQNEN1aGFpcjE4QjVkUndrelpONTBqd0lvb3FMa1dZc3l3?oc=5",
+   "t": "2026-12-15T02:13:33.000Z"
   },
   {
    "cat": "phapluat",
@@ -2451,14 +2459,6 @@
    "title": "Quy định mới về CHẾ ĐỘ TIỀN THƯỞNG trong QUÂN ĐỘI",
    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOeGtDbkMyTFEteHc1UENIWWNDMzE1d0VTOTZ4Rk04V2QxbzZLVnBsbVJCN09ScG92WEEyNFlCQmhUckpWMElmRmZJMnMxUjlnbVNyYzFhRXZmWm5kbDNla2FOWE1jUVpucFRCUzFESExzQ01KemFzejZTcU5SZDM0YXRqNmN2YWhsNDY2LVdrQ0YtR3Z5b2VraklMbl9adTZmRDJqVEptN2JVTE1Ic2VtQzlzaEJ2aGlMMVlj?oc=5",
    "t": "2026-12-17T02:01:08.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "văn bản mới có hiệu lực",
-   "bao": "LuatVietnam",
-   "title": "Từ hôm nay, 15/12/2026, bãi bỏ Thông tư 04/2021/TT-BTC về bảo hiểm bắt buộc của chủ xe cơ giới",
-   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOR2RSTkJZQlVnUEVSYnZiTUxOZmZ3VWtXb3BpbUw5Zk1KOF9fSlJsdTZ6UjVVV0pBOFlUMUowT3dqbXNlZHpsNmZyc2lUUHRpYzF6Q2Q3U19OaTF3aURBdzFwWHk5UGI5QWRDZ3cxb0NWZGpuZkM1bDF2NDRSejZwOWlNd3J6eUJET0VLQmx3MWJOblcxVndobWpNWUY2cnp0TkdlVGlhcFJrdUtiT0tUTjUyb1llYlExcTdHY2Z5aE5OSXVuUEZMeElQNEN1aGFpcjE4QjVkUndrelpONTBqd0lvb3FMa1dZc3l3?oc=5",
-   "t": "2026-12-15T02:13:33.000Z"
   },
   {
    "cat": "phapluat",
@@ -2527,6 +2527,14 @@
   {
    "cat": "phapluat",
    "src": "văn bản mới có hiệu lực",
+   "bao": "pbgdpl.hanoi.gov.vn",
+   "title": "Những chính sách đáng chú ý có hiệu lực từ tháng 12/2026",
+   "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQYmhnWjlTN0YwNXlzdW5lYmF2c1BmajNacWNMRk9mYi1EMHRIZkxueXVZR1NBS3EzVW4zWGtyZ3p2YnF1eGFoam1ySFZacDJKSzk2ZTNBcUgwWWxxTUpkd00wSUk2djBQdG8yRjI5T2VCdkNINVhBRW1TMEdoREJValZZUGdGeWlDdERvWmxMUG1pbExjeC1NRGlUajBrbFh5TnZBR0dxQUFKWHJ1ZG14aEVPM05zWkdPQmV3eExvWU9hbFJfaEtfLUFTbmNIUkVlYXM0X252c2Z5V0x3NDNhVzlfVUN5Xzh5UW5YZUxhaWNKSnJGMzdmUC1nRmdiMTF2?oc=5",
+   "t": "2026-12-01T08:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "văn bản mới có hiệu lực",
    "bao": "Thuonghieucongluan.com.vn",
    "title": "Những chính sách mới đáng chú ý có hiệu lực từ tháng 12/2026",
    "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZDJISGxyNHdPTEt3MnFpYlZ6ZC1EMmFPTlJ6S2tuQU02eE54MTJ2QTNLS1JDeWRLRndZUkxKVUl2SzZuS05CQjFEaWY3b3RsZWhOUnNmM1o0RVJaMS1LaUx2WTF3VDd4ZTNHaVpSN0RYN1NjenFDSEtNcGpOcndGaTU0WVIzWmpkREV4MEtNbTNmQW1HRFFvQUtNMHhyQ29wRXRwNTVNMTJWVEk?oc=5",
@@ -2535,10 +2543,10 @@
   {
    "cat": "phapluat",
    "src": "văn bản mới có hiệu lực",
-   "bao": "Báo Cao Bằng",
-   "title": "Các chính sách có hiệu lực từ tháng 12/2026",
-   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQanEtV1NqWTlMSHVaRkl1M0FVR3lnVXNpUExfaWdBYmRVQnZBWkFGcWE1SXlaejIxYVVmOXdXaGV3UHpkYjFQRXJZN3k4T3NlU3J4X0dzc3BDR09NMzJUM2JUUkVmRE15bWdfcUFXamJ4d2taNGhnOFF4emI0TzRNanQwMks?oc=5",
-   "t": "2026-12-01T08:00:00.000Z"
+   "bao": "Công an tỉnh Lâm Đồng",
+   "title": "Nhiều chính sách mới về công nghệ, giáo dục và an sinh có hiệu lực từ tháng 12/2026",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQM2V3Y1VJUXd1WkRWdzdOUThmTXFXNkR3c20yNUE2YzFIZEdRRGNGamROb0x2djRCNzRKVVZjVllzLXkwdXpnaHoxR2w0dHg4T1RVanY0bi1OLU91dlBuWWMtb2FvTWw1THlfYzNLd2dqbmRXMDNlelpZVTYxQVlpTEx6MFpqaWEweHNJWXZQd1FQQXVxQ1Yzd1FWUE90UG1TRDF4ZGUweFo5Vks1aGQtYnlYSm9oOVFFcTd4VG5kWU0?oc=5",
+   "t": "2026-12-11T04:27:00.000Z"
   },
   {
    "cat": "phapluat",
@@ -2583,6 +2591,14 @@
   {
    "cat": "phapluat",
    "src": "văn bản mới có hiệu lực",
+   "bao": "LuatVietnam",
+   "title": "Danh sách Nghị định có hiệu lực tháng 12/2026",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaGZ5UkFzM0F6dW9oR2VfcVlYWm1YOW9iVUE0ZGx2QVNKcnNJOVhCaTFzUU9Fck1ZT3pNc0N0Skd5LTN0aHlXWGJGcjZ6THNqVWE0MzhHX3htZnVDZXNTeTN3Wms3TGpPTWtBajJMVGhQdlRoaXFCTUJrWTR1MVlub0FMZUVxX0FiMlFNMVprX2dFMUxCbC1PNE9lMDJiS3pCTjNDdG01TWRTZw?oc=5",
+   "t": "2026-11-25T08:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "văn bản mới có hiệu lực",
    "bao": "Cổng thông tin điện tử tỉnh Hà Tĩnh",
    "title": "Những chính sách mới có hiệu lực trong tháng 11/2026 người dân cần biết",
    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVXdGcnRyTm1nS3BiN3hoUXhTSDF5TXVxNzhMd3VxWWdnWk1WQlNrN1ZtYmFXaTE3aE9UM2JFTVNMUkFqdDdvUUR6a3lZQy1hbWNNd1RyVG1pRXV1WHVtamhOQktnM2dfWGpyeEJtbTNLMWo5aWpxRXd6OUEwU0FydDB3cDNRZ21hWTlPeEEzc0RvMldoekVScmhQUlBVcXNMZlVKa09TOA?oc=5",
@@ -2591,10 +2607,18 @@
   {
    "cat": "phapluat",
    "src": "văn bản mới có hiệu lực",
-   "bao": "LuatVietnam",
-   "title": "Danh sách Nghị định có hiệu lực tháng 12/2026",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaGZ5UkFzM0F6dW9oR2VfcVlYWm1YOW9iVUE0ZGx2QVNKcnNJOVhCaTFzUU9Fck1ZT3pNc0N0Skd5LTN0aHlXWGJGcjZ6THNqVWE0MzhHX3htZnVDZXNTeTN3Wms3TGpPTWtBajJMVGhQdlRoaXFCTUJrWTR1MVlub0FMZUVxX0FiMlFNMVprX2dFMUxCbC1PNE9lMDJiS3pCTjNDdG01TWRTZw?oc=5",
-   "t": "2026-11-25T08:00:00.000Z"
+   "bao": "Báo Cao Bằng",
+   "title": "Các chính sách có hiệu lực từ tháng 12/2026",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQanEtV1NqWTlMSHVaRkl1M0FVR3lnVXNpUExfaWdBYmRVQnZBWkFGcWE1SXlaejIxYVVmOXdXaGV3UHpkYjFQRXJZN3k4T3NlU3J4X0dzc3BDR09NMzJUM2JUUkVmRE15bWdfcUFXamJ4d2taNGhnOFF4emI0TzRNanQwMks?oc=5",
+   "t": "2026-12-01T08:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "văn bản mới có hiệu lực",
+   "bao": "VnExpress",
+   "title": "Chính sách nổi bật có hiệu lực từ tháng 12",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQX1JZUWtmV3dkTDlZeG10UHQ4Q0dGMHNDNzB4bTJLVzIzU2I1dlJ6aTBtUmRnZVdxNFJXZHVPV2Riemc4Y3VSY1ZzQ256NnZLZWRlbHZXYmZUQy1SelY0U0FzV3FuWE1ZR2xFcUVuanlKdHhDRnNqNWgxaFZGQzdwNl9mQQ?oc=5",
+   "t": "2026-12-01T08:00:00.000Z"
   },
   {
    "cat": "phapluat",
@@ -2607,34 +2631,10 @@
   {
    "cat": "phapluat",
    "src": "văn bản mới có hiệu lực",
-   "bao": "pbgdpl.hanoi.gov.vn",
-   "title": "Những chính sách đáng chú ý có hiệu lực từ tháng 12/2026",
-   "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNZjU4aGVwVzF2RXV4MDJ4SGR5bWwtRlBqQzFuZ2hORWRPc1JTSFR5STA3aFYzOG5iaEZwY2JjblpwMHRZd29EbjZyV0JnajJURl9rZmdNN1A3R3FzdjVqSzJ1QWZyNU0tYm1zZnVJRkhPRWdLbDdkbDNwU2RaZjdyNlpZdy1ObEtKN0M0dnU1SlN4QTFfVi1wSTlqSTBmRmNfQWdqTDl6Z2JmeVo0M1lsb3o0UWwzTjlfaXVvMEFRLXJpSmwwcXFPRVB4cWtJeWs3NFB5RGxtd2FBUlk1RDZvLUdnN2Z2TVdqODZqWVl5TFFyNVFNUlNjZWJ2VkdRcWlZaXBDTkJhSTE1WlNBSUE?oc=5",
-   "t": "2026-12-01T00:36:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "văn bản mới có hiệu lực",
    "bao": "Công an tỉnh Lâm Đồng",
    "title": "Những quy định mới về tài chính, tiền tệ có hiệu lực từ tháng 12/2026 và khuyến cáo phòng ngừa vi phạm pháp luật",
    "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQZmZYNk1QQkdGb0tZYnV3MzRTNm91aG4wT1VvZnhMS1YzOTBIM2J2YWZ5TGlRdkI4YU0yZmxHaEJZTWZyRFZqRUdtNkF5c1BtSkxnUlctbi1leGVjTDhDYklYM2JibFZna3R1UEprVU1yajJRQy0xZ1pZQTlwWG82ME1MUXlPQXQ3TzJKQXNpSVJ3R3FGLU1SWGJrMFlQZWVPU29GdkFBd2xGTjlxeHBvWW92anpfUFBTZXppTzdwczZ4N045RGZBM3VtR3BVYlRmVkpsQ2lpSGtBX1U0XzFpdVJXTmpMR3M?oc=5",
    "t": "2026-12-02T08:00:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "văn bản mới có hiệu lực",
-   "bao": "Giáo dục Việt Nam",
-   "title": "Những quy định mới về định mức giáo viên, nhân sự hỗ trợ có hiệu lực từ 30/11",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQN210c0Q2c09zVENMallVME16VmY1RHk0cGFETkEyZjZjblVyT2M1Z0tpRVBpcDVqX2N5aXdQYUFhTDE3VXU2Skl5M21RcFRSRXEzQ2hPMVI0RHhuQWVqRDRBV1I2X3NiZ2JMQVpuM1BwSXY0RmRPN1kzZnBwYmEwT01BYkE3RWVkWWZWaXZWbldWLVh1RFBtV1hQdzJGdkgtck1WUGQ0M183NjJmQW1tYkdn?oc=5",
-   "t": "2026-12-01T08:00:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "văn bản mới có hiệu lực",
-   "bao": "xaydungchinhsach.chinhphu.vn",
-   "title": "Nghị định số 356/2026/NĐ-CP bãi bỏ toàn bộ 18 nghị định, bãi bỏ 1 phần 6 nghị định từ 01/12/2026",
-   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNT3VaWnhNekRQR0NvOTl2bUYyR1k1TXdfeHJ6cDgtYmI1LWtIYTJoWmlZRzRRdmhpWkFidzhsRlM2ZVJCbmV4TlBVSHBWZW5KVU9JbGJSUjh3M3VmZlBRZ3RzdXlROHRMOUljNFl3MnkzbWJzQldHeG1qOWszdFluV3VFWHZ4RmlYbzJDR1RQOFlEOU42bFpzWXM4M1pXN1R4ZnJqeXZJLTNoNnFzTnBRX18yeDVZNEVOVWlDSk1FU3RCTHI1dkROVzFjYTZKSmkxSHBxRkVoVHBLT3JOeWh6b1pteFJCa3lyR3BB?oc=5",
-   "t": "2026-12-01T08:00:00.000Z"
   },
   {
    "cat": "phapluat",
@@ -2655,6 +2655,14 @@
   {
    "cat": "phapluat",
    "src": "quy định thuế doanh nghiệp",
+   "bao": "Thời báo Tài chính Việt Nam",
+   "title": "Số hóa thủ tục hải quan, tạo thuận lợi hơn cho doanh nghiệp",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNaG0yS2pOblRyUDVTY2FILTA0UnctNlF1TDlhOHo2SzBUOV9oZ0FCVUxFdjdKa2NvdGJkNUFRNGhQX004cWstTEt2QkF1THFRa1djMXozc29nOWwzLVBFN1ZfV0hnaE1CZS1MV3pGYkwtY3FlRjF5TTdzNUR4blVRT25MT2RmRVJVX0JhWENLYkpENXdWLWMydXBHY3ZxVTJVbHdCUmpmQQ?oc=5",
+   "t": "2026-12-17T17:34:25.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định thuế doanh nghiệp",
    "bao": "Tạp chí Kinh tế - Tài chính Online",
    "title": "Tuyến vận tải phải gắn với địa bàn dự án mới được hưởng ưu đãi thuế",
    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZkdaS1ZoOFVFU201c2h2c2ZsWmtnRHRxbE1jQUhIRVhKTGowVi1vWkVVR3FEeG9pMmZiRFY3c25VWEZ3VGFOMFFXRmFxMlhQMkdielFxTTh5MExDdmZVc0Q1U2FNQzJiajk0cGtXNlFPRmtVbF9Ec0YyUGREc2ZFeDNfR1NYWHNSWWpQWVo3UDNHb2dRQ0VuUGpRbUFBcU9FOUxoaElaYkZtR3pITkNFUlNmdUduZmJIdlBrLS1YYkY?oc=5",
@@ -2667,14 +2675,6 @@
    "title": "Mở rộng ưu đãi thuế doanh nghiệp, áp dụng mức 10% trong 25 năm",
    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxONm93cGhZZXlfUUkwVWE5Ny1BQzIyM0RkTExjUGwxZ25YbTJIOVBnVHFRYzBPXzJJaVpJSHZyem1wdDgybHczcU9kTGdkN3BORzBndG1wLS1sZW5MOFB6S3kyUkhNOGVLY2kwc1JtcC01TTZVQjJBS2NDVVFrNHA5Ujd0QlVwelVRZFg3X1VvMEw4bjVIeTB2Tg?oc=5",
    "t": "2026-12-17T01:23:36.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định thuế doanh nghiệp",
-   "bao": "Thời báo Tài chính Việt Nam",
-   "title": "Số hóa thủ tục hải quan, tạo thuận lợi hơn cho doanh nghiệp",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNaG0yS2pOblRyUDVTY2FILTA0UnctNlF1TDlhOHo2SzBUOV9oZ0FCVUxFdjdKa2NvdGJkNUFRNGhQX004cWstTEt2QkF1THFRa1djMXozc29nOWwzLVBFN1ZfV0hnaE1CZS1MV3pGYkwtY3FlRjF5TTdzNUR4blVRT25MT2RmRVJVX0JhWENLYkpENXdWLWMydXBHY3ZxVTJVbHdCUmpmQQ?oc=5",
-   "t": "2026-12-17T10:09:09.000Z"
   },
   {
    "cat": "phapluat",
@@ -2703,6 +2703,14 @@
   {
    "cat": "phapluat",
    "src": "quy định thuế doanh nghiệp",
+   "bao": "Thuonghieucongluan.com.vn",
+   "title": "Nghị định số 441/2026/NĐ-CP bổ sung 3 trường hợp được thanh toán tiền mặt khi tính chi phí thuế",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPWWhSZ2NKVE9WcW9McFJHWUtGbHVVd0hMRnVDZ3c5akdSSlE0clFrejYyNG1NYTNuYmdNWC14WWZ0RmM5MTEtaU9vTXJycEUwT25WbnVhVG5fWEU5UVh2V2lVU1lrbmJSb0xqaEJvYndLWTh2czRVZEllRXYtT3FrYnNMU2lrQUxsNjJieklRYUpmSGJXTlpYWjYyV0Qzd1lhcEJGdXRTa084NXlDajBZVlM2QXZndUpjeFdPWHFVSE9NcHpTVEZlNFpVekF2SnFNZEF0UVppNHM4Zw?oc=5",
+   "t": "2026-12-17T01:14:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định thuế doanh nghiệp",
    "bao": "Pháp Luật Plus",
    "title": "Chính phủ sửa đổi, bổ sung nhiều quy định ưu đãi thuế thu nhập doanh nghiệp",
    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcHZXaTd3TGNINzBUUGdrV0NvbWN2bEY3SWs5TjZIT0xuYzFzMnMwaG1DNHF4VlEwS2VSNm8yY0h3c1pzVUtMUnFWV2hsU0lxS3Fod3ZaNVJ6YzVtZmEwbm9FVVcyU3ZZVU9kRnoyX0dnNnVxbUcxZ3RfT2Q4TXFQeG43VmRLdDBNd2tqc3p4Q3YwQ2NuTVVfemp1a3JGOFIxWGdYNlhQYWN2QlI2S1ROY3pnUlN1QQ?oc=5",
@@ -2719,26 +2727,10 @@
   {
    "cat": "phapluat",
    "src": "quy định thuế doanh nghiệp",
-   "bao": "Thuonghieucongluan.com.vn",
-   "title": "Từ ngày 1/1/2027: Nhiều chính sách thuế mới tiếp sức mạnh mẽ cho kinh tế tư nhân, hộ kinh doanh",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNTW1aWlcwRUk1QXBBV01kV0lIcE1tS3pYY3hrUng0UjA1YlRYcGZsWHhhdEpGSzJKX3ctZUdObGJfTWx6Wm9fWlpfYVhzaFktZVBTMGI4UjRMSDQwaG9yNFQySWNESkpXZVdCNVJoUFZxT2ppSG1HeVNQRjhYcTdvZ3JQYmVYTWlIYTA0V2hPYl84b3J4bG91UV9LMnBMdWJLdkxVeFhuRHdERWFudnJWc0g4ZnpOTTFxcHVJVkdrdExVTHZkMmp3eUxSTFJjTmJUMjRoM0NoNA?oc=5",
-   "t": "2026-12-16T01:37:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định thuế doanh nghiệp",
    "bao": "VietnamFinance",
    "title": "Nhiều doanh nghiệp được áp dụng mức thuế TNDN 10% trong 25 năm",
    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNcndnSmhEZWZmWGc4YlhrYUg4U3NlVGVPRHozSzMwT0xmWTVhVDhOTG5RcEZwb0RzUnllb2pCek9BbzQyd1FtdDNqRUtaZ2laLWk5Ml85dFJ1WWR6TEVFcmJXZWl4Nl9HNUx3Q3I3dDdGeHN0NHBNa0FHOW82R24taFoyMFZaUUUzVzNJOUdXRXJRUDFmNENIUDh2a1FZSlA4Q1E?oc=5",
    "t": "2026-12-17T05:00:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định thuế doanh nghiệp",
-   "bao": "Tạp chí Tài chính Doanh nghiệp",
-   "title": "Bổ sung trường hợp doanh nghiệp không phải thanh toán không dùng tiền mặt đối với một số khoản chi",
-   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOUTlhWlZ3d2daSk1GRW1sRmZVYVNFdEZJR1VSV09zOUlyd0s0aUZ5czlMTU9JLXp2QTAwc0JzbVNKVTZIM0RCYS12WnkySTktM0pTMXBOam5JVndXSXQtMzRxT1NxVGVrZ1dPSU5mUnhkTnFXTjE1d3pHbUYyU2hHbUR1Vjlaa3R2Q3d6R1cwWkZ0YU93RnhmYWZLaFVPZ0xZZldPTDVBX1JqcHFXNXZtZ1pXYVN3aFNNdWpGaFVIQUdnZW1VUmhwbDhPUjM3LVVnUndzYmJCeC1GRXNoc2c?oc=5",
-   "t": "2026-12-17T06:53:00.000Z"
   },
   {
    "cat": "phapluat",
@@ -2759,10 +2751,10 @@
   {
    "cat": "phapluat",
    "src": "quy định thuế doanh nghiệp",
-   "bao": "Tạp chí Kinh tế - Tài chính Online",
-   "title": "Hợp đồng lao động điện tử: Đổi mới quản trị doanh nghiệp, bảo đảm quyền lợi người lao động",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPaTU2a2dEUG9ZYzJhQVpPNnVPdldfOWE1X0NEX19yZW4yTldvRGNkNEFyVGlwSm9mWFc2emVMd1Q4cm1iNlNqdFVuZ3ZzM0dldFVrRjgyMjlLVGxpcWhlSWQtaEd6ZUVBYnJ0MUpRVF9mRVJtTVMxWXp6V0hJQmM4YklRYlFxcXIzNkdBNk1teHZieGx1N0F0MVlyM2llZU5CbURabXVVcFV2cjdUNG9nMjNFM0JOR0t3S21qVTlfWFRDcUtGTzM2bDMwSzU?oc=5",
-   "t": "2026-12-17T08:10:48.000Z"
+   "bao": "Thuonghieucongluan.com.vn",
+   "title": "Từ ngày 1/1/2027: Nhiều chính sách thuế mới tiếp sức mạnh mẽ cho kinh tế tư nhân, hộ kinh doanh",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNTW1aWlcwRUk1QXBBV01kV0lIcE1tS3pYY3hrUng0UjA1YlRYcGZsWHhhdEpGSzJKX3ctZUdObGJfTWx6Wm9fWlpfYVhzaFktZVBTMGI4UjRMSDQwaG9yNFQySWNESkpXZVdCNVJoUFZxT2ppSG1HeVNQRjhYcTdvZ3JQYmVYTWlIYTA0V2hPYl84b3J4bG91UV9LMnBMdWJLdkxVeFhuRHdERWFudnJWc0g4ZnpOTTFxcHVJVkdrdExVTHZkMmp3eUxSTFJjTmJUMjRoM0NoNA?oc=5",
+   "t": "2026-12-16T01:37:00.000Z"
   },
   {
    "cat": "phapluat",
@@ -2771,6 +2763,14 @@
    "title": "Bổ sung 3 trường hợp không bắt buộc thanh toán không dùng tiền mặt",
    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPcFkyMF9jWnhRa1ItZ0xJdVpiQnlxQ0Q4MnBiUTJWVXgydUM0MkxybkhrOHo0VzltOGJsbDhzT3Rad3Y3RkhrTk5kMnpySlptbGJBcmgzM3VveHNKLUFMaVR0QVlwRjEzU1U3dkR5WWViano3MnZhM2NhOWtSNDVKNnFRcHNQOGZVRERuVFNFaTRnMjk3SkdrTVN3T0Q2X3FldmVBemQ0bU1jeHY4WHpMamNGemdyNXd3S2VpUWNhOA?oc=5",
    "t": "2026-12-16T14:20:59.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định thuế doanh nghiệp",
+   "bao": "Tạp chí Kinh tế - Tài chính Online",
+   "title": "Hợp đồng lao động điện tử: Đổi mới quản trị doanh nghiệp, bảo đảm quyền lợi người lao động",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPaTU2a2dEUG9ZYzJhQVpPNnVPdldfOWE1X0NEX19yZW4yTldvRGNkNEFyVGlwSm9mWFc2emVMd1Q4cm1iNlNqdFVuZ3ZzM0dldFVrRjgyMjlLVGxpcWhlSWQtaEd6ZUVBYnJ0MUpRVF9mRVJtTVMxWXp6V0hJQmM4YklRYlFxcXIzNkdBNk1teHZieGx1N0F0MVlyM2llZU5CbURabXVVcFV2cjdUNG9nMjNFM0JOR0t3S21qVTlfWFRDcUtGTzM2bDMwSzU?oc=5",
+   "t": "2026-12-17T08:10:48.000Z"
   },
   {
    "cat": "phapluat",
@@ -2791,18 +2791,10 @@
   {
    "cat": "phapluat",
    "src": "quy định thuế doanh nghiệp",
-   "bao": "Báo Đắk Lắk điện tử",
-   "title": "Hỗ trợ doanh nghiệp nhỏ thích ứng với chính sách mới",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUnc4Rk93V29iRk9TNFVfd2dSLXZ0TndUZ2VpUW11SldsQVVyZUJYTHFnTVRxWDM3U00wdGpfNDNlQ3BwOGNub29kclFjUThkeXJNMk1JRDVtT2hJOW5DWWh0eTJFQUVHbHdacDc4T0JVU1dMTkJoNlRMWXBJNmtFbEctTlhrdFJ0YzdreTZjNTMzdFM1a3NOVDJCSTIwQQ?oc=5",
-   "t": "2026-12-16T23:46:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định thuế doanh nghiệp",
-   "bao": "Laodong.vn",
-   "title": "Lào Cai giảm 50% tiền thuê tài sản công cho 3 nhóm doanh nghiệp",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTHVoOXRrNnV6N0NwRW9kclJlcy13TnJYQUwyNXVzTjlyejZfX0dxaWFRaDd2ZFFLbVBMRzlBckZYNi1jSUFRQ2toQnhLMU5XdzJqYy0zSkREd2F6MzhSSzdTX0RfdUNQWEI1ZEpRM1VSUkVDdTQyeUdsRklfdDBZLS13RXE5WkxWVm54c2wyMkNUQUNXRjJZZEVOWUJ2NFJkalVjTWVwTkZqZw?oc=5",
-   "t": "2026-12-17T02:56:43.000Z"
+   "bao": "Tạp chí Tài chính Doanh nghiệp",
+   "title": "Bổ sung trường hợp doanh nghiệp không phải thanh toán không dùng tiền mặt đối với một số khoản chi",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOUTlhWlZ3d2daSk1GRW1sRmZVYVNFdEZJR1VSV09zOUlyd0s0aUZ5czlMTU9JLXp2QTAwc0JzbVNKVTZIM0RCYS12WnkySTktM0pTMXBOam5JVndXSXQtMzRxT1NxVGVrZ1dPSU5mUnhkTnFXTjE1d3pHbUYyU2hHbUR1Vjlaa3R2Q3d6R1cwWkZ0YU93RnhmYWZLaFVPZ0xZZldPTDVBX1JqcHFXNXZtZ1pXYVN3aFNNdWpGaFVIQUdnZW1VUmhwbDhPUjM3LVVnUndzYmJCeC1GRXNoc2c?oc=5",
+   "t": "2026-12-17T06:53:00.000Z"
   },
   {
    "cat": "phapluat",
@@ -2815,26 +2807,34 @@
   {
    "cat": "phapluat",
    "src": "quy định thuế doanh nghiệp",
+   "bao": "kinhtemoitruong.vn",
+   "title": "Nhiều chính sách thuế mới tác động lớn đến doanh nghiệp, hộ kinh doanh và cá nhân kinh doanh",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTndYbmNSN2RUZFhBRXU1WFJpWnotbl9JSkY3UG5PeFRRYVc0dXVla3dxY1hWMG90SGlNd2FpOHVvaWtRVzB3aUxGaXRiSU9iNFNYeGhEZ05faklQQnZUaS04d0NlaVZjTng0VlF5eDVZSUVQaWtnOUp4Q1ZaMWRPVkpHSFRMSG9TTzNfYTJSN0J3ZkI0cU9RRlA1YTRPS21NV1owcndVbUhKVHNUMzBwTnBndnE4TmFFTWVUNnd3U1ZvN2VqRXlCRnZ3?oc=5",
+   "t": "2026-12-14T04:30:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định thuế doanh nghiệp",
+   "bao": "Laodong.vn",
+   "title": "Lào Cai giảm 50% tiền thuê tài sản công cho 3 nhóm doanh nghiệp",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQTHVoOXRrNnV6N0NwRW9kclJlcy13TnJYQUwyNXVzTjlyejZfX0dxaWFRaDd2ZFFLbVBMRzlBckZYNi1jSUFRQ2toQnhLMU5XdzJqYy0zSkREd2F6MzhSSzdTX0RfdUNQWEI1ZEpRM1VSUkVDdTQyeUdsRklfdDBZLS13RXE5WkxWVm54c2wyMkNUQUNXRjJZZEVOWUJ2NFJkalVjTWVwTkZqZw?oc=5",
+   "t": "2026-12-17T02:56:43.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định thuế doanh nghiệp",
+   "bao": "Báo Đắk Lắk điện tử",
+   "title": "Hỗ trợ doanh nghiệp nhỏ thích ứng với chính sách mới",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUnc4Rk93V29iRk9TNFVfd2dSLXZ0TndUZ2VpUW11SldsQVVyZUJYTHFnTVRxWDM3U00wdGpfNDNlQ3BwOGNub29kclFjUThkeXJNMk1JRDVtT2hJOW5DWWh0eTJFQUVHbHdacDc4T0JVU1dMTkJoNlRMWXBJNmtFbEctTlhrdFJ0YzdreTZjNTMzdFM1a3NOVDJCSTIwQQ?oc=5",
+   "t": "2026-12-16T23:46:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định thuế doanh nghiệp",
    "bao": "Người Quan Sát",
    "title": "Chính thức ưu đãi thuế 10% trong 25 năm cho doanh nghiệp công nghệ chiến lược",
    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNbjdDeTZHQ3RLNUpFeXpOSVJ6QmZSZEVuU2JCUzdYOUR1WGNCc09xSHVjNkdfSUtBaTVySGUyUnRMaWJ2MEZ5WXU3VVR1b1dTNTN4cnh6ZzE2dU5XNi1LZENJNHVadDdTd1VXMFk4X2ZSeEh6a3RPbjE5V3ZPR0swU3lzOTJZc04yMmtPMXZnMWRIQ3A1aGxJRlRiNDVLWUFlaTJ5VzJ3eHlON29Tano4TDNR?oc=5",
    "t": "2026-12-17T08:38:01.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định thuế doanh nghiệp",
-   "bao": "CafeF",
-   "title": "Bị mạo danh đứng tên doanh nghiệp, người nộp thuế oan khi nào được hoàn tiền?",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWkMzVFVmbnh0OXU3bEZwUGx4LWdmX0hsZFpkTVh4NThhdGZZRnFsUWd4bWRQNGRyT24yZFJFUW5FMnBKWllzLUxHZG5fejBhTjJKUlozNVM5Sk9HbVJldG54RnZkWUdtRUlQaC1qYVdkYURPeW1NTExjZjBndXk2Vk84bmZCV3VhOVFqcHV3c0lEQnVxQnlidXJ5bEliN0lSUGVVbW1jcVhZU3pfWl9aMl9RcUJjdw?oc=5",
-   "t": "2026-12-17T02:30:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định thuế doanh nghiệp",
-   "bao": "Tạp chí Kinh tế - Tài chính Online",
-   "title": "SoftDreams mang lại nhiều giải pháp số đồng hành cùng doanh nghiệp thích ứng chính sách thuế mới",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPRVRNMFFaWElON3RMaEg3ZlNHWlhENGhDZ0VZaFJvMjVMVkFVd0tPMGZTTHh1UFIyOGRQdndYTnVfbGZOSkJNQ042MXpGS3l1SGZSd3R0XzBBMUJXT2hPV1lJWHlYN0dZYkxuVnFlRXBMcjVTZ25hV0xEb2V0OHhqUmJsZmI4elF2YV9jaGUtRGZfUTNzVDJsWkJBb1NkMlYtZWtIMUpKYTdrbkFWUmFGTE9PRF9hUk9rVElNTXducUl2N0hRU09FM2xCckNLa01IWEV5TVRINA?oc=5",
-   "t": "2026-12-16T08:21:54.000Z"
   },
   {
    "cat": "phapluat",
@@ -3023,18 +3023,18 @@
   {
    "cat": "phapluat",
    "src": "hóa đơn điện tử",
-   "bao": "Báo Pháp Luật Việt Nam",
-   "title": "Phân biệt rõ thông báo doanh thu và hóa đơn điện tử để hộ kinh doanh tránh bị phạt thuế",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNNHZLakQ4eGxaQTZaQTE4ZDhGaW1zUGNyR25OQ1BQTG5kNW9PTnFTR29rOEFMS1NBQm55ck9Qa05MWWFtSjhwMmVFMkxrZTkxX1d1UzZzMkZENGU3RTZJajlsWW9MVlhnLWZ0NXlVZ0ZHaFMxeGI5X3lmX0NlaU5TSEtyWEhEeWRNS0NVeDdxRWt3cDhKenlUSkc0NkhjRUlwUlhVb1F3Tk01S2JyWmlMWlFMUVdibFZiNGFjVktMY01VU2M?oc=5",
-   "t": "2026-11-30T00:21:26.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "hóa đơn điện tử",
    "bao": "Tạp chí Kinh tế - Tài chính Online",
    "title": "Cục Thuế hướng dẫn cách xác định tỷ giá ngoại tệ trên hóa đơn điện tử",
    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNREFqVzc4MFRIalY2Wlo3eXhtVTBtQXFabmFONWxzcVdxbWY2YktMS09JR243d01yaks4LTFONy1wbzJQUFhPaUxyX0EtQVpPMDh0bWJLRkZaYndnYnJsbXpOVTUyQkcxQkZEek84T0xCUjNkRGFLbE5MMmZRZ0VPZXpNaWtqaTFNeXVQeFRHOVZLLTFNbWl2eC1jWDRqT0twOEdzVzhMcm5MWkdDUTBla0xlZWRqOUVUcDB0NnB4eTB0N0k?oc=5",
    "t": "2026-09-16T07:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "hóa đơn điện tử",
+   "bao": "Báo Pháp Luật Việt Nam",
+   "title": "Phân biệt rõ thông báo doanh thu và hóa đơn điện tử để hộ kinh doanh tránh bị phạt thuế",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNNHZLakQ4eGxaQTZaQTE4ZDhGaW1zUGNyR25OQ1BQTG5kNW9PTnFTR29rOEFMS1NBQm55ck9Qa05MWWFtSjhwMmVFMkxrZTkxX1d1UzZzMkZENGU3RTZJajlsWW9MVlhnLWZ0NXlVZ0ZHaFMxeGI5X3lmX0NlaU5TSEtyWEhEeWRNS0NVeDdxRWt3cDhKenlUSkc0NkhjRUlwUlhVb1F3Tk01S2JyWmlMWlFMUVdibFZiNGFjVktMY01VU2M?oc=5",
+   "t": "2026-11-30T00:21:26.000Z"
   },
   {
    "cat": "phapluat",
@@ -3055,18 +3055,10 @@
   {
    "cat": "phapluat",
    "src": "quy định vận tải đường bộ",
-   "bao": "xaydungchinhsach.chinhphu.vn",
-   "title": "Kinh doanh vận tải bằng xe hợp đồng: Một số quy định mới cần lưu ý",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOOGVQM1gwWXpRNDdtc215eGtZWk42N2F4OWR4ajE4WXM1T2hDWV9UTlMzQVRHV1RsckxTZExnOTN4NWhPaUV6NWpGeUhlVDh1eURtbDFyUlJUUFYzZnJPQmE1Vzl3cjIzWHhWcURrYnl0Vk4xMW5xdGc5RnpCX0ZBRk9FQWpwU2hIWHVHX2pWTUhoQkFDWGxaRWJTWXZZR3hmX18zdzkxeWppajNWM2d5RUxKMWtTbk8wMW1LdjRnd19jYk0?oc=5",
-   "t": "2026-11-04T08:00:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định vận tải đường bộ",
-   "bao": "Cổng thông tin điện tử tỉnh Hà Tĩnh",
-   "title": "Doanh nghiệp vận tải được cấp phép trực tuyến trên Cổng Dịch vụ công quốc gia từ 15/9",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUVl5dW9qcHl0SjFfRGdaOUlta2U2U0JGbDF5dHBCUkRHMm95aFdJcTBqY1FsajA3MTZRbUJWZlZHWEdNVHJDZ2I5SjBoTmEyUFg2M1NVbjh6WHVjVlVTZWltQ25oSUVJM3c4UVNoWGotekdfTGptNi1YOEotcVYxOGhqQ2hVcTFYUEU3d2RrWmFPYnl3X1ZXQVlaNGhsanRka0xfV1pxM2FidjJiY1poZ0htZ3kzYjFsRFE?oc=5",
-   "t": "2026-11-22T08:00:00.000Z"
+   "bao": "Khoa học và Đời sống",
+   "title": "Việt Nam và Lào xây dựng Hiệp định mới về vận tải đường bộ",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVzRlN3V5S1hCNTFzeXBrTTlpMjdZYUxaWXJGc0RUZ0xGY3VUR0dGYzlSVHdxbU5HcmRhQTlacXczMWxKX0NBOWxhYXlkWkxzYkRka2pfS3ZyOXFhMnMxM0ZzemJQQjQ5WDlncGp4ajF2bGtDd3NuRE16MzhUc3Raa1h5MmhkcVNEdV9qMW40eGR5NVo2N2Y5bE9rWnJacUpCMEVnR011VQ?oc=5",
+   "t": "2026-12-15T12:50:16.000Z"
   },
   {
    "cat": "phapluat",
@@ -3075,14 +3067,6 @@
    "title": "Đối tượng phải đóng BHXH bắt buộc trong kinh doanh vận tải đường bộ",
    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPM2RvRjM5RmhQT1VBNVhmTnFDT1JYdDVzUHRhUmpYTFYtTUQ3RlFBN0Qtb3pUMnpudHJnZWd5U1FEYVFsUWJ5TWVCVmE3T3BfVmE5MUQ4bG16eF9mdk5MOERKZ080U0dTSnZRWDZkSUZwMkl4OWNmLW9SLUlXUkR2UVVCTkItdlIyRHIxVHJuRzg1d2tGNFFOeDg4em5fWldPNFFmZkVGMHQ0MTZGdHRJeVM3dXU2Zw?oc=5",
    "t": "2026-12-10T01:09:08.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định vận tải đường bộ",
-   "bao": "Znews",
-   "title": "Bộ Công an lưu ý những thay đổi về camera giám sát trên ôtô",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPakVMd2szT2FuaTdZdl9xVDQ4TW9MM3Bzc3FzNXRPM2E3WWpXS3F0dEVFVXFlVzdmNFozUkV1ZEppekJBZDhFa1plckhGNGVIUkRpT0NjQUp3S1JmWUp2VE5TWlRhdEZIMWZidy1HRFJxRUtiOEV1blkwVVhzQm5kOENnckNEbFRzdzFsMUV3ZlVUazRrenZJYQ?oc=5",
-   "t": "2026-12-16T04:31:34.000Z"
   },
   {
    "cat": "phapluat",
@@ -3103,74 +3087,26 @@
   {
    "cat": "phapluat",
    "src": "quy định vận tải đường bộ",
-   "bao": "LuatVietnam",
-   "title": "Nghị định 319/2026/NĐ-CP quy định về thiết bị giám sát trên xe kinh doanh vận tải như thế nào?",
-   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQZFpxTFk1RWtVc1lZVFdZVDJJdzlaTVVuUnhPY29XYWRwZ3dTeG1uSURMZ2lycXRHTGxRdEdpU3QzZm1OUkNLWWM4c2FqRUZwRW5pX21zeE5yR0hnNjBlV3E2WnNpeDg0UDV2UnF5QVI5ZDEtc0V1NzNCcVJwZ0N0YVNHbVhncDM3U1luaVFUWUNUb1B0dk9sOGttN1lRUFFpVEdNMXQxRlQzZVpKZ0dDa1lRVVY2LW91UThPV2xyVndEZ1pMZ01ZVWxNSURIOXh5Q1BfWl9jLVVxYWJNdjg1UUY1T0xIMF9faHc?oc=5",
-   "t": "2026-10-22T07:00:00.000Z"
+   "bao": "Cổng thông tin điện tử tỉnh Hà Tĩnh",
+   "title": "Doanh nghiệp vận tải được cấp phép trực tuyến trên Cổng Dịch vụ công quốc gia từ 15/9",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUVl5dW9qcHl0SjFfRGdaOUlta2U2U0JGbDF5dHBCUkRHMm95aFdJcTBqY1FsajA3MTZRbUJWZlZHWEdNVHJDZ2I5SjBoTmEyUFg2M1NVbjh6WHVjVlVTZWltQ25oSUVJM3c4UVNoWGotekdfTGptNi1YOEotcVYxOGhqQ2hVcTFYUEU3d2RrWmFPYnl3X1ZXQVlaNGhsanRka0xfV1pxM2FidjJiY1poZ0htZ3kzYjFsRFE?oc=5",
+   "t": "2026-11-22T08:00:00.000Z"
   },
   {
    "cat": "phapluat",
    "src": "quy định vận tải đường bộ",
-   "bao": "Báo Thanh Hóa",
-   "title": "Triển khai quy định mới về hoạt động vận tải đường bộ",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZDZGUzJ1SzIzdDJKWlNyYm11SGk5b0xJNXcwTmVMX0txeEVUdTZkV3V6cTExX0dVVmZoaFA2UE1FaU9pR1BKWEtqN0p2V1otTkpqUnFiT0ExOHZtOWNHc0lXcnNNMzJNUV9KMWZIS0VRdVVWeldDTjltUktwcXB5WktTcXYyOGxZdTN2dVloQms?oc=5",
-   "t": "2026-08-04T07:00:00.000Z"
+   "bao": "Nghệ An 24h",
+   "title": "Bộ Công an lưu ý những thay đổi về camera giám sát trên ôtô",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOckRjYXdNSk9rdC13WldDeU9sVm9vSVUxRUQ4Y3Q4aFhsS3dDaThYdDFMRGZCbjgyRzZ0VGJHMWFBVk5XYlNzVEthRS1rM0tGMGR1b05zVG1CZThreFJGcUVlaEhIbktjSl9CR2YtMWdrOVlfeXo2VkxRX2VDV0RTVzE2LTlXeXdSTTRFS0JITWRfU1N3WUZILQ?oc=5",
+   "t": "2026-12-16T07:58:00.000Z"
   },
   {
    "cat": "phapluat",
    "src": "quy định vận tải đường bộ",
-   "bao": "baochinhphu.vn",
-   "title": "Điều kiện cấp giấy phép vận tải đường bộ quốc tế cho chi nhánh",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOU3FxSkFWVV9vNmcyeEdSdVpHT1FiZkxZRjUzZUFfT3hKWjBpRF8wUTM0RGZMWkt3UVVtTlVWUm54bmlvSHMzd2pkZW91TVhVMXFNc0NoTWlEUmRFaEFldHZ2dkZEN1p0cTJ3aDh6bVBudDFCc1QwS3BxZ2lpUm95SkZva25tQjJzQVNkUmxDMTVXTjU5MGF5ekcyaGZPVUNqamlJd2xCdnpRdE05?oc=5",
-   "t": "2026-09-19T07:00:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định vận tải đường bộ",
-   "bao": "Cổng thông tin điện tử Tỉnh Nghệ An",
-   "title": "Công an Nghệ An: Kế hoạch tổng kiểm soát, xử lý vi phạm về trật tự, an toàn giao thông đường bộ đối với phương tiện kinh doanh vận tải trên địa bàn tỉnh",
-   "link": "https://news.google.com/rss/articles/CBMisAJBVV95cUxQSDhVWXRxcU9UZGUxQ1hCV1Bra3Y5RWdKblR4SURKMkpGbEFSaFVjNkFxU0k1OHRJZEx5ZUhwX0NSR2lhcUhiejNCanFPSW05aExmZWxzc080VHpjNHNpMi0tdGpxRTdZTG5nMnhEVGc4OUk0ZjhXR3lTUHhBZzVFamFaQmZwVS1jcnM2NDJYblgxY1ZfSlBRVk1SczM4U1p6dVBvX201OHVIUENRX01FblJLSXpqUXlfLXJkLXZZaGR2TEx3dC1pZHhDN0g2d2w4bE9ldVZqVThJR0VmWXhiY01hVm9XWXpWanl5SUFYY2d5dW9qVXlaSEItWExTSjdablZqcWdSM2g3a2lEZzl0Tkt0SHNsZ1g2ZTJwUDdZaV9pUXNXbTFZMS1ldHR0Nkl1?oc=5",
-   "t": "2026-09-21T07:00:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định vận tải đường bộ",
-   "bao": "Công an tỉnh Sơn La",
-   "title": "Những quy định mới của Nghị định 238/2026/NĐ-CP liên quan đến hoạt động kinh doanh vận tải hành khách",
-   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOUnJBSXpmbGZkSHo2d3ZteC10TUR0OEVOM1hJalhkNlN5OXF4NlI4ZkdCNEhBM3RQNVlGcThoMzZod0NmZ1ZvaDlCOUtKWnlXdVdzVWR1dWI1WVFWQi1yWWx0ZHNlay1SXzZ5V2xUdDJCN3pvRnRDUkllck5SdTZPbzZuU2kxTXBGcFZkMU50YmVVaFhlcGlmRVBYMUYtNjdlUThpT0t5Ti13ZnFRc1BYNWJJaUpMQzdJWEswUUZTMEdKYkRNNHZuaEpn?oc=5",
-   "t": "2026-08-22T07:00:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định vận tải đường bộ",
-   "bao": "Cổng thông tin điện tử tỉnh Đắk Lắk",
-   "title": "Những thay đổi quan trọng khi tham gia giao thông người dân cần lưu ý từ ngày 15/8/2026",
-   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQOUhad1Jyd1djMkdwdWtqQ3NFRWQ3RDdSWHVkSkI5Q3NYRzFseHRBQTgtYWFrVkdFRmRwS3drWl9faFVpUnBieFdiNmVvR3FjZnlwYUdKQXoxY3padkFWZHJzTExKNnJHZDdqbUotOTJMdXRfX3BDTVk2OFVYQkxUNnlwQjlDcE1VZVVRUUFKOTB0alczZXJsUzhmRlVqYmNmT183a0pNNTdtSkg1Z1VJX1U5MUdxR0d3dExxRnJ1SVBNdFcySnFJUHNZMFpFdk9j?oc=5",
-   "t": "2026-08-10T07:00:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định vận tải đường bộ",
-   "bao": "LuatVietnam",
-   "title": "Bảng so sánh Nghị định 218/2026/NĐ-CP và Nghị định 158/2024/NĐ-CP về vận tải đường bộ",
-   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxORExUTUFpWmNQd05Yczl6eDFXSk83WFFzNlAtWkhJNkRNZ3hlMFVPc1A0VlpyRThYVU84aWI2eHFhTkZENkJZZHdXaTBaNUVGNi14ZzVmVzJ5anVwN1ZXa1U0UG9zQzNjbTVUUTNaNHhza1lmb3BJUzB0UlAyUnE0T0lHRmRDZ0xOQkJSU3pZRmRDaF9tZlhXSG9ORFd5bFEyakE3YkdMQTN3YjJ0TG13TndTaThCMHBPU3pQWW8zMWYxQ25Oc3NWZXZLWEdNRlVTQTRaUTJERVBBWUNPeE5FT1hfejJXQ3pu?oc=5",
-   "t": "2026-07-09T07:00:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định vận tải đường bộ",
-   "bao": "Báo VietNamNet",
-   "title": "Loạt quy định 'sát sườn' liên quan đến người dùng ô tô có hiệu lực từ 1/7",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWktXd0VkYmRxalNJYnNxNjBTR285MGgzNkdST2poa3hRWkxGc0hOaWswdTd5RlFIdGdMa0pTN1hpNE9uMTFVV1htaV8weC1rbXZSZzEyY0Y3eThySWl6MUc3b2xMMEIzQzJVLXNjd1hKeTlnUU83Z2FSZVNaa3FubzhxeXk4em5pSXBYeTZWOWxEVXp1SUFBWDN4cEpsbGJlZzVhQVRDVFE5dw?oc=5",
-   "t": "2026-06-30T07:00:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định vận tải đường bộ",
-   "bao": "Tạp chí Điện tử Luật sư Việt Nam",
-   "title": "Quy định mới về thiết bị giám sát trên phương tiện giao thông đường bộ",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOc2xiVkNyZFhQRzlBTHB2Qk1CeDZ2NVhMMmo3dEJqVUJqUVpVakZkcU4zMDh3RFhDNmpYTWVRZXBBSXk1SDJ2aGVicm50NGRwUDAxQktpc3lHMjJKX05SbGRUcE1ueGZVXzE3cHdvaGVOLTJfQ2RqWWtWcFJhTndHUExjNENBUzNzaENJZzVhTmYtRTh5VG10M1VaWU5YS3E0?oc=5",
-   "t": "2026-09-09T07:00:00.000Z"
+   "bao": "xaydungchinhsach.chinhphu.vn",
+   "title": "Kinh doanh vận tải bằng xe hợp đồng: Một số quy định mới cần lưu ý",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOOGVQM1gwWXpRNDdtc215eGtZWk42N2F4OWR4ajE4WXM1T2hDWV9UTlMzQVRHV1RsckxTZExnOTN4NWhPaUV6NWpGeUhlVDh1eURtbDFyUlJUUFYzZnJPQmE1Vzl3cjIzWHhWcURrYnl0Vk4xMW5xdGc5RnpCX0ZBRk9FQWpwU2hIWHVHX2pWTUhoQkFDWGxaRWJTWXZZR3hmX18zdzkxeWppajNWM2d5RUxKMWtTbk8wMW1LdjRnd19jYk0?oc=5",
+   "t": "2026-11-04T08:00:00.000Z"
   },
   {
    "cat": "phapluat",
@@ -3183,42 +3119,26 @@
   {
    "cat": "phapluat",
    "src": "quy định vận tải đường bộ",
-   "bao": "xaydungchinhsach.chinhphu.vn",
-   "title": "Yêu cầu kỹ thuật với thiết bị giám sát hành trình phương tiện giao thông đường bộ",
-   "link": "https://news.google.com/rss/articles/CBMiywJBVV95cUxOQkkxMm5LOG92Z2lqRHd2T3dieXQtVVVuZzlPT05RMGxuczdvZDdUTlNrNGpTb0hHVi1SaE9ubTV4VmpqWUg5WWh5aTlaZFdvU0hiendpR0RRSFFEMnVfem1BeXZ2U1BJcWZKTmRwdlFCTFZycVpWWVQtdW1zbEVjckxUa1E0VTVyQUh5aGFJMFJtaS1jYmJoU1ZVeGZOVHpTLUMxQXBackI2dEhkMnBlRmtDYmpNTm5EQ0NGaHlBS3JGdWhYWml4MHNRYmt2cWJOekx4UnpMQjkxMzM4YkpQRlRQbzF2OHpSWE5iNHVjem9FbF9oSlRUMjRGYk16NjFRN3djT3dKTHpub21wRHU2UWZORjlSN1pCNnBiQVR1eEVpa3pLOERBRXZ1NXQ0c3phRk8yNmFlU25UU2N0WHdycURGUEU5Zk1VdEQ0?oc=5",
-   "t": "2026-08-19T07:00:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định vận tải đường bộ",
-   "bao": "dangcongsan.vn",
-   "title": "Từ 10/8, thu hồi giấy phép kinh doanh của doanh nghiệp có xe hợp đồng \"trá hình\"",
-   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPbHlpR3VpSUx1bDU5THNQYzFnUTNscF9fb0ltMlNYUzVfTjM2TGUzdm5OeDI2RVZmU21idDFuU2QwaHNHLVk5ZnFHTU9hdEp5REVnVDJZSUVyUm81RWhEWWhJcjdibXhXZWxRY0dKUG5uVHBvdGIyb2h5TVFRVlJmMlUxampINnNpWUh2c3VFbUYtRGZLUWtOZ1pjQXYwQUpTZFRtZThnVXJoREdDLUJwZ1FBOUpiamJLQXpGdEZ1NmFLX01neWV1QmJicFlMWEU?oc=5",
-   "t": "2026-06-24T07:00:00.000Z"
+   "bao": "LuatVietnam",
+   "title": "Nghị định 319/2026/NĐ-CP quy định về thiết bị giám sát trên xe kinh doanh vận tải như thế nào?",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQZFpxTFk1RWtVc1lZVFdZVDJJdzlaTVVuUnhPY29XYWRwZ3dTeG1uSURMZ2lycXRHTGxRdEdpU3QzZm1OUkNLWWM4c2FqRUZwRW5pX21zeE5yR0hnNjBlV3E2WnNpeDg0UDV2UnF5QVI5ZDEtc0V1NzNCcVJwZ0N0YVNHbVhncDM3U1luaVFUWUNUb1B0dk9sOGttN1lRUFFpVEdNMXQxRlQzZVpKZ0dDa1lRVVY2LW91UThPV2xyVndEZ1pMZ01ZVWxNSURIOXh5Q1BfWl9jLVVxYWJNdjg1UUY1T0xIMF9faHc?oc=5",
+   "t": "2026-10-22T07:00:00.000Z"
   },
   {
    "cat": "phapluat",
    "src": "quy định vận tải đường bộ",
    "bao": "Tạp chí Điện tử Luật sư Việt Nam",
-   "title": "Bổ sung nhiều quy định mới về an toàn giao thông, quản lý hoạt động kinh doanh vận tải",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPSUhLRHcyXzRkSDE3Sm5GOUtRem5HNUtJbUttOEloNmVzQ2ZTbW5sWkl1bldFd2p5OG53UHhjVkNPQ3cyQ1pEN0o0dG9uUkpNNDVOZEhNVWw3M2Z1b0FBc21mOEFKOTJVR3o3bHU3aWx0VjlucTlBVm9WMWlWUWZ5ekpkWFo1UVJjWk1TQ0o0Ny1rSTM1bGZDMWx1czZTSW1GVjA2cDlvRnZMVmplcWlGRXl5Um4?oc=5",
-   "t": "2026-08-24T07:00:00.000Z"
+   "title": "Bộ Xây dựng sẽ kiểm tra giá cước vận tải tại 5 địa phương",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQclJlb0d5Q291OGQ4TDlDZUQ0akFIaGZXY2wxQXNsZ2Z4RWIzcldzVms3VTM5U3E4SDlmWURTV2I5VndRLTNsOEdnMU5pWEJvQjZOaHBEMGVUYUdyQ29YNWhIRDJqR1ZUVy1NTlBjNllSbU4zWTZLZktJVzVhamRiMEJGeHZDRG5sWkxmQ1ZXSQ?oc=5",
+   "t": "2026-11-19T08:00:00.000Z"
   },
   {
    "cat": "phapluat",
    "src": "quy định vận tải đường bộ",
-   "bao": "Báo Công Lý",
-   "title": "Từ 1/7, lái xe kinh doanh vận tải phải thi đạt theo quy định mới",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPU3dSei1YbzF1WFE5cXVpbHliUjBpY1JBR0RpTzhtZFNEOURRZnFxNC04Vy1aOFVPek9lczNYME90RlM2Q3luZjU4ckE1UGhuT3pNdmlsUXJ1bFAzWGNDMVBDd1ZLVWcwa2V4d1Nvd1N0NWJ1UFdRZ3JkWWl6QUtGZGhfZWJmVDktNkc4OXNlUGV0aWhKWVBlMw?oc=5",
-   "t": "2026-06-25T07:00:00.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "quy định vận tải đường bộ",
-   "bao": "Tạp chí Điện tử Luật sư Việt Nam",
-   "title": "Sửa đổi hình thức kiểm tra tập trung trong tổ chức tập huấn nghiệp vụ cho lái xe kinh doanh vận tải",
-   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWm93ZEw0ejNXeW5oQ3NWckpVaGZmSnlhcThoUk5nYXExZndPbUtJekJjT3lPZk1WR3luV2VSMXV5UDlraVUwcjFWTGpLemt6ZzExOFZSZDVFX21NZkhpQllnSzJibXRjNXgyLVA1UjdoUlMxSUQzbHJSMDRzdEllVEpIYng4a3VzQlF3dk04c2w4dWpMblRQaXZhem90OG4zTEVxdUVBN2l0NmZraFQ5eU9YWC11cEJlS0dzRVBsdmktbHZiRXJN?oc=5",
-   "t": "2026-06-30T07:00:00.000Z"
+   "bao": "Cổng thông tin điện tử Tỉnh Nghệ An",
+   "title": "Công an Nghệ An: Kế hoạch tổng kiểm soát, xử lý vi phạm về trật tự, an toàn giao thông đường bộ đối với phương tiện kinh doanh vận tải trên địa bàn tỉnh",
+   "link": "https://news.google.com/rss/articles/CBMisAJBVV95cUxQSDhVWXRxcU9UZGUxQ1hCV1Bra3Y5RWdKblR4SURKMkpGbEFSaFVjNkFxU0k1OHRJZEx5ZUhwX0NSR2lhcUhiejNCanFPSW05aExmZWxzc080VHpjNHNpMi0tdGpxRTdZTG5nMnhEVGc4OUk0ZjhXR3lTUHhBZzVFamFaQmZwVS1jcnM2NDJYblgxY1ZfSlBRVk1SczM4U1p6dVBvX201OHVIUENRX01FblJLSXpqUXlfLXJkLXZZaGR2TEx3dC1pZHhDN0g2d2w4bE9ldVZqVThJR0VmWXhiY01hVm9XWXpWanl5SUFYY2d5dW9qVXlaSEItWExTSjdablZqcWdSM2g3a2lEZzl0Tkt0SHNsZ1g2ZTJwUDdZaV9pUXNXbTFZMS1ldHR0Nkl1?oc=5",
+   "t": "2026-09-21T07:00:00.000Z"
   },
   {
    "cat": "phapluat",
@@ -3231,10 +3151,98 @@
   {
    "cat": "phapluat",
    "src": "quy định vận tải đường bộ",
-   "bao": "Cổng thông tin điện tử Tỉnh Nghệ An",
-   "title": "Những quy định mới của Luật Trật tự, ATGT đường bộ về thiết bị giám sát hành trình, thiết bị ghi nhận hình ảnh trên xe ô tô",
-   "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxQd2hwZEVQM1ZrSF9NdDI2UHFBMGdfaHdSN2UtYzNTc1hHNmFjdkNQREVicU9nUFlMQzVHYVFGdkd2MHNoTXZfMHVUeUpPTEpKNkFLM0UwU3ZudnlxdVlreW96cHYxLTFUbWNxV2trYTQtWjJHd2QyOGRhejZIRmRUbmZlSmxhQnBJQUwtbzdJamp2WTRGZHVPbHhTTm9xU0RNb1Zla0VDbUp3UjN0Sm1RTWNEaXdUUWFOdU9ld0lOVVFSUlM1dGxieUdDQmw0N0U5WjEtZGFORjIxVkhNWl9fQkx3TkZ4WVc5c0tvc29QbkNQYnNDNzJCTkQyOWV0VHNyVFFFUHVlLUZ4WXhNQ1duRFNDMA?oc=5",
-   "t": "2026-08-24T07:00:00.000Z"
+   "bao": "baochinhphu.vn",
+   "title": "Điều kiện cấp giấy phép vận tải đường bộ quốc tế cho chi nhánh",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOU3FxSkFWVV9vNmcyeEdSdVpHT1FiZkxZRjUzZUFfT3hKWjBpRF8wUTM0RGZMWkt3UVVtTlVWUm54bmlvSHMzd2pkZW91TVhVMXFNc0NoTWlEUmRFaEFldHZ2dkZEN1p0cTJ3aDh6bVBudDFCc1QwS3BxZ2lpUm95SkZva25tQjJzQVNkUmxDMTVXTjU5MGF5ekcyaGZPVUNqamlJd2xCdnpRdE05?oc=5",
+   "t": "2026-09-19T07:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định vận tải đường bộ",
+   "bao": "Công an tỉnh Sơn La",
+   "title": "Những quy định mới của Nghị định 238/2026/NĐ-CP liên quan đến hoạt động kinh doanh vận tải hành khách",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOUnJBSXpmbGZkSHo2d3ZteC10TUR0OEVOM1hJalhkNlN5OXF4NlI4ZkdCNEhBM3RQNVlGcThoMzZod0NmZ1ZvaDlCOUtKWnlXdVdzVWR1dWI1WVFWQi1yWWx0ZHNlay1SXzZ5V2xUdDJCN3pvRnRDUkllck5SdTZPbzZuU2kxTXBGcFZkMU50YmVVaFhlcGlmRVBYMUYtNjdlUThpT0t5Ti13ZnFRc1BYNWJJaUpMQzdJWEswUUZTMEdKYkRNNHZuaEpn?oc=5",
+   "t": "2026-08-22T07:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định vận tải đường bộ",
+   "bao": "Báo Thanh Hóa",
+   "title": "Triển khai quy định mới về hoạt động vận tải đường bộ",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZDZGUzJ1SzIzdDJKWlNyYm11SGk5b0xJNXcwTmVMX0txeEVUdTZkV3V6cTExX0dVVmZoaFA2UE1FaU9pR1BKWEtqN0p2V1otTkpqUnFiT0ExOHZtOWNHc0lXcnNNMzJNUV9KMWZIS0VRdVVWeldDTjltUktwcXB5WktTcXYyOGxZdTN2dVloQms?oc=5",
+   "t": "2026-08-04T07:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định vận tải đường bộ",
+   "bao": "LuatVietnam",
+   "title": "Xe vận tải nội bộ có phải lắp thiết bị giám sát hành trình và camera người lái xe không?",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNbGJsM1NuVDZHYjNNeURkZC04V19BUmo1VmFxSG8tYXE5WkJ0T1ZzWk5nYjRqNXREODdMU1RmUWppLWVxaE5GcnF6REhQRXNFdXJrMDJxZzYzc2FYYWV3Y3hHNWVzOGplbU55ZEVBbEZtSWtMaXlmNnRZYUNZYlR1NFhGaE9Pd3JSMzBzSjRsWkFiOTRXTFRCVzBzLXUtdmh4WlZKdWN2b2ZkVWdlYmUyVTZYU0VDUUJPUVhPaUZ0ZmxSeHFsSTlIb1hmT0I2cDJkWV9RX0FLMWhWR2xQV0hHX0dR?oc=5",
+   "t": "2026-10-22T07:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định vận tải đường bộ",
+   "bao": "dangcongsan.vn",
+   "title": "Lái xe kinh doanh vận tải “học để hành nghề”",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQYk9HYzRfcC1qUVl3WFBQTUdZdHdQZXY3Y2ktcVFuX29DUUhhaTNiZ1ZFb01QdlpIUUJsTVJPVmpvRkpFRHdfSlBwMzB5OHQ2U2JPOWMxY3pXbG9CemhvUUpnak80S01sTkN6elV4TlM0dUZHSDN0dnlZcFNXRVZYSVhHci02YlRfY0U0VDJ6c1IwTENBQWhIYjJtLXNvMmJV?oc=5",
+   "t": "2026-09-17T07:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định vận tải đường bộ",
+   "bao": "Cổng thông tin thành phố Đà Nẵng",
+   "title": "Triển khai tổng kiểm soát phương tiện kinh doanh vận tải",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOcUJfNUZpeVlSdlBDX2VUSG90THNoQnlwNTBFSXpvVE9xXzllbTA1Rno3cXE0RWV0VTd5WjFhN2llcTNqcWNJRzRhV3lJZ2NmRHlKRHVxSGQ2TTRvUWRmbUFxZlM3VmNIbk9xNkhOVHpQVWZMWjAySFlEamMwb1FlSUVEUWFUYlk?oc=5",
+   "t": "2026-10-31T20:58:19.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định vận tải đường bộ",
+   "bao": "Tạp chí Điện tử Luật sư Việt Nam",
+   "title": "Quy định mới về thiết bị giám sát trên phương tiện giao thông đường bộ",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOc2xiVkNyZFhQRzlBTHB2Qk1CeDZ2NVhMMmo3dEJqVUJqUVpVakZkcU4zMDh3RFhDNmpYTWVRZXBBSXk1SDJ2aGVicm50NGRwUDAxQktpc3lHMjJKX05SbGRUcE1ueGZVXzE3cHdvaGVOLTJfQ2RqWWtWcFJhTndHUExjNENBUzNzaENJZzVhTmYtRTh5VG10M1VaWU5YS3E0?oc=5",
+   "t": "2026-09-09T07:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định vận tải đường bộ",
+   "bao": "CÔNG AN THÀNH PHỐ CẦN THƠ",
+   "title": "Cảnh sát giao thông Cần Thơ đẩy mạnh tuyên truyền pháp luật, nâng cao ý thức chấp hành cho doanh nghiệp và tài xế kinh doanh vận tải",
+   "link": "https://news.google.com/rss/articles/CBMitwJBVV95cUxPX05FOEV5a1pobUkyTjZxQTdESFhPSmYwUkR3aFZJZHNlQVd1OUZ4bWVlaXdTUzdpams3clhmenJQLVRwd2tKdkhRY2k1Y1ROd0FhTXZpdlVGOTJ3U094Q1h6dmZnb29rTlJEaUdFSXk1V01ySi1Lei1uMEFTRFpCSHNtdDRfNUswZHF6Vmt3TklMX2UwZlh5YXJzTnhKV0ZVRFQ1Rk9kVWE0MmUxVmRxNjdnc09ub1RQalFXdHFLNnVlRFhRVENvcGVDQWU4TkdGVHczVlRjdzVWbHhfT1Zrd2RJNUk3S2ZWaFFBblQ5Mk1oVkhzU3lwcjliWVZPVkhaVkVHTnc4eGpxTFI5djJiLU5mTldTOXZMdDY0dTZRSk5FLUZvMUltQThFRnRmS0t1a2REU2pzaw?oc=5",
+   "t": "2026-10-09T07:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định vận tải đường bộ",
+   "bao": "Cổng thông tin điện tử tỉnh An Giang",
+   "title": "Từ năm 2027, tăng cường giám sát hành trình và hình ảnh trên phương tiện giao thông đường bộ",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQRUFMWnB5R0cxNndrdWJaV3NBZ09JdFM0UXRabWZ1c2FlMkxSY0NwMWM4bnA1MWdGMjdMV2ZxVVFQcDNKU2huMGhRbUVkVkg1TE5raGZaTFJDVnZfMUREUlVKQlRuRE5vVURxNVpvTlAxaXF0VjVrYmowR1JrNm8wM1pEUDJIZU1SMzhoNHBmUXpyMUVWN3IydXdIVjlFcmoyTlh1R3Q2ZlZMWDdkbFRZcEh1UHlwYjRXS0ZFUnhR?oc=5",
+   "t": "2026-09-24T07:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định vận tải đường bộ",
+   "bao": "xaydungchinhsach.chinhphu.vn",
+   "title": "Yêu cầu kỹ thuật với thiết bị giám sát hành trình phương tiện giao thông đường bộ",
+   "link": "https://news.google.com/rss/articles/CBMiywJBVV95cUxOQkkxMm5LOG92Z2lqRHd2T3dieXQtVVVuZzlPT05RMGxuczdvZDdUTlNrNGpTb0hHVi1SaE9ubTV4VmpqWUg5WWh5aTlaZFdvU0hiendpR0RRSFFEMnVfem1BeXZ2U1BJcWZKTmRwdlFCTFZycVpWWVQtdW1zbEVjckxUa1E0VTVyQUh5aGFJMFJtaS1jYmJoU1ZVeGZOVHpTLUMxQXBackI2dEhkMnBlRmtDYmpNTm5EQ0NGaHlBS3JGdWhYWml4MHNRYmt2cWJOekx4UnpMQjkxMzM4YkpQRlRQbzF2OHpSWE5iNHVjem9FbF9oSlRUMjRGYk16NjFRN3djT3dKTHpub21wRHU2UWZORjlSN1pCNnBiQVR1eEVpa3pLOERBRXZ1NXQ0c3phRk8yNmFlU25UU2N0WHdycURGUEU5Zk1VdEQ0?oc=5",
+   "t": "2026-08-19T07:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "quy định vận tải đường bộ",
+   "bao": "Cổng thông tin điện tử tỉnh Đắk Lắk",
+   "title": "Những thay đổi quan trọng khi tham gia giao thông người dân cần lưu ý từ ngày 15/8/2026",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQOUhad1Jyd1djMkdwdWtqQ3NFRWQ3RDdSWHVkSkI5Q3NYRzFseHRBQTgtYWFrVkdFRmRwS3drWl9faFVpUnBieFdiNmVvR3FjZnlwYUdKQXoxY3padkFWZHJzTExKNnJHZDdqbUotOTJMdXRfX3BDTVk2OFVYQkxUNnlwQjlDcE1VZVVRUUFKOTB0alczZXJsUzhmRlVqYmNmT183a0pNNTdtSkg1Z1VJX1U5MUdxR0d3dExxRnJ1SVBNdFcySnFJUHNZMFpFdk9j?oc=5",
+   "t": "2026-08-10T07:00:00.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "luật lao động bảo hiểm",
+   "bao": "xaydungchinhsach.chinhphu.vn",
+   "title": "Tiếp tục sắp xếp, tinh gọn tổ chức bộ máy; tập trung hoàn thiện Đề án cải cách chính sách tiền lương, BHXH",
+   "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPUV9Bc1NsaGc4c18xRkdrU2NSS1g2UmtHWGlHN0UybUh3Qlk2SG5KMkJoSTJvWDA0UXd6WkxHbWhHNnFMOGM3S192MU5BcGpyZzlCN0E3MXJxUFp4MFZFVi1MUFlaNDg3cmw4MHFCU3djd2ZaMlZkX3Z2aU5hSVRtRWxQc0wtWjMyaXlzVzdTS29tQm5PQUhnYnpmaXN1emxlbUZlTnJ3N2RvaVRnVmxoLUFmTTJSbV9qUlp3bmZxeG1yUllNNGVUM3NYV1N4TmZwQ2NJOFV1d25MWmxibUYyRzdWdEpnTXJUSW54cjEyR0kybXMtSVpZbHJFOUpvZlU0dEFYeQ?oc=5",
+   "t": "2026-12-17T17:49:30.000Z"
   },
   {
    "cat": "phapluat",
@@ -3251,14 +3259,6 @@
    "title": "Hợp đồng lao động điện tử mở ra phương thức quản trị lao động mới",
    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTGt4Z2RKYW8zSnR6NGYwT2lUdkRlTUNPOTRVbG5Sb2l0b0huRjllaGNweHZ5aDlLM092YkZvSFV3UmxoT1NZQTdoaWdPUjkzNkV6S2taUWZjN080b3JwSFozT1dyQU9QSHYtN3hVSEFaRlhyeGlsaktrRFBadVRTTHYyNjZ5TTBHbklMUVhremQ2ZlZac0cyZlFKWlVUaWg3QXRnbnlmRkRjTFR4WVE?oc=5",
    "t": "2026-12-17T14:07:28.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "luật lao động bảo hiểm",
-   "bao": "xaydungchinhsach.chinhphu.vn",
-   "title": "Tiếp tục sắp xếp, tinh gọn tổ chức bộ máy; tập trung hoàn thiện Đề án cải cách chính sách tiền lương, BHXH",
-   "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPUV9Bc1NsaGc4c18xRkdrU2NSS1g2UmtHWGlHN0UybUh3Qlk2SG5KMkJoSTJvWDA0UXd6WkxHbWhHNnFMOGM3S192MU5BcGpyZzlCN0E3MXJxUFp4MFZFVi1MUFlaNDg3cmw4MHFCU3djd2ZaMlZkX3Z2aU5hSVRtRWxQc0wtWjMyaXlzVzdTS29tQm5PQUhnYnpmaXN1emxlbUZlTnJ3N2RvaVRnVmxoLUFmTTJSbV9qUlp3bmZxeG1yUllNNGVUM3NYV1N4TmZwQ2NJOFV1d25MWmxibUYyRzdWdEpnTXJUSW54cjEyR0kybXMtSVpZbHJFOUpvZlU0dEFYeQ?oc=5",
-   "t": "2026-12-17T11:40:10.000Z"
   },
   {
    "cat": "phapluat",
@@ -3295,14 +3295,6 @@
   {
    "cat": "phapluat",
    "src": "luật lao động bảo hiểm",
-   "bao": "VnEconomy",
-   "title": "Loạt thay đổi \"sát sườn\" về lương hưu, bảo hiểm xã hội từ tháng 3/2027",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRGJfX0ctTWZhVVlLZGhUMEZnQ3ctUVNkNGZadFYyTEYtQTMwWmlnbGVfNFo4dFFUNy1oSE5UbWhTMzVJbG90c1ZyeWp1SG9pT3hqY0JrRXpZSU1xallIM1A0SkFEMzZWd0piZEk1TDU0ckNuYlRFWlIyQzlMVzVpYXpCWmlnb1dpdmE4OENNeC01dEk2QWc?oc=5",
-   "t": "2026-12-17T02:04:17.000Z"
-  },
-  {
-   "cat": "phapluat",
-   "src": "luật lao động bảo hiểm",
    "bao": "Thời báo Tài chính Việt Nam",
    "title": "Điều chỉnh nhiều quy định về quyền lợi đóng bảo hiểm xã hội và hưởng lương hưu",
    "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcHdqbVIwWGZVN19LMmRsNGJMb3FHdzdxaXhyWXZxUmZabDNlT2RGVFNNNnNCZVdfNGZWREowQXFHemhZcjFxWGdXbWtmdVl1UGhHcEotZzRxeXRvWVlHVGlYenF1MF9hTmRoWEFyTzd4MnRmZ3VfdGwyaG9ZdHF5N0l5ck9mSUhVNGQ2YjVXNU04QmR3U2NHMjdCdUx0QmE4WEt1UTd4eTE5UU84SUR3czZqS3NWYUJVZFNsSWtPVXhLQQ?oc=5",
@@ -3311,18 +3303,18 @@
   {
    "cat": "phapluat",
    "src": "luật lao động bảo hiểm",
-   "bao": "Laodong.vn",
-   "title": "Phối hợp liên ngành, thu hồi 12,8 tỉ đồng nợ bảo hiểm xã hội cho người lao động",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTUFsdkZaOXRtdHhCbThIeE95MFBRQmV6WTAtTzdOZlk1NmtWUWlwVTM5V2FlQ212ZFJXYllINWNXbTh3UnlqVVNaUS1HdDI3VWhrVU9LTkdJR0FwNUZwQm9zUHNoUEZKMzZUZG03Zk5DdUVXSmRQS1RCY3BkT2lkX09xSFJqSWtOaWRod205NHZUZnB2QW15UmF2aGZldDR1YVpqUzk3ekhYY1Y4UHlURUVCUlBTOGNYSkE?oc=5",
-   "t": "2026-12-16T11:23:08.000Z"
+   "bao": "VnEconomy",
+   "title": "Loạt thay đổi \"sát sườn\" về lương hưu, bảo hiểm xã hội từ tháng 3/2027",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRGJfX0ctTWZhVVlLZGhUMEZnQ3ctUVNkNGZadFYyTEYtQTMwWmlnbGVfNFo4dFFUNy1oSE5UbWhTMzVJbG90c1ZyeWp1SG9pT3hqY0JrRXpZSU1xallIM1A0SkFEMzZWd0piZEk1TDU0ckNuYlRFWlIyQzlMVzVpYXpCWmlnb1dpdmE4OENNeC01dEk2QWc?oc=5",
+   "t": "2026-12-17T02:04:17.000Z"
   },
   {
    "cat": "phapluat",
    "src": "luật lao động bảo hiểm",
-   "bao": "CafeF",
-   "title": "Tất cả người dân sắp có lương hưu chú ý quy định nghỉ trước tuổi đã áp dụng",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQbDJsY3B3bTI3UTNWcGJQSFdzQTlfWDAtejQyY1hlVmF6OHkyRHU1M0VWRW1uQ0FpUjhra2NxdmVtejB4WklFcElISl9tNkZNWmw1SkZpWDhyRUhGc0tGUkdfekZDUktfT3NnVFNjbzZFUDdueTF6Q29oWGxaTXFBTDk4a1JUMEJDTjd6aWZSSThhVklocks4Z3FrRmpKSl9vczYzN01YcFRKZ1I5NE91WnRXdEluUQ?oc=5",
-   "t": "2026-12-17T06:00:00.000Z"
+   "bao": "Laodong.vn",
+   "title": "Phối hợp liên ngành, thu hồi 12,8 tỉ đồng nợ bảo hiểm xã hội cho người lao động",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTUFsdkZaOXRtdHhCbThIeE95MFBRQmV6WTAtTzdOZlk1NmtWUWlwVTM5V2FlQ212ZFJXYllINWNXbTh3UnlqVVNaUS1HdDI3VWhrVU9LTkdJR0FwNUZwQm9zUHNoUEZKMzZUZG03Zk5DdUVXSmRQS1RCY3BkT2lkX09xSFJqSWtOaWRod205NHZUZnB2QW15UmF2aGZldDR1YVpqUzk3ekhYY1Y4UHlURUVCUlBTOGNYSkE?oc=5",
+   "t": "2026-12-16T11:23:08.000Z"
   },
   {
    "cat": "phapluat",
@@ -3376,6 +3368,14 @@
    "cat": "phapluat",
    "src": "luật lao động bảo hiểm",
    "bao": "Tạp chí Kinh tế - Tài chính Online",
+   "title": "Mở rộng diện bao phủ bảo hiểm xã hội trong khu vực kinh tế tập thể",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONmdCMjN1NEt5cEplSWY2ajlzRmkxbjlGWm5Nb2xpRGF0MURLRVlIYzJ3dWkyUXhCZmxjc21jdEVwYkJkVU9FMXV1UzVzYW5WWlVhZnR2eXlwNFFBYTFFcUI1LXI5MDBQSjlQQWg0WC14RlU0RTNjZTM5RVluNm9lV0NjM3NiX2FVNzAzTlVlS0VuZ010M1NzaFZXTmVUdGl0M0poT1l0MkRmWWo2VTNIR05lX1p2T3VN?oc=5",
+   "t": "2026-12-15T08:22:56.000Z"
+  },
+  {
+   "cat": "phapluat",
+   "src": "luật lao động bảo hiểm",
+   "bao": "Tạp chí Kinh tế - Tài chính Online",
    "title": "Hợp đồng lao động điện tử: Đổi mới quản trị doanh nghiệp, bảo đảm quyền lợi người lao động",
    "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPaTU2a2dEUG9ZYzJhQVpPNnVPdldfOWE1X0NEX19yZW4yTldvRGNkNEFyVGlwSm9mWFc2emVMd1Q4cm1iNlNqdFVuZ3ZzM0dldFVrRjgyMjlLVGxpcWhlSWQtaEd6ZUVBYnJ0MUpRVF9mRVJtTVMxWXp6V0hJQmM4YklRYlFxcXIzNkdBNk1teHZieGx1N0F0MVlyM2llZU5CbURabXVVcFV2cjdUNG9nMjNFM0JOR0t3S21qVTlfWFRDcUtGTzM2bDMwSzU?oc=5",
    "t": "2026-12-17T08:10:48.000Z"
@@ -3384,9 +3384,9 @@
    "cat": "phapluat",
    "src": "luật lao động bảo hiểm",
    "bao": "Tạp chí Kinh tế - Tài chính Online",
-   "title": "Mở rộng diện bao phủ bảo hiểm xã hội trong khu vực kinh tế tập thể",
-   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONmdCMjN1NEt5cEplSWY2ajlzRmkxbjlGWm5Nb2xpRGF0MURLRVlIYzJ3dWkyUXhCZmxjc21jdEVwYkJkVU9FMXV1UzVzYW5WWlVhZnR2eXlwNFFBYTFFcUI1LXI5MDBQSjlQQWg0WC14RlU0RTNjZTM5RVluNm9lV0NjM3NiX2FVNzAzTlVlS0VuZ010M1NzaFZXTmVUdGl0M0poT1l0MkRmWWo2VTNIR05lX1p2T3VN?oc=5",
-   "t": "2026-12-15T08:22:56.000Z"
+   "title": "Nhiều quy định mới có lợi cho người hưởng lương hưu từ ngày 1/3/2027",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOR3c1TVZ1VXBleHlGRlFQekVwUmNDWVRDd2RIelM5bmhYRElGcmdoZW5YTHBtTnd6b0xPWUxtZlh0UjFpMTg4R0xuSmo4TXNRMHF0dndsSDZzSVZqQ1ktR1YyOTk2Y21NbXBjZTQ1MWJBa1dhV0dKQUFPYnpKTWRJM1lTY3RwZUh4NTNfSi1kUkFxQ0gxNmgyRFVHV3dWS2dvVzhvd04zcnY4SmFXTE9VNGI1RmotejlCN01F?oc=5",
+   "t": "2026-12-15T03:33:37.000Z"
   },
   {
    "cat": "phapluat",
@@ -3431,15 +3431,15 @@
   {
    "cat": "phapluat",
    "src": "luật lao động bảo hiểm",
-   "bao": "Tạp chí Kinh tế - Tài chính Online",
-   "title": "Giao kết Hợp đồng lao động điện tử: Nâng cao hiệu quả quản trị, bảo đảm quyền lợi người lao động",
-   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxON0dtWTBad3VPS1NpU0RvT1RfNWNycDRfQS1vN3d0dnpKLW1TeGRzLV9YYmF3TGMxaTlfUHl4NGFmQ2EyZU1FaVBVUXc1NnZvcEpHSFFQS0I1VUY3NW8wQWlFeTV0WXhINjllYXJoWDBCc1VwWk1LdERqbW1oSEVTMmZLYUptSEMyYUlTaXRaVERHZWNBa3RPc2lMdy1pb1ZQMW01d3VuNXFxakVpalNrdnc1eTMzeXBwR0V3c0Rldkx1bXNpNUNtczF6M0dGd2JqY3JpX21qQXE3WExPMGc?oc=5",
-   "t": "2026-12-16T09:29:16.000Z"
+   "bao": "thitruongtaichinhtiente.vn",
+   "title": "10 điểm mới nổi bật của Luật BHXH sửa đổi, bổ sung 2026",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPXzhUY0tSR2F1QTdEX2FVNW5jc1JWSzBVQnpIbkl4QUpJWkhubFJ0UW55SzYyQm85Q0U0UVcxQ09NSjBFblJXU05qLXpRMjVwcFp1bnlWMzNORG1JSnA0UTc3VTJTbGxqQ0VIRGtweElzelJFcEFPVXpPUnc2SkZaQm44dENHeUZwN2VxZUdkM1FmQ1ZHcjN1SEp2MWRGM2tsWUE?oc=5",
+   "t": "2026-12-16T07:05:01.000Z"
   }
  ],
  "status": {
   "Tin: Google Trends VN": "ok",
-  "Tin: VnExpress Kinh doanh": "lỗi: This operation was aborted",
+  "Tin: VnExpress Kinh doanh": "ok",
   "Tin: VnExpress Bất động sản": "ok",
   "Tin: Tuổi Trẻ Kinh doanh": "ok",
   "Tin: VnExpress Số hóa": "ok",
@@ -3449,7 +3449,7 @@
   "Tin: vận tải container": "ok",
   "Tin: cảng Hải Phòng": "ok",
   "Tin: giá xăng dầu": "ok",
-  "Tin: logistics Việt Nam": "ok",
+  "Tin: logistics Việt Nam": "lỗi: HTTP 429",
   "Tin: cước vận tải biển": "ok",
   "Tin: phí BOT cao tốc": "ok",
   "Tin: văn bản mới có hiệu lực": "ok",

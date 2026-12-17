@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-17T17:20:24.646Z",
+ "updated": "2026-12-17T19:45:59.574Z",
  "status": {
-  "VnExpress · moi": "lỗi: This operation was aborted",
+  "VnExpress · moi": "ok · 25",
   "VnExpress · thoisu": "ok · 25",
   "VnExpress · kinhte": "ok · 25",
   "VnExpress · thegioi": "ok · 25",
@@ -9,7 +9,7 @@
   "VnExpress · congnghe": "ok · 25",
   "VnExpress · oto": "ok · 25",
   "VnExpress · suckhoe": "ok · 25",
-  "VnExpress · thethao": "ok · 25",
+  "VnExpress · thethao": "lỗi: HTTP 429",
   "Đọc Nhanh · moi": "ok · 22",
   "Tuổi Trẻ · moi": "ok · 25",
   "Tuổi Trẻ · kinhte": "ok · 25",
@@ -337,6 +337,33 @@
    "cm": "kinhte"
   },
   {
+   "title": "Nước tiểu chuyển hồng rồi tự hết, vì sao không nên chủ quan?",
+   "link": "https://vnexpress.net/nuoc-tieu-chuyen-hong-roi-tu-het-vi-sao-khong-nen-chu-quan-5156281.html",
+   "sapo": "Nhiều người tưởng nước tiểu đỏ rồi tự trong lại chỉ do \"nóng trong người\", song tiểu máu không đau buốt lại là cảnh báo đường tiết niệu cần khám sớm.",
+   "img": "https://vcdn1-suckhoe.vnecdn.net/2026/12/15/233a7577-1797305526-4102-1797305580.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=mAzBrrMf9IhhqcKp49pKcw",
+   "t": "2026-12-17T18:02:00.000Z",
+   "bao": "VnExpress",
+   "cm": "suckhoe"
+  },
+  {
+   "title": "Uy lực bộ ba thiết giáp do Việt Nam chế tạo",
+   "link": "https://vnexpress.net/uy-luc-bo-ba-thiet-giap-do-viet-nam-che-tao-5156474.html",
+   "sapo": "Lần đầu cùng xuất hiện tại Triển lãm Quốc phòng quốc tế 2026, XCB-01 nổi bật với hỏa lực đa dạng, XTC-02 có khả năng cơ động cao, còn XTC-03 tích hợp hệ thống vũ khí tự động hiện đại.",
+   "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/15/HUY-7679-copy-1797326691.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=MlQlu8V2H-doxSsFNjGrPg",
+   "t": "2026-12-17T18:00:00.000Z",
+   "bao": "VnExpress",
+   "cm": "thoisu"
+  },
+  {
+   "title": "Truyền thông quốc tế ấn tượng với pháo nhiệt áp Việt Nam tự sản xuất",
+   "link": "https://vnexpress.net/truyen-thong-quoc-te-an-tuong-voi-phao-nhiet-ap-viet-nam-tu-san-xuat-5157319.html",
+   "sapo": "Pháo nhiệt áp PNA-2 do Việt Nam sản xuất gây chú ý với truyền thông nước ngoài, được so sánh với mẫu TOS-2 hiện đại của Nga.",
+   "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/huy8250-1797518504-9489-1797519617.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=xrSx_asLOoZa2VmsOlrR_w",
+   "t": "2026-12-17T18:00:00.000Z",
+   "bao": "VnExpress",
+   "cm": "thegioi"
+  },
+  {
    "title": "VNPAY được vinh danh với giải pháp thanh toán giúp hộ kinh doanh tiết kiệm chi phí",
    "link": "https://tuoitre.vn/vnpay-duoc-vinh-danh-voi-giai-phap-thanh-toan-giup-ho-kinh-doanh-tiet-kiem-chi-phi-100261217182854606.htm",
    "sapo": "Từ biến điện thoại thông minh thành máy POS đến tích hợp tính năng bán hàng và thanh toán trên cùng một thiết bị, giải pháp VNPAY-POS vừa được vinh danh trong top 10 Sản phẩm - Dịch vụ Kiến tạo tăng trưởng tại chương trình Tin dùng 2026.",
@@ -391,6 +418,15 @@
    "cm": "thoisu"
   },
   {
+   "title": "Bộ trưởng Thương mại Mỹ kêu gọi không truy tố Jensen Huang",
+   "link": "https://vnexpress.net/bo-truong-thuong-mai-my-keu-goi-khong-truy-to-jensen-huang-5157401.html",
+   "sapo": "Bộ trưởng Thương mại Mỹ cho rằng không nên truy tố Jensen Huang, khẳng định CEO Nvidia không gây nguy hại cho an ninh quốc gia Mỹ.",
+   "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/55631871781372696202a-17975231-9316-4891-1797523424.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=3JBlaVkmcjrxKiNIvB0E0g",
+   "t": "2026-12-17T17:09:46.000Z",
+   "bao": "VnExpress",
+   "cm": "thegioi"
+  },
+  {
    "title": "Đi làm muộn, công ty có quyền trừ tiền chuyên cần?",
    "link": "https://vnexpress.net/di-lam-muon-cong-ty-co-quyen-tru-tien-chuyen-can-5157127.html",
    "sapo": "Mỗi tháng, ngoài mức lương 6 triệu đồng làm căn cứ đóng bảo hiểm xã hội, tôi được hưởng 4 triệu đồng phụ cấp chuyên cần nhưng chỉ cần đi làm muộn cũng có thể bị trừ khoản tiền này.",
@@ -398,15 +434,6 @@
    "t": "2026-12-17T17:00:00.000Z",
    "bao": "VnExpress",
    "cm": "phapluat"
-  },
-  {
-   "title": "Gattuso đã làm gì để cùng Lazio đảo lộn trật tự Serie A?",
-   "link": "https://vnexpress.net/gattuso-da-lam-gi-de-cung-lazio-dao-lon-trat-tu-serie-a-5157393.html",
-   "sapo": "8 tháng sau thất bại cùng Italy ở vòng loại World Cup 2026, HLV Gennaro Gattuso đưa Lazio từ kẻ bên lề lên đỉnh bảng, trở thành đội duy nhất bất bại ở 5 giải VĐQG hàng đầu châu Âu, và mơ vô địch Serie A sau 27 năm.",
-   "img": "https://vcdn1-thethao.vnecdn.net/2026/12/17/afp-d9n26we-v1-highres-fblitas-6162-4568-1797520523.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=SVWAWBV9GoZcqFkpR1Kaog",
-   "t": "2026-12-17T17:00:00.000Z",
-   "bao": "VnExpress",
-   "cm": "thethao"
   },
   {
    "title": "Khánh Hòa đề xuất thu phí sử dụng vỉa hè kinh doanh 20.000 - 25.000 đồng/m²/tháng",
@@ -443,6 +470,15 @@
    "t": "2026-12-17T17:00:00.000Z",
    "bao": "Thanh Niên",
    "cm": "thoisu"
+  },
+  {
+   "title": "Gattuso đã làm gì để cùng Lazio đảo lộn trật tự Serie A?",
+   "link": "https://vnexpress.net/gattuso-da-lam-gi-de-cung-lazio-dao-lon-trat-tu-serie-a-5157393.html",
+   "sapo": "8 tháng sau thất bại cùng Italy ở vòng loại World Cup 2026, HLV Gennaro Gattuso đưa Lazio từ kẻ bên lề lên đỉnh bảng, trở thành đội duy nhất bất bại ở 5 giải VĐQG hàng đầu châu Âu, và mơ vô địch Serie A sau 27 năm.",
+   "img": "https://vcdn1-thethao.vnecdn.net/2026/12/17/afp-d9n26we-v1-highres-fblitas-6162-4568-1797520523.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=SVWAWBV9GoZcqFkpR1Kaog",
+   "t": "2026-12-17T17:00:00.000Z",
+   "bao": "VnExpress",
+   "cm": "thethao"
   },
   {
    "title": "Hiện trạng đường biển nối Đà Nẵng - Hội An, nơi có dự án đề xuất mở rộng gần 2.900 tỉ đồng",
@@ -2616,7 +2652,7 @@
    "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/chip-nvidia-bi-danh-cap-jpg-17-2297-6512-1797480387.webp?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=8E4lSfigf8clTynS7wOGGw",
    "t": "2026-12-17T04:26:27.000Z",
    "bao": "VnExpress",
-   "cm": "thegioi"
+   "cm": "thoisu"
   },
   {
    "title": "Ẩm thực Việt tụt hạng",
@@ -2649,10 +2685,19 @@
    "title": "Dybala: 'Thời kỳ thong thả chơi bóng đã qua'",
    "link": "https://vnexpress.net/dybala-thoi-ky-thong-tha-choi-bong-da-qua-5156910.html",
    "sapo": "Là mẫu cầu thủ hào hoa, Paulo Dybala trải lòng trên ấn bản tháng 12 của tạp chí Pháp France Football về tính thẩm mỹ, cảm giác bóng, bản năng và cảm xúc, giữa dòng chảy bóng đá hiện đại.",
-   "img": "https://vcdn1-thethao.vnecdn.net/2026/12/17/0x0-1797481651-7531-1797482184.webp?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=7DLzZoeYEdDCffLyQVmdYA",
+   "img": "https://vcdn1-thethao.vnecdn.net/2026/12/17/853b12a12d2f4e9eae07d52a488447-9277-9770-1797481416.png?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=x7x9t3S_0llQQejaMvRVbw",
    "t": "2026-12-17T04:23:36.000Z",
    "bao": "VnExpress",
-   "cm": "thethao"
+   "cm": "thoisu"
+  },
+  {
+   "title": "Hòa Minzy và dàn sao dự lễ ăn hỏi của cầu thủ Văn Toàn",
+   "link": "https://vnexpress.net/hoa-minzy-va-dan-sao-du-le-an-hoi-cua-cau-thu-van-toan-5157116.html",
+   "sapo": "Ca sĩ Hòa Minzy, diễn viên Hải Nam cùng bạn bè khuấy động lễ ăn hỏi của tiền đạo Nguyễn Văn Toàn, sáng 17/12.",
+   "img": "https://vcdn1-giaitri.vnecdn.net/2026/12/17/HoaMinzy1-1797480429-3348-1797480546.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=7vnlof-XTygJEQoW7sKD7g",
+   "t": "2026-12-17T04:23:08.000Z",
+   "bao": "VnExpress",
+   "cm": "giaitri"
   },
   {
    "title": "Hòa Minzy và bạn bè dự lễ ăn hỏi của cầu thủ Văn Toàn",
@@ -2670,7 +2715,7 @@
    "img": "https://vcdn1-suckhoe.vnecdn.net/2026/12/17/1-1797476000-2564-1797476243.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=RU__cuEGf1gor1yY7ErZ2A",
    "t": "2026-12-17T04:16:34.000Z",
    "bao": "VnExpress",
-   "cm": "suckhoe"
+   "cm": "giaitri"
   },
   {
    "title": "Mắt 10/10 mới thấy tất cả con khỉ trong ảnh",
@@ -2697,7 +2742,7 @@
    "img": "https://vcdn1-kinhdoanh.vnecdn.net/2026/12/17/t2ezx43ggzndjekeajdd26fqwi-179-5076-8430-1797475152.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=jb7jLsAMQ-meBVmR9Ecarw",
    "t": "2026-12-17T04:07:33.000Z",
    "bao": "VnExpress",
-   "cm": "kinhte"
+   "cm": "thoisu"
   },
   {
    "title": "Học sinh, giáo viên TP HCM nghỉ Tết Đinh Mùi 10 ngày",
@@ -2715,16 +2760,7 @@
    "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/FaradayFuture1-1797473275-7840-1797473328.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=6ilEIw3n5rcKnchsvSudcQ",
    "t": "2026-12-17T04:05:33.000Z",
    "bao": "VnExpress",
-   "cm": "oto"
-  },
-  {
-   "title": "Boeing 777X - tàu bay tự gập cánh khiến Sun PhuQuoc Aiways chi đậm",
-   "link": "https://vnexpress.net/boeing-777x-tau-bay-tu-gap-canh-khien-sun-phuquoc-aiways-chi-dam-5157061.html",
-   "sapo": "Từ thiết kế cánh gập, động cơ GE9X lập kỷ lục về lực đẩy đến không gian khoang hạng Nhất, Boeing 777X đang là dòng tàu bay thân rộng hai động cơ tầm xa tiên tiến nhất của Boeing.",
-   "img": "https://vcdn1-kinhdoanh.vnecdn.net/2026/12/17/boeingx-spa-1797474590-3359-1797474719.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=yRJtS--_UwMbFmGPOR3_pw",
-   "t": "2026-12-17T04:00:00.000Z",
-   "bao": "VnExpress",
-   "cm": "kinhte"
+   "cm": "thoisu"
   },
   {
    "title": "Đau nhức khớp nên chườm ấm hay lạnh?",
@@ -2733,7 +2769,16 @@
    "img": "https://vcdn1-suckhoe.vnecdn.net/2026/12/17/gemini-generated-image-ef27b97-1946-9655-1797472691.png?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=F1fcYX-BKhkZQvkn4QW6VQ",
    "t": "2026-12-17T04:00:00.000Z",
    "bao": "VnExpress",
-   "cm": "suckhoe"
+   "cm": "thoisu"
+  },
+  {
+   "title": "Boeing 777X - tàu bay tự gập cánh khiến Sun PhuQuoc Aiways chi đậm",
+   "link": "https://vnexpress.net/boeing-777x-tau-bay-tu-gap-canh-khien-sun-phuquoc-aiways-chi-dam-5157061.html",
+   "sapo": "Từ thiết kế cánh gập, động cơ GE9X lập kỷ lục về lực đẩy đến không gian khoang hạng Nhất, Boeing 777X đang là dòng tàu bay thân rộng hai động cơ tầm xa tiên tiến nhất của Boeing.",
+   "img": "https://vcdn1-kinhdoanh.vnecdn.net/2026/12/17/boeingx-spa-1797474590-3359-1797474719.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=yRJtS--_UwMbFmGPOR3_pw",
+   "t": "2026-12-17T04:00:00.000Z",
+   "bao": "VnExpress",
+   "cm": "thoisu"
   },
   {
    "title": "30 phút hai lần can thiệp cứu người đột quỵ",
@@ -2778,7 +2823,7 @@
    "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/16/dsc00695-jpg-1797434204-8452-1797434279.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=I8237HrvsBG7aR_qeurz7Q",
    "t": "2026-12-17T03:37:24.000Z",
    "bao": "VnExpress",
-   "cm": "congnghe"
+   "cm": "thoisu"
   },
   {
    "title": "Bắn thuốc mê bắt khỉ tấn công 4 người ở Lâm Đồng",
@@ -2796,7 +2841,7 @@
    "img": "https://vcdn1-thethao.vnecdn.net/2026/12/17/wm1-1797475136070c1707f43fd9e634bdc6d8bf723b21-1797476652.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=4E0FKuqIULQ76OO8j2bWlg",
    "t": "2026-12-17T03:33:03.000Z",
    "bao": "VnExpress",
-   "cm": "thethao"
+   "cm": "thoisu"
   },
   {
    "title": "Báo Mỹ: New York điều tra Nvidia về những vụ ngoại tình của Jensen Huang",
@@ -2805,7 +2850,16 @@
    "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/huang-1797478370-6794-1797478373.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=MWaV9_yJWbT4tIk5eF5Pzw",
    "t": "2026-12-17T03:30:37.000Z",
    "bao": "VnExpress",
-   "cm": "thegioi"
+   "cm": "thoisu"
+  },
+  {
+   "title": "Dịch vụ DCar limousine hướng đến khách du lịch hạng sang",
+   "link": "https://vnexpress.net/dich-vu-dcar-limousine-huong-den-khach-du-lich-hang-sang-5152155.html",
+   "sapo": "DCar Limousine phát triển nhiều dòng xe với cấu hình riêng, đáp ứng nhu cầu di chuyển đa dạng, từ nghỉ dưỡng cao cấp đến công tác, làm việc của doanh nhân và chuyên gia.",
+   "img": "https://vcdn1-dulich.vnecdn.net/2026/12/17/anh-vnex-1797478038-2367-1797478120.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=Ol6XUi2-2t1eO1PpZ0DaOw",
+   "t": "2026-12-17T03:30:00.000Z",
+   "bao": "VnExpress",
+   "cm": "thoisu"
   },
   {
    "title": "Thượng viện Mỹ thông qua dự luật cấm ôtô Trung Quốc",
@@ -2814,7 +2868,7 @@
    "img": "https://vcdn1-kinhdoanh.vnecdn.net/2026/12/17/Screenshot20261217093831-17974-6294-3782-1797475279.png?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=IcRpItbaELBzAUW0HWUnHg",
    "t": "2026-12-17T03:24:18.000Z",
    "bao": "VnExpress",
-   "cm": "kinhte"
+   "cm": "oto"
   },
   {
    "title": "Hyundai Santa Fe 2027: Hệ thống hybrid mới, công nghệ an toàn mới",
@@ -2823,7 +2877,7 @@
    "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/16/santafe20271-1797436300-7546-1797436793.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=g_Ao9G8pcsKy7XukAnyQdA",
    "t": "2026-12-17T03:24:09.000Z",
    "bao": "VnExpress",
-   "cm": "oto"
+   "cm": "congnghe"
   },
   {
    "title": "Lừa bán đất 8 tỷ đồng từ cuốn sổ đỏ nhặt trên ôtô",
@@ -2832,7 +2886,7 @@
    "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/d1-1797475870-2678-1797475888.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=JisPJY6XPdgc9Wvzqf69tQ",
    "t": "2026-12-17T03:22:32.000Z",
    "bao": "VnExpress",
-   "cm": "phapluat"
+   "cm": "oto"
   },
   {
    "title": "Dự án tên lửa xuyên lục địa Mỹ tiếp tục đội giá, chạm mốc 185 tỷ USD",
@@ -2841,7 +2895,16 @@
    "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/Sentinel-1797475955-6377-1797476249.png?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=BN0_TDW8FQiiRaLaBF5xbg",
    "t": "2026-12-17T03:21:08.000Z",
    "bao": "VnExpress",
-   "cm": "thegioi"
+   "cm": "thoisu"
+  },
+  {
+   "title": "Vedan Việt Nam vào Top 30 doanh nghiệp xuất sắc năm 2026",
+   "link": "https://vnexpress.net/vedan-viet-nam-vao-top-30-doanh-nghiep-xuat-sac-nam-2026-5157094.html",
+   "sapo": "Công ty CPHH Vedan Việt Nam vừa nhận vinh danh \"Top 30 doanh nghiệp công nghiệp, thương mại, dịch vụ Việt Nam xuất sắc năm 2026\", do Bộ Công Thương trao tặng.",
+   "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/ba-ha-thi-hoa-binh-pho-giam-do-6084-5984-1797476896.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=xq5Pf7J3c88eEQZg85ugfw",
+   "t": "2026-12-17T03:20:00.000Z",
+   "bao": "VnExpress",
+   "cm": "thoisu"
   },
   {
    "title": "Honda ra mắt Rebel 1100 bản mới, giá gần 420 triệu đồng",
@@ -2850,7 +2913,7 @@
    "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/17/hondarebel110020271-1797475366-1639-1797475408.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=0sLem_jcoQoD0wu1pfozDQ",
    "t": "2026-12-17T03:18:03.000Z",
    "bao": "VnExpress",
-   "cm": "oto"
+   "cm": "thoisu"
   },
   {
    "title": "Thanh tra Chính phủ tiếp nhận 21 sĩ quan công an biệt phái trong năm 2026",
@@ -3213,15 +3276,6 @@
    "cm": "thoisu"
   },
   {
-   "title": "Lý do Brazil không tán thành tuyên bố G20",
-   "link": "https://vnexpress.net/ly-do-brazil-khong-tan-thanh-tuyen-bo-g20-5156814.html",
-   "sapo": "Bất đồng về mục tiêu khí hậu và việc đại diện Nam Phi vắng mặt ở hội nghị khiến Brazil không ủng hộ tuyên bố G20 do Mỹ công bố.",
-   "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/16/afp-v1-highres-theushoststheg2-8214-8129-1797414494.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=Ew5G4vxFfU-2qutRpaXoEA",
-   "t": "2026-12-16T22:00:00.000Z",
-   "bao": "VnExpress",
-   "cm": "thegioi"
-  },
-  {
    "title": "Sức mua ôtô sụt giảm cận Tết",
    "link": "https://vnexpress.net/suc-mua-oto-sut-giam-can-tet-5156830.html",
    "sapo": "Tháng 11, toàn ngành bán ra 49.873 xe, giảm 25% so với tháng liền kề, giảm 27% so với cùng kỳ 2025.",
@@ -3238,6 +3292,15 @@
    "t": "2026-12-16T22:00:00.000Z",
    "bao": "VnExpress",
    "cm": "suckhoe"
+  },
+  {
+   "title": "Lý do Brazil không tán thành tuyên bố G20",
+   "link": "https://vnexpress.net/ly-do-brazil-khong-tan-thanh-tuyen-bo-g20-5156814.html",
+   "sapo": "Bất đồng về mục tiêu khí hậu và việc đại diện Nam Phi vắng mặt ở hội nghị khiến Brazil không ủng hộ tuyên bố G20 do Mỹ công bố.",
+   "img": "https://vcdn1-vnexpress.vnecdn.net/2026/12/16/afp-v1-highres-theushoststheg2-8214-8129-1797414494.jpg?w=1200&amp;h=0&amp;q=100&amp;dpr=1&amp;fit=crop&amp;s=Ew5G4vxFfU-2qutRpaXoEA",
+   "t": "2026-12-16T22:00:00.000Z",
+   "bao": "VnExpress",
+   "cm": "thegioi"
   },
   {
    "title": "PSG lần thứ hai liên tiếp vô địch Liên lục địa",
