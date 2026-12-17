@@ -389,7 +389,6 @@ function showGate(on) { $('gate').hidden = !on; document.body.style.overflow = o
 function initGate() {
   $('g-t-in').onclick = () => gateMode('in'); $('g-t-up').onclick = () => gateMode('up');
   $('g-forgot').onclick = () => gateMode(gMode === 'in' ? 'forgot' : 'in');
-  $('g-skip').onclick = () => { try { localStorage.setItem(skipKey, '1'); } catch {} showGate(false); };
   $('g-eye').onclick = () => { const p = $('g-pw'), sh = p.type === 'password'; p.type = sh ? 'text' : 'password'; $('g-eye').textContent = sh ? 'Ẩn' : 'Hiện'; };
   $('g-f').onsubmit = async e => {
     e.preventDefault();
@@ -854,8 +853,8 @@ function renderTicker() {
 route(); fixHeader();
 initGate(); renderAuth(); loadPlots(); loadItems(); loadDocs();
 if (sb) {
-  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); loadDocs(); sessionReady = true; tryInitOv(); if (!user && !skipped()) showGate(true); });
-  sb.auth.onAuthStateChange((_e, s) => { if (_e === 'PASSWORD_RECOVERY') { gateMode('reset'); showGate(true); } const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); loadDocs(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
+  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); loadDocs(); sessionReady = true; tryInitOv(); if (!user) showGate(true); });
+  sb.auth.onAuthStateChange((_e, s) => { if (_e === 'PASSWORD_RECOVERY') { gateMode('reset'); showGate(true); } if (_e === 'SIGNED_OUT') { gateMode('in'); showGate(true); } const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); loadDocs(); if (u && dataReady) { ovStarted = false; tryInitOv(); } } });
 }
 loadData().then(d => {
   if (!d) { $('upd').textContent = 'Chưa có dữ liệu: bộ cập nhật trên GitHub chưa chạy lần nào.'; return; }
