@@ -1,11 +1,291 @@
 [
  {
+  "d": "2026-11-07",
+  "barBuy": 138,
+  "barSell": 141,
+  "ringSjcBuy": 136.5,
+  "ringSjcSell": 140.5
+ },
+ {
+  "d": "2026-11-08",
+  "barBuy": 138,
+  "barSell": 141,
+  "ringSjcBuy": 136.5,
+  "ringSjcSell": 140.5
+ },
+ {
+  "d": "2026-11-09",
+  "barBuy": 138.2,
+  "barSell": 141.2,
+  "ringSjcBuy": 136.8,
+  "ringSjcSell": 140.8
+ },
+ {
+  "d": "2026-11-10",
+  "barBuy": 138.2,
+  "barSell": 141.2,
+  "ringSjcBuy": 136.8,
+  "ringSjcSell": 140.8
+ },
+ {
+  "d": "2026-11-11",
+  "barBuy": 138.2,
+  "barSell": 141.2,
+  "ringSjcBuy": 136.8,
+  "ringSjcSell": 140.8
+ },
+ {
+  "d": "2026-11-12",
+  "barBuy": 136,
+  "barSell": null,
+  "ringSjcBuy": 134.8,
+  "ringSjcSell": null
+ },
+ {
+  "d": "2026-11-13",
+  "barBuy": 135,
+  "barSell": null,
+  "ringSjcBuy": 133.8,
+  "ringSjcSell": null
+ },
+ {
+  "d": "2026-11-14",
+  "barBuy": 134.5,
+  "barSell": 137.5,
+  "ringSjcBuy": 133.3,
+  "ringSjcSell": 137.3
+ },
+ {
+  "d": "2026-11-15",
+  "barBuy": 134.5,
+  "barSell": 137.5,
+  "ringSjcBuy": 133.3,
+  "ringSjcSell": 137.3
+ },
+ {
+  "d": "2026-11-16",
+  "barBuy": 134.5,
+  "barSell": 137.5,
+  "ringSjcBuy": 133.3,
+  "ringSjcSell": 137.3
+ },
+ {
+  "d": "2026-11-17",
+  "barBuy": 134.7,
+  "barSell": 137.7,
+  "ringSjcBuy": 133.5,
+  "ringSjcSell": 137.5
+ },
+ {
+  "d": "2026-11-18",
+  "barBuy": 134.2,
+  "barSell": 137.2,
+  "ringSjcBuy": 133,
+  "ringSjcSell": 137
+ },
+ {
+  "d": "2026-11-19",
+  "barBuy": 133.2,
+  "barSell": null,
+  "ringSjcBuy": 132,
+  "ringSjcSell": null
+ },
+ {
+  "d": "2026-11-20",
+  "barBuy": 129.2,
+  "barSell": null,
+  "ringSjcBuy": 128,
+  "ringSjcSell": null
+ },
+ {
+  "d": "2026-11-21",
+  "barBuy": 128.5,
+  "barSell": 133.5,
+  "ringSjcBuy": 127.3,
+  "ringSjcSell": 133.3
+ },
+ {
+  "d": "2026-11-22",
+  "barBuy": 128.5,
+  "barSell": 133.5,
+  "ringSjcBuy": 127.3,
+  "ringSjcSell": 133.3
+ },
+ {
+  "d": "2026-11-23",
+  "barBuy": 130,
+  "barSell": null,
+  "ringSjcBuy": 128.8,
+  "ringSjcSell": null
+ },
+ {
+  "d": "2026-11-24",
+  "barBuy": 130,
+  "barSell": 135,
+  "ringSjcBuy": 128.8,
+  "ringSjcSell": 134.8
+ },
+ {
+  "d": "2026-11-25",
+  "barBuy": 129.1,
+  "barSell": 134.1,
+  "ringSjcBuy": 127.9,
+  "ringSjcSell": 133.9
+ },
+ {
+  "d": "2026-11-26",
+  "barBuy": 129.5,
+  "barSell": 134.5,
+  "ringSjcBuy": 128.3,
+  "ringSjcSell": 134.3
+ },
+ {
+  "d": "2026-11-27",
+  "barBuy": 131,
+  "barSell": null,
+  "ringSjcBuy": 130.8,
+  "ringSjcSell": null
+ },
+ {
+  "d": "2026-11-28",
+  "barBuy": 131,
+  "barSell": 136,
+  "ringSjcBuy": 130.8,
+  "ringSjcSell": 135.8
+ },
+ {
+  "d": "2026-11-29",
+  "barBuy": 131,
+  "barSell": 136,
+  "ringSjcBuy": 130.8,
+  "ringSjcSell": 135.8
+ },
+ {
+  "d": "2026-11-30",
+  "barBuy": 131.2,
+  "barSell": 135.7,
+  "ringSjcBuy": 131,
+  "ringSjcSell": 135.5
+ },
+ {
+  "d": "2026-12-01",
+  "barBuy": 130.8,
+  "barSell": 135.3,
+  "ringSjcBuy": 130.6,
+  "ringSjcSell": 135.1
+ },
+ {
+  "d": "2026-12-02",
+  "barBuy": 130.4,
+  "barSell": 134.9,
+  "ringSjcBuy": 130.2,
+  "ringSjcSell": 134.7
+ },
+ {
+  "d": "2026-12-03",
+  "barBuy": 132,
+  "barSell": null,
+  "ringSjcBuy": 131.8,
+  "ringSjcSell": null
+ },
+ {
+  "d": "2026-12-04",
+  "barBuy": 131.5,
+  "barSell": 135.5,
+  "ringSjcBuy": 131.3,
+  "ringSjcSell": 135.3
+ },
+ {
+  "d": "2026-12-05",
+  "barBuy": 134,
+  "barSell": null,
+  "ringSjcBuy": 133.8,
+  "ringSjcSell": null
+ },
+ {
+  "d": "2026-12-06",
+  "barBuy": 134,
+  "barSell": 138,
+  "ringSjcBuy": 133.8,
+  "ringSjcSell": 137.8
+ },
+ {
+  "d": "2026-12-07",
+  "barBuy": 134,
+  "barSell": 138,
+  "ringSjcBuy": 133.8,
+  "ringSjcSell": 137.8
+ },
+ {
+  "d": "2026-12-08",
+  "barBuy": 132.5,
+  "barSell": null,
+  "ringSjcBuy": 132.3,
+  "ringSjcSell": null
+ },
+ {
+  "d": "2026-12-09",
+  "barBuy": 132.5,
+  "barSell": 136.5,
+  "ringSjcBuy": 132.3,
+  "ringSjcSell": 136.3
+ },
+ {
+  "d": "2026-12-10",
+  "barBuy": 132.5,
+  "barSell": 136.5,
+  "ringSjcBuy": 132.3,
+  "ringSjcSell": 136.3
+ },
+ {
+  "d": "2026-12-11",
+  "barBuy": 131.3,
+  "barSell": null,
+  "ringSjcBuy": 131.1,
+  "ringSjcSell": null
+ },
+ {
+  "d": "2026-12-12",
+  "barBuy": 132,
+  "barSell": 136,
+  "ringSjcBuy": 131.8,
+  "ringSjcSell": 135.8
+ },
+ {
+  "d": "2026-12-13",
+  "barBuy": 132,
+  "barSell": 136,
+  "ringSjcBuy": 131.8,
+  "ringSjcSell": 135.8
+ },
+ {
+  "d": "2026-12-14",
+  "barBuy": 131.5,
+  "barSell": 135.5,
+  "ringSjcBuy": 131.3,
+  "ringSjcSell": 135.3
+ },
+ {
+  "d": "2026-12-15",
+  "barBuy": 131.5,
+  "barSell": 135.5,
+  "ringSjcBuy": 131.3,
+  "ringSjcSell": 135.3
+ },
+ {
+  "d": "2026-12-16",
+  "barBuy": 131.5,
+  "barSell": 135.5,
+  "ringSjcBuy": 131.3,
+  "ringSjcSell": 135.3
+ },
+ {
   "d": "2026-12-17",
   "barBuy": 131.5,
   "barSell": 135.5,
   "ringBuy": 125,
   "ringSell": 130,
-  "world": 115.82,
-  "silver": 43.435
+  "world": 116.02,
+  "silver": 43.535
  }
 ]

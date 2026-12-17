@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T14:40:32.122Z",
+ "updated": "2026-12-17T14:43:34.696Z",
  "items": [
   {
    "cat": "trends",
@@ -434,6 +434,13 @@
   {
    "cat": "kinhdoanh",
    "src": "Tuổi Trẻ Kinh doanh",
+   "title": "Phó Thủ tướng Hồ Quốc Dũng: Hạn chế thu hồi đất của VRG để giao cho các dự án tư nhân",
+   "link": "https://tuoitre.vn/pho-thu-tuong-ho-quoc-dung-han-che-thu-hoi-dat-cua-vrg-de-giao-cho-cac-du-an-tu-nhan-100261217135420472.htm",
+   "t": "2026-12-17T20:00:00.000Z"
+  },
+  {
+   "cat": "kinhdoanh",
+   "src": "Tuổi Trẻ Kinh doanh",
    "title": "Thị trường bất động sản Úc 'bốc hơi' hơn 320 tỉ USD sau 12 tháng",
    "link": "https://tuoitre.vn/thi-truong-bat-dong-san-uc-boc-hoi-hon-320-ti-usd-sau-12-thang-100261217175716945.htm",
    "t": "2026-12-17T19:42:00.000Z"
@@ -472,6 +479,13 @@
    "title": "Xe buýt TP.HCM vượt mốc 60 triệu lượt hành khách sau hơn 5 tháng miễn phí vé",
    "link": "https://tuoitre.vn/xe-buyt-tphcm-vuot-moc-60-trieu-luot-hanh-khach-sau-hon-5-thang-mien-phi-ve-100261217175042234.htm",
    "t": "2026-12-17T18:10:00.000Z"
+  },
+  {
+   "cat": "kinhdoanh",
+   "src": "Tuổi Trẻ Kinh doanh",
+   "title": "VNPAY được vinh danh với giải pháp thanh toán giúp hộ kinh doanh tiết kiệm chi phí",
+   "link": "https://tuoitre.vn/vnpay-duoc-vinh-danh-voi-giai-phap-thanh-toan-giup-ho-kinh-doanh-tiet-kiem-chi-phi-100261217182854606.htm",
+   "t": "2026-12-17T18:00:00.000Z"
   },
   {
    "cat": "kinhdoanh",
@@ -591,20 +605,6 @@
    "title": "Thượng viện Mỹ thông qua dự luật cấm ô tô Trung Quốc đến năm 2042",
    "link": "https://tuoitre.vn/thuong-vien-my-thong-qua-du-luat-cam-o-to-trung-quoc-den-nam-2042-100261217141413817.htm",
    "t": "2026-12-17T14:46:00.000Z"
-  },
-  {
-   "cat": "kinhdoanh",
-   "src": "Tuổi Trẻ Kinh doanh",
-   "title": "Phó Thủ tướng: Nghiên cứu việc tạm dừng áp dụng biện pháp tạm hoãn xuất cảnh",
-   "link": "https://tuoitre.vn/pho-thu-tuong-nghien-cuu-viec-tam-dung-ap-dung-bien-phap-tam-hoan-xuat-canh-100261217140214469.htm",
-   "t": "2026-12-17T14:09:00.000Z"
-  },
-  {
-   "cat": "kinhdoanh",
-   "src": "Tuổi Trẻ Kinh doanh",
-   "title": "Hiến kế phát triển TP.HCM: Chống ngập với không gian hạ tầng xanh - xanh dương",
-   "link": "https://tuoitre.vn/hien-ke-phat-trien-tphcm-chong-ngap-voi-khong-gian-ha-tang-xanh-xanh-duong-100261217113700877.htm",
-   "t": "2026-12-17T13:57:00.000Z"
   },
   {
    "cat": "congnghe",
@@ -1244,7 +1244,7 @@
   "Tin: Tuổi Trẻ Kinh doanh": "ok",
   "Tin: VnExpress Số hóa": "ok",
   "Tin: Tuổi Trẻ Công nghệ": "ok",
-  "Tin: Hacker News": "ok",
+  "Tin: Hacker News": "lỗi: fetch failed",
   "Tin: TechCrunch": "ok"
  }
 }
