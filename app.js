@@ -3,6 +3,8 @@
 // ====== Cấu hình ======
 const REPO = 'xetaihaidang-boop/tt-dautu';
 const SUPABASE_URL = 'https://sbdgwfervhijmwldtsar.supabase.co';
+// Mã Google Programmable Search (cx) để hiện kết quả tìm trên Facebook, Shopee, Chợ Tốt… ngay trong app. Để trống thì app hướng dẫn cách tạo.
+const CSE_CX = '';
 const SUPABASE_KEY = 'sb_publishable_T00BX_VCDF5hzlcH3ywL0A_exENhjPZ';
 
 const $ = id => document.getElementById(id);
@@ -460,7 +462,7 @@ $('n-trends').addEventListener('click', e => { const b = e.target.closest('[data
 fetch(`https://raw.githubusercontent.com/${REPO}/main/data/news.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j) { NEWS = j; renderNews(); } else $('n-info').textContent = 'Bộ cập nhật chưa lấy tin lần nào.'; }).catch(() => {});
 
 // ====== Kinh doanh ======
-let items = [];
+let items = [], openItem = -1;
 const vnd = v => v ? Number(v).toLocaleString('vi-VN') + ' đ' : '—';
 const GOIY = ['Phụ tùng xe tải', 'Lốp xe tải cũ', 'Pallet gỗ', 'Thùng carton', 'Đồ gia dụng', 'Máy lọc không khí', 'Đồ ăn vặt', 'Mỹ phẩm', 'Phụ kiện điện thoại', 'Quần áo trẻ em', 'Cây cảnh bonsai', 'Nông sản sạch', 'Thiết bị camera', 'Đồ cũ thanh lý văn phòng'];
 async function loadItems() {
@@ -479,13 +481,46 @@ async function delItem(x) { items = items.filter(i => i !== x); if (sb && user &
 function renderItems() {
   const links = t => [['Facebook', 'https://www.facebook.com/search/top?q=' + encodeURIComponent(t)], ['Marketplace', 'https://www.facebook.com/marketplace/search/?query=' + encodeURIComponent(t)], ['Nhóm Facebook', 'https://www.facebook.com/search/groups?q=' + encodeURIComponent(t)], ['Bài FB (qua Google)', 'https://www.google.com/search?q=' + encodeURIComponent('site:facebook.com ' + t)], ['Shopee', 'https://shopee.vn/search?keyword=' + encodeURIComponent(t)], ['Google Trends', 'https://trends.google.com/explore?geo=VN&date=today%2012-m&q=' + encodeURIComponent(t)], ['Giá sỉ 1688', 'https://www.google.com/search?q=' + encodeURIComponent('1688 ' + t)]];
   $('k-list').innerHTML = items.map((x, i) => { const lai = x.nhap && x.ban ? x.ban - x.nhap : null;
-    return `<div class="lst" data-i="${i}"><h4>${esc(x.ten)}</h4><div class="m">Nhập ${vnd(x.nhap)} · Bán ${vnd(x.ban)}${lai != null ? ` · <b class="${lai >= 0 ? 'up' : 'down'}">lãi ${vnd(lai)} (${num(lai / x.nhap * 100, 0)}%)</b>` : ''}</div>${x.ghi ? `<div class="m">${esc(x.ghi)}</div>` : ''}
+    return `<div class="lst" data-i="${i}"${openItem === i ? ' style="grid-column:1/-1"' : ''}><h4>${esc(x.ten)}</h4><div class="m">Nhập ${vnd(x.nhap)} · Bán ${vnd(x.ban)}${lai != null ? ` · <b class="${lai >= 0 ? 'up' : 'down'}">lãi ${vnd(lai)} (${num(lai / x.nhap * 100, 0)}%)</b>` : ''}</div>${x.ghi ? `<div class="m">${esc(x.ghi)}</div>` : ''}
     <div class="row">${links(x.ten).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:14px;font-weight:600">${esc(t)}</a>`).join('')}</div>
-    <div class="row"><button class="ghost sm" data-del="${i}">Xóa</button><span class="note">thêm ${esc(dmy(x.d))}</span></div></div>`; }).join('') || '<div class="empty">Chưa có mặt hàng nào. Nhập ở trên, chọn từ gợi ý bên dưới, hoặc bấm ＋ trên từ khóa ở tab Xu hướng.</div>';
+    <div class="row"><button class="sm" data-open="${i}">${openItem === i ? 'Đóng' : 'Tìm trong app'}</button><button class="ghost sm" data-del="${i}">Xóa</button><span class="note">thêm ${esc(dmy(x.d))}</span></div>
+    ${openItem === i ? `<div class="kpanel" data-k="${i}"></div>` : ''}</div>`; }).join('') || '<div class="empty">Chưa có mặt hàng nào. Nhập ở trên, chọn từ gợi ý bên dưới, hoặc bấm ＋ trên từ khóa ở tab Xu hướng.</div>';
   $('k-goiy').innerHTML = GOIY.filter(g => !items.some(i => i.ten === g)).map(g => `<button class="ghost sm" data-g="${esc(g)}">＋ ${esc(g)}</button>`).join('');
 }
+function trendsFrame(kind, kw) {
+  const req = { comparisonItem: [{ keyword: kw, geo: 'VN', time: 'today 12-m' }], category: 0, property: '' };
+  const eq = `q=${encodeURIComponent(kw)}&geo=VN&date=today 12-m`;
+  const f = document.createElement('iframe');
+  f.src = `https://trends.google.com/trends/embed/explore/${kind}?req=${encodeURIComponent(JSON.stringify(req))}&tz=-420&eq=${encodeURIComponent(eq)}&hl=vi`;
+  f.style.cssText = 'width:100%;height:' + (kind === 'TIMESERIES' ? 360 : 420) + 'px;border:0;border-radius:10px;background:#fff'; f.loading = 'lazy'; f.title = 'Google Trends: ' + kw; return f;
+}
+let cseReady = null;
+function loadCSE() {
+  if (cseReady) return cseReady;
+  cseReady = new Promise(res => { window.__gcse = { parsetags: 'explicit', callback: res }; const s = document.createElement('script'); s.src = 'https://cse.google.com/cse.js?cx=' + encodeURIComponent(CSE_CX); s.async = true; document.head.append(s); });
+  return cseReady;
+}
+async function openPanel(i) {
+  const x = items[i], el = document.querySelector(`.kpanel[data-k="${i}"]`); if (!x || !el) return;
+  el.innerHTML = `<div class="seg" style="margin-top:6px"><button data-pt="ket" aria-pressed="true">Tin rao, sản phẩm</button><button data-pt="xh" aria-pressed="false">Mức quan tâm</button></div><div class="kbody"></div>`;
+  const body = el.querySelector('.kbody');
+  const show = async t => {
+    for (const b of el.querySelectorAll('[data-pt]')) b.setAttribute('aria-pressed', b.dataset.pt === t);
+    body.innerHTML = '';
+    if (t === 'xh') { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'Mức độ người Việt tìm “' + x.ten + '” trên Google 12 tháng qua (100 = cao nhất), và các từ khóa liên quan đang tăng.'; body.append(p, trendsFrame('TIMESERIES', x.ten), trendsFrame('RELATED_QUERIES', x.ten)); return; }
+    if (!CSE_CX) { body.innerHTML = '<div class="empty" style="font-size:14px">Để hiện kết quả từ Facebook, Shopee, Lazada, Chợ Tốt ngay tại đây, cần một mã tìm kiếm Google miễn phí (làm một lần). Nhắn Claude “tạo mã tìm kiếm Google cho app” khi đang mở Chrome có khung Claude. Trong lúc chờ, dùng các nút tìm nhanh ở trên hoặc tab “Mức quan tâm”.</div>'; return; }
+    const box = document.createElement('div'); box.id = 'cse-' + i; body.append(box);
+    await loadCSE();
+    const g = window.google?.search?.cse?.element; if (!g) { box.textContent = 'Không tải được công cụ tìm kiếm.'; return; }
+    g.render({ div: box.id, tag: 'searchresults-only', gname: 'g' + i, attributes: { linkTarget: '_blank' } });
+    g.getElement('g' + i).execute(x.ten + ' giá bán');
+  };
+  el.querySelector('.seg').onclick = e => { const b = e.target.closest('[data-pt]'); if (b) show(b.dataset.pt); };
+  show(CSE_CX ? 'ket' : 'xh');
+}
+$('k-list').addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o) { const i = +o.dataset.open; openItem = openItem === i ? -1 : i; renderItems(); if (openItem === i) { openPanel(i); document.querySelector(`.kpanel[data-k="${i}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } return; } });
 $('k-list').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; if (b.dataset.c) delItem(items[+b.dataset.del]); else { b.dataset.c = 1; b.textContent = 'Bấm lần nữa để xóa'; } });
-$('k-goiy').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) addItem({ ten: b.dataset.g }); });
+$('k-goiy').addEventListener('click', async e => { const b = e.target.closest('[data-g]'); if (!b) return; await addItem({ ten: b.dataset.g }); const i = items.findIndex(x => x.ten === b.dataset.g); if (i >= 0) { openItem = i; renderItems(); openPanel(i); document.querySelector(`.kpanel[data-k="${i}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
 $('k-form').onsubmit = async e => { e.preventDefault(); await addItem({ ten: $('k-ten').value, nhap: +$('k-nhap').value || null, ban: +$('k-ban').value || null, ghi: $('k-ghi').value }); $('k-form').reset(); };
 renderItems();
 
