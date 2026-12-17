@@ -63,7 +63,7 @@ function draw(svg) {
   if (main.filter(p => p.v != null).length < 2) { svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">Chưa đủ dữ liệu để vẽ</text>`; return; }
   const mn = Math.min(...all), mx = Math.max(...all), sp = mx - mn || 1, N = main.length;
   const x = i => L + i * (W - L - R) / Math.max(1, N - 1), y = v => T + (1 - (v - mn) / sp) * (H - T - B);
-  const path = pts => { let d = '', pen = false; pts.forEach((p, i) => { if (p.v == null || isNaN(p.v)) { pen = false; return; } d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`; pen = true; }); return d; };
+  const path = pts => { let d = '', pen = false; pts.forEach((p, i) => { if (p.v == null || isNaN(p.v)) return; d += `${pen ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`; pen = true; }); return d; }; // nối liền qua ngày thiếu số liệu
   const step = Math.max(1, Math.ceil(N / Math.max(2, Math.floor(W / 70))));
   let lab = ''; main.forEach((p, i) => { if (i % step === 0) lab += `<text x="${x(i)}" y="${H - 7}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">${esc(p.l)}</text>`; });
   const ticks = [mx, (mx + mn) / 2, mn].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" opacity=".1"/><text x="${W - R + 6}" y="${y(v) + 4}" font-size="11" fill="currentColor" opacity=".6">${esc(num(v, v > 100 ? 0 : 2))}</text>`).join('');
