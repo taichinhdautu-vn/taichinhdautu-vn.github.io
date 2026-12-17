@@ -1,13 +1,53 @@
 {
- "updated": "2026-12-17T14:50:20.126Z",
+ "updated": "2026-12-17T15:53:02.308Z",
  "items": [
+  {
+   "cat": "trends",
+   "src": "Google Trends VN",
+   "title": "al hilal đấu với abha",
+   "link": "https://trends.google.com/trending/rss?geo=VN",
+   "t": "2026-12-17T15:30:00.000Z",
+   "traffic": "200+"
+  },
+  {
+   "cat": "trends",
+   "src": "Google Trends VN",
+   "title": "외국인 노동자",
+   "link": "https://trends.google.com/trending/rss?geo=VN",
+   "t": "2026-12-17T14:50:00.000Z",
+   "traffic": "100+"
+  },
+  {
+   "cat": "trends",
+   "src": "Google Trends VN",
+   "title": "lực lượng tên lửa chiến lược nga",
+   "link": "https://trends.google.com/trending/rss?geo=VN",
+   "t": "2026-12-17T14:50:00.000Z",
+   "traffic": "100+"
+  },
+  {
+   "cat": "trends",
+   "src": "Google Trends VN",
+   "title": "thái lan",
+   "link": "https://trends.google.com/trending/rss?geo=VN",
+   "t": "2026-12-17T14:40:00.000Z",
+   "traffic": "200+"
+  },
+  {
+   "cat": "trends",
+   "src": "Google Trends VN",
+   "title": "thứ hạng của cahn gặp câu lạc bộ bóng đá hải phòng",
+   "link": "https://trends.google.com/trending/rss?geo=VN",
+   "t": "2026-12-17T14:10:00.000Z",
+   "traffic": "20000+"
+  },
   {
    "cat": "trends",
    "src": "Google Trends VN",
    "title": "al-riyadh đấu với al ittihad",
    "link": "https://trends.google.com/trending/rss?geo=VN",
    "t": "2026-12-17T14:10:00.000Z",
-   "traffic": "500+"
+   "traffic": "1000+"
   },
   {
    "cat": "trends",
@@ -31,7 +71,7 @@
    "title": "tham nhũng",
    "link": "https://trends.google.com/trending/rss?geo=VN",
    "t": "2026-12-17T13:20:00.000Z",
-   "traffic": "200+"
+   "traffic": "500+"
   },
   {
    "cat": "trends",
@@ -40,46 +80,6 @@
    "link": "https://trends.google.com/trending/rss?geo=VN",
    "t": "2026-12-17T13:00:00.000Z",
    "traffic": "100+"
-  },
-  {
-   "cat": "trends",
-   "src": "Google Trends VN",
-   "title": "thừa kế",
-   "link": "https://trends.google.com/trending/rss?geo=VN",
-   "t": "2026-12-17T12:40:00.000Z",
-   "traffic": "2000+"
-  },
-  {
-   "cat": "trends",
-   "src": "Google Trends VN",
-   "title": "thứ hạng của v-league",
-   "link": "https://trends.google.com/trending/rss?geo=VN",
-   "t": "2026-12-17T12:30:00.000Z",
-   "traffic": "500+"
-  },
-  {
-   "cat": "trends",
-   "src": "Google Trends VN",
-   "title": "vleague1",
-   "link": "https://trends.google.com/trending/rss?geo=VN",
-   "t": "2026-12-17T12:20:00.000Z",
-   "traffic": "100+"
-  },
-  {
-   "cat": "trends",
-   "src": "Google Trends VN",
-   "title": "cahn đấu với hải phòng",
-   "link": "https://trends.google.com/trending/rss?geo=VN",
-   "t": "2026-12-17T12:00:00.000Z",
-   "traffic": "20000+"
-  },
-  {
-   "cat": "trends",
-   "src": "Google Trends VN",
-   "title": "vleague",
-   "link": "https://trends.google.com/trending/rss?geo=VN",
-   "t": "2026-12-17T12:00:00.000Z",
-   "traffic": "500+"
   },
   {
    "cat": "kinhdoanh",
@@ -168,6 +168,13 @@
   {
    "cat": "kinhdoanh",
    "src": "VnExpress Kinh doanh",
+   "title": "HD Securities đạt vốn hóa gần 47.400 tỷ đồng sau đợt IPO",
+   "link": "https://vnexpress.net/hd-securities-dat-von-hoa-gan-47-400-ty-dong-sau-dot-ipo-5157385.html",
+   "t": "2026-12-17T14:20:00.000Z"
+  },
+  {
+   "cat": "kinhdoanh",
+   "src": "VnExpress Kinh doanh",
    "title": "Boeing 777X - tàu bay tự gập cánh khiến Sun PhuQuoc Aiways chi đậm",
    "link": "https://vnexpress.net/boeing-777x-tau-bay-tu-gap-canh-khien-sun-phuquoc-aiways-chi-dam-5157061.html",
    "t": "2026-12-17T04:00:00.000Z"
@@ -248,13 +255,6 @@
    "title": "Vòng lặp càng dùng AI càng bận rộn của dân văn phòng",
    "link": "https://vnexpress.net/vong-lap-cang-dung-ai-cang-ban-ron-cua-dan-van-phong-5155014.html",
    "t": "2026-12-15T17:00:00.000Z"
-  },
-  {
-   "cat": "kinhdoanh",
-   "src": "VnExpress Kinh doanh",
-   "title": "Phó thủ tướng yêu cầu giảm tối đa khâu trung gian kinh doanh xăng dầu",
-   "link": "https://vnexpress.net/pho-thu-tuong-yeu-cau-giam-toi-da-khau-trung-gian-kinh-doanh-xang-dau-5156556.html",
-   "t": "2026-12-15T23:30:27.000Z"
   },
   {
    "cat": "kinhdoanh",
@@ -434,6 +434,13 @@
   {
    "cat": "kinhdoanh",
    "src": "Tuổi Trẻ Kinh doanh",
+   "title": "EU phạt Tiktok 2 tỉ USD, nói nền tảng này như 'máy đánh bạc'",
+   "link": "https://tuoitre.vn/eu-phat-tiktok-2-ti-usd-noi-nen-tang-nay-nhu-may-danh-bac-100261217202138349.htm",
+   "t": "2026-12-17T21:07:00.000Z"
+  },
+  {
+   "cat": "kinhdoanh",
+   "src": "Tuổi Trẻ Kinh doanh",
    "title": "Phó Thủ tướng Hồ Quốc Dũng: Hạn chế thu hồi đất của VRG để giao cho các dự án tư nhân",
    "link": "https://tuoitre.vn/pho-thu-tuong-ho-quoc-dung-han-che-thu-hoi-dat-cua-vrg-de-giao-cho-cac-du-an-tu-nhan-100261217135420472.htm",
    "t": "2026-12-17T20:00:00.000Z"
@@ -598,13 +605,6 @@
    "title": "Xăng quay đầu giảm, dầu diesel giảm hơn 1.600 đồng/lít",
    "link": "https://tuoitre.vn/xang-quay-dau-giam-dau-diesel-giam-hon-1600-dong-lit-100261217134432505.htm",
    "t": "2026-12-17T14:51:00.000Z"
-  },
-  {
-   "cat": "kinhdoanh",
-   "src": "Tuổi Trẻ Kinh doanh",
-   "title": "Thượng viện Mỹ thông qua dự luật cấm ô tô Trung Quốc đến năm 2042",
-   "link": "https://tuoitre.vn/thuong-vien-my-thong-qua-du-luat-cam-o-to-trung-quoc-den-nam-2042-100261217141413817.htm",
-   "t": "2026-12-17T14:46:00.000Z"
   },
   {
    "cat": "congnghe",
@@ -959,9 +959,37 @@
   {
    "cat": "thegioi",
    "src": "Hacker News",
+   "title": "OpenCode ditches Electron for native Rust: up to 100x faster, 40 MB RAM",
+   "link": "https://opencode.ai/changelog/v2.6.0",
+   "t": "2026-12-17T15:01:06.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "Bill C-22 Creates the Data Target Ottawa's Own Threat Assessment Warns About",
+   "link": "https://www.michaelgeist.ca/2026/12/lawful-access-vs-cyber-security-how-bill-c-22-creates-the-data-target-the-governments-own-threat-assessment-warns-about/",
+   "t": "2026-12-17T14:45:10.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "JavaScript: Designing a Language in 10 Days",
+   "link": "https://www.computer.org/csdl/magazine/co/2012/02/mco2012020007/13rRUy08MzA",
+   "t": "2026-12-17T14:26:09.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
    "title": "Bill C-22's passage is a generational mistake",
    "link": "https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake",
    "t": "2026-12-17T14:24:52.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "Hacker News",
+   "title": "Gmail is still locking accounts out of the blue",
+   "link": "https://news.ycombinator.com/item?id=50936177",
+   "t": "2026-12-17T14:24:41.000Z"
   },
   {
    "cat": "thegioi",
@@ -980,16 +1008,9 @@
   {
    "cat": "thegioi",
    "src": "Hacker News",
-   "title": "Christianity as an Alignment Technology",
-   "link": "https://asteriskmag.com/issues/16/christianity-as-an-alignment-technology",
-   "t": "2026-12-17T13:50:11.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "Thailand to charge $13 entry fee",
-   "link": "https://www.thestandard.com.hk/world/article/351499/Thailand-approves-flat-110-entry-fee-for-foreign-tourists",
-   "t": "2026-12-17T13:44:38.000Z"
+   "title": "The campaign to push Northstar web browser into Linux distributions",
+   "link": "https://lwn.net/Articles/1102738/",
+   "t": "2026-12-17T14:06:34.000Z"
   },
   {
    "cat": "thegioi",
@@ -997,13 +1018,6 @@
    "title": "TikTok Fined a Record $2B in Europe over 'Addictive Design'",
    "link": "https://www.nytimes.com/2026/12/17/business/tiktok-europe-fine-addictive-design.html",
    "t": "2026-12-17T11:25:20.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "Ask HN: Anyone nervous we'll see an explosion in cyber attacks over Christmas?",
-   "link": "https://news.ycombinator.com/item?id=50933620",
-   "t": "2026-12-17T10:19:50.000Z"
   },
   {
    "cat": "thegioi",
@@ -1018,13 +1032,6 @@
    "title": "The case of the bug that caused network cards to catch fire",
    "link": "https://devblogs.microsoft.com/oldnewthing/20261215-00/?p=112952/",
    "t": "2026-12-17T08:25:49.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "A woman buried in France 23k years ago carried Siberian DNA",
-   "link": "https://theconversation.com/a-woman-buried-in-france-23-000-years-ago-carried-siberian-dna-revealing-long-distance-contacts-during-the-ice-age-298635",
-   "t": "2026-12-17T01:49:38.000Z"
   },
   {
    "cat": "thegioi",
@@ -1091,10 +1098,24 @@
   },
   {
    "cat": "thegioi",
-   "src": "Hacker News",
-   "title": "The end of Anna's Archive",
-   "link": "https://annas-archive.gl/",
-   "t": "2026-12-16T18:58:40.000Z"
+   "src": "TechCrunch",
+   "title": "Frontier labs aren&#8217;t opening up AI chatbots for user safety testing",
+   "link": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+   "t": "2026-12-17T15:21:16.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "TechCrunch",
+   "title": "TikTok fined $2B by EU over harmful impact of its &#8216;addictive design&#8217;",
+   "link": "https://techcrunch.com/2026/12/17/tiktok-fined-2b-by-eu-over-harmful-impact-of-its-addictive-design/",
+   "t": "2026-12-17T15:14:50.000Z"
+  },
+  {
+   "cat": "thegioi",
+   "src": "TechCrunch",
+   "title": "Crux raises $100M Series C to help finance energy for the AI buildout",
+   "link": "https://techcrunch.com/2026/12/17/crux-raises-100m-series-c-to-help-finance-energy-for-the-ai-buildout/",
+   "t": "2026-12-17T15:00:00.000Z"
   },
   {
    "cat": "thegioi",
@@ -1214,27 +1235,6 @@
    "title": "Cyera, a cybersecurity startup focused on agent safety, raises $1B",
    "link": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/",
    "t": "2026-12-16T19:13:34.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "TechCrunch",
-   "title": "Cognition acquires Zellic, its second cyber acquisition in as many months",
-   "link": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/",
-   "t": "2026-12-16T18:00:00.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "TechCrunch",
-   "title": "Google will let schools switch off AI in Search after $1B FTC settlement",
-   "link": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
-   "t": "2026-12-16T17:39:53.000Z"
-  },
-  {
-   "cat": "thegioi",
-   "src": "TechCrunch",
-   "title": "Fervo Energy gets $4.8B DOE loan to expand its geothermal power plant for Google",
-   "link": "https://techcrunch.com/2026/12/16/fervo-energy-gets-4-8b-doe-loan-to-expand-its-geothermal-power-plant-for-google/",
-   "t": "2026-12-16T17:17:57.000Z"
   }
  ],
  "status": {
