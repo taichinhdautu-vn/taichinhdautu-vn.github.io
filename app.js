@@ -81,7 +81,7 @@ function segPick(el, attr, fn) {
 }
 
 // ====== Điều hướng ======
-const tabs = ['tong-quan', 'vang-bac', 'chung-khoan', 'tien-ao', 'bds'];
+const tabs = ['tong-quan', 'vang-bac', 'chung-khoan', 'tien-ao', 'bds', 'xu-huong', 'kinh-doanh'];
 function route() {
   const k = tabs.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'tong-quan';
   for (const t of tabs) $('t-' + t).classList.toggle('on', t === k);
@@ -158,10 +158,14 @@ function drawVang() {
   if (vWhich === 'world') { chart($('v-chart'), withMA(w.goldSeries || [], 999, color)); note = 'USD/ounce, giá đóng cửa hằng ngày.'; }
   else if (vWhich === 'silver') { chart($('v-chart'), withMA(w.silverSeries || [], 999, '#8a9aa6')); note = 'USD/ounce.'; }
   else {
-    const key = vWhich === 'bar' ? 'barSell' : 'ringSell';
-    pts = h.map(p => ({ l: dmy(p.d), v: p[key] }));
-    chart($('v-chart'), [{ pts, color }, { pts: h.map(p => ({ l: '', v: p.world })), color: 'currentColor' }]);
-    note = 'Triệu đồng/lượng, giá bán ra mỗi ngày (app bắt đầu ghi từ ngày chạy đầu tiên). Đường mảnh: giá thế giới quy đổi.';
+    const hh = h.filter(p => !p.noData).slice(-120);
+    if (vWhich === 'bar') {
+      chart($('v-chart'), [{ pts: hh.map(p => ({ l: dmy(p.d), v: p.barSell })), color }, { pts: hh.map(p => ({ l: '', v: p.barBuy })), color: '#b5651d', solid: true }, { pts: hh.map(p => ({ l: '', v: p.world })), color: 'currentColor' }]);
+      note = 'Triệu đồng/lượng theo ngày. Vàng đậm: SJC bán ra; nâu: SJC mua vào; nét đứt: giá thế giới quy đổi.';
+    } else {
+      chart($('v-chart'), [{ pts: hh.map(p => ({ l: dmy(p.d), v: p.ringSjcSell ?? null })), color }, { pts: hh.map(p => ({ l: '', v: p.ringSjcBuy ?? null })), color: '#b5651d', solid: true }, { pts: hh.map(p => ({ l: '', v: p.ringSell ?? null })), color: '#7a4fd8', solid: true }]);
+      note = 'Triệu đồng/lượng theo ngày. Vàng đậm: nhẫn SJC 9999 bán ra; nâu: mua vào; tím: nhẫn trơn PNJ bán ra (ghi từ 17/12).';
+    }
   }
   $('v-cnote').textContent = note;
 }
@@ -440,12 +444,57 @@ $('l-src').addEventListener('click', e => { const b = e.target.closest('button')
 $('l-sort').addEventListener('change', renderListings);
 fetch(`https://raw.githubusercontent.com/${REPO}/main/data/listings.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : fetch('data/listings.json').then(r => r.json())).then(j => { LT = j; renderListings(); }).catch(() => { $('l-info').textContent = 'Chưa có tin tổng hợp.'; });
 
+// ====== Xu hướng ======
+let NEWS = null;
+const ago = t => { if (!t) return ''; const m = (Date.now() - new Date(t)) / 6e4; return m < 60 ? Math.max(1, Math.round(m)) + ' phút' : m < 1440 ? Math.round(m / 60) + ' giờ' : Math.round(m / 1440) + ' ngày'; };
+function renderNews() {
+  if (!NEWS) return;
+  const q = $('n-q').value.trim().toLowerCase();
+  const it = NEWS.items.filter(i => !q || i.title.toLowerCase().includes(q));
+  $('n-info').textContent = 'Cập nhật ' + ago(NEWS.updated) + ' trước · nguồn: Google Trends, VnExpress, Tuổi Trẻ, Hacker News, TechCrunch.';
+  $('n-trends').innerHTML = it.filter(i => i.cat === 'trends').map(i => `<span style="display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden"><a href="https://trends.google.com/explore?geo=VN&q=${encodeURIComponent(i.title)}" target="_blank" rel="noopener" style="padding:8px 12px;text-decoration:none;font-weight:600">${esc(i.title)}${i.traffic ? ` <small class="mut">${esc(i.traffic)}</small>` : ''}</a><button class="ghost sm" data-add="${esc(i.title)}" style="border-radius:0;border:0;border-left:1px solid var(--line)" aria-label="Thêm ${esc(i.title)} vào mặt hàng">＋</button></span>`).join('') || '<span class="note">Không có từ khóa khớp.</span>';
+  for (const c of ['kinhdoanh', 'congnghe', 'thegioi']) $('n-' + c).innerHTML = it.filter(i => i.cat === c).sort((a, b) => String(b.t).localeCompare(String(a.t))).slice(0, 15).map(i => `<li><i class="mut">•</i><span><a href="${/^https?:\/\//.test(i.link) ? esc(i.link) : '#'}" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:none;font-weight:500">${esc(i.title)}</a><br><small class="mut">${esc(i.src)} · ${esc(ago(i.t))} trước</small></span></li>`).join('') || '<li class="note">Không có tin khớp.</li>';
+}
+$('n-q').addEventListener('input', renderNews);
+$('n-trends').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) { addItem({ ten: b.dataset.add }); b.textContent = '✓'; } });
+fetch(`https://raw.githubusercontent.com/${REPO}/main/data/news.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j) { NEWS = j; renderNews(); } else $('n-info').textContent = 'Bộ cập nhật chưa lấy tin lần nào.'; }).catch(() => {});
+
+// ====== Kinh doanh ======
+let items = [];
+const vnd = v => v ? Number(v).toLocaleString('vi-VN') + ' đ' : '—';
+const GOIY = ['Phụ tùng xe tải', 'Lốp xe tải cũ', 'Pallet gỗ', 'Thùng carton', 'Đồ gia dụng', 'Máy lọc không khí', 'Đồ ăn vặt', 'Mỹ phẩm', 'Phụ kiện điện thoại', 'Quần áo trẻ em', 'Cây cảnh bonsai', 'Nông sản sạch', 'Thiết bị camera', 'Đồ cũ thanh lý văn phòng'];
+async function loadItems() {
+  if (sb && user) { const { data } = await sb.from('dt_items').select('id,data').order('created_at'); if (data) { items = data.map(r => ({ ...r.data, id: r.id })); const loc = store.get('items', []); for (const x of loc) await addItem(x, true); store.set('items', []); } }
+  else items = store.get('items', []);
+  renderItems();
+}
+async function addItem(x, silent) {
+  x = { ten: String(x.ten).trim(), nhap: x.nhap || null, ban: x.ban || null, ghi: x.ghi || '', d: x.d || today10() };
+  if (!x.ten || items.some(i => i.ten.toLowerCase() === x.ten.toLowerCase())) return;
+  if (sb && user) { const { data } = await sb.from('dt_items').insert({ data: x }).select('id').single(); if (data) x.id = data.id; }
+  items.push(x); if (!(sb && user)) store.set('items', items);
+  if (!silent) renderItems();
+}
+async function delItem(x) { items = items.filter(i => i !== x); if (sb && user && x.id) await sb.from('dt_items').delete().eq('id', x.id); else store.set('items', items); renderItems(); }
+function renderItems() {
+  const links = t => [['Facebook', 'https://www.facebook.com/search/top?q=' + encodeURIComponent(t)], ['Marketplace', 'https://www.facebook.com/marketplace/search/?query=' + encodeURIComponent(t)], ['Nhóm Facebook', 'https://www.facebook.com/search/groups?q=' + encodeURIComponent(t)], ['Bài FB (qua Google)', 'https://www.google.com/search?q=' + encodeURIComponent('site:facebook.com ' + t)], ['Shopee', 'https://shopee.vn/search?keyword=' + encodeURIComponent(t)], ['Google Trends', 'https://trends.google.com/explore?geo=VN&date=today%2012-m&q=' + encodeURIComponent(t)], ['Giá sỉ 1688', 'https://www.google.com/search?q=' + encodeURIComponent('1688 ' + t)]];
+  $('k-list').innerHTML = items.map((x, i) => { const lai = x.nhap && x.ban ? x.ban - x.nhap : null;
+    return `<div class="lst" data-i="${i}"><h4>${esc(x.ten)}</h4><div class="m">Nhập ${vnd(x.nhap)} · Bán ${vnd(x.ban)}${lai != null ? ` · <b class="${lai >= 0 ? 'up' : 'down'}">lãi ${vnd(lai)} (${num(lai / x.nhap * 100, 0)}%)</b>` : ''}</div>${x.ghi ? `<div class="m">${esc(x.ghi)}</div>` : ''}
+    <div class="row">${links(x.ten).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:14px;font-weight:600">${esc(t)}</a>`).join('')}</div>
+    <div class="row"><button class="ghost sm" data-del="${i}">Xóa</button><span class="note">thêm ${esc(dmy(x.d))}</span></div></div>`; }).join('') || '<div class="empty">Chưa có mặt hàng nào. Nhập ở trên, chọn từ gợi ý bên dưới, hoặc bấm ＋ trên từ khóa ở tab Xu hướng.</div>';
+  $('k-goiy').innerHTML = GOIY.filter(g => !items.some(i => i.ten === g)).map(g => `<button class="ghost sm" data-g="${esc(g)}">＋ ${esc(g)}</button>`).join('');
+}
+$('k-list').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; if (b.dataset.c) delItem(items[+b.dataset.del]); else { b.dataset.c = 1; b.textContent = 'Bấm lần nữa để xóa'; } });
+$('k-goiy').addEventListener('click', e => { const b = e.target.closest('[data-g]'); if (b) addItem({ ten: b.dataset.g }); });
+$('k-form').onsubmit = async e => { e.preventDefault(); await addItem({ ten: $('k-ten').value, nhap: +$('k-nhap').value || null, ban: +$('k-ban').value || null, ghi: $('k-ghi').value }); $('k-form').reset(); };
+renderItems();
+
 // ====== Khởi động ======
 route();
-renderAuth(); loadPlots();
+renderAuth(); loadPlots(); loadItems();
 if (sb) {
-  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); });
-  sb.auth.onAuthStateChange((_e, s) => { const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); } });
+  sb.auth.getSession().then(({ data }) => { user = data.session?.user || null; renderAuth(); loadPlots(); loadItems(); });
+  sb.auth.onAuthStateChange((_e, s) => { const u = s?.user || null; if (u?.id !== user?.id) { user = u; renderAuth(); loadPlots(); loadItems(); } });
 }
 loadData().then(d => {
   if (!d) { $('upd').textContent = 'Chưa có dữ liệu: bộ cập nhật trên GitHub chưa chạy lần nào.'; return; }

@@ -160,6 +160,30 @@ const today = vnDate();
 const pt = { d: today, barBuy: bar?.buy, barSell: bar?.sell, ringBuy: ring?.buy, ringSell: ring?.sell, world: out.world.goldVnd, silver: silverUsd };
 const gi = gh.findIndex(p => p.d === today);
 if (bar || ring) { if (gi >= 0) gh[gi] = pt; else gh.push(pt); }
+// Lấy bù lịch sử SJC miếng và nhẫn SJC từ trang lịch sử công khai (mỗi lần tối đa 20 ngày, chậm rãi)
+const ghMap = new Map(gh.map(p => [p.d, p]));
+let filled = 0;
+for (let i = 1; i <= 180 && filled < 20; i++) {
+  const d = vnDate(Date.now() - i * 864e5);
+  const cur = ghMap.get(d);
+  if (cur && (cur.barSell != null || cur.noData)) continue;
+  const [y, m, dd] = d.split('-');
+  const r = await tryRun('Lịch sử vàng ' + d, async () => {
+    const t = (await text(`https://tygiausd.org/LichSuGiaVang?date=${dd}-${m}-${y}`)).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+    const grab = label => { const k = t.indexOf(label); if (k < 0) return null; const nums = t.slice(k + label.length, k + label.length + 120).match(/\d{1,3}(?:,\d{3})+/g); return nums && nums.length >= 2 ? [n(nums[0]), n(nums[1])] : null; };
+    const bar = grab('SJC HCM 1-10L'), ring = grab('Vàng nhẫn 1c, 2c, 5c');
+    return { bar, ring };
+  });
+  filled++;
+  const pt = cur || { d };
+  if (r?.bar) { pt.barBuy = toTrieuLuong(r.bar[0], refGold); pt.barSell = toTrieuLuong(r.bar[1], refGold); }
+  if (r?.ring) { pt.ringSjcBuy = toTrieuLuong(r.ring[0], refGold); pt.ringSjcSell = toTrieuLuong(r.ring[1], refGold); }
+  if (r && !r.bar) pt.noData = true;
+  if (r) ghMap.set(d, pt);
+  await new Promise(res => setTimeout(res, 1500));
+}
+for (const k of Object.keys(status)) if (k.startsWith('Lịch sử vàng ') && status[k] === 'ok') delete status[k];
+gh.length = 0; gh.push(...[...ghMap.values()].sort((a, b) => a.d < b.d ? -1 : 1));
 await writeJSON('history/gold.json', gh.slice(-1500));
 out.goldHistory = gh.slice(-180);
 
@@ -198,3 +222,36 @@ out.fearGreed = await tryRun('Chỉ số sợ hãi – tham lam', async () => (a
 
 await writeJSON('latest.json', out);
 console.log(JSON.stringify(status, null, 1));
+
+// ---------- Tin tức & xu hướng (RSS công khai: chỉ lấy tiêu đề, link, thời gian) ----------
+const FEEDS = [
+  ['trends', 'Google Trends VN', 'https://trends.google.com/trending/rss?geo=VN'],
+  ['kinhdoanh', 'VnExpress Kinh doanh', 'https://vnexpress.net/rss/kinh-doanh.rss'],
+  ['kinhdoanh', 'VnExpress Bất động sản', 'https://vnexpress.net/rss/bat-dong-san.rss'],
+  ['kinhdoanh', 'Tuổi Trẻ Kinh doanh', 'https://tuoitre.vn/rss/kinh-doanh.rss'],
+  ['congnghe', 'VnExpress Số hóa', 'https://vnexpress.net/rss/so-hoa.rss'],
+  ['congnghe', 'Tuổi Trẻ Công nghệ', 'https://tuoitre.vn/rss/nhip-song-so.rss'],
+  ['thegioi', 'Hacker News', 'https://hnrss.org/frontpage'],
+  ['thegioi', 'TechCrunch', 'https://techcrunch.com/feed/'],
+];
+const unx = s => String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, ' ').trim();
+const news = { updated: new Date().toISOString(), items: [] };
+const oldNews = await readJSON('news.json', { items: [] });
+for (const [cat, src, url] of FEEDS) {
+  const got = await tryRun('Tin: ' + src, async () => {
+    const x = await text(url);
+    const out = [];
+    for (const m of x.matchAll(/<item\b[\s\S]*?<\/item>/g)) {
+      const it = m[0], g = t => unx((it.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1]);
+      const title = g('title'), link = g('link'), date = g('pubDate');
+      if (!title || !/^https?:\/\//.test(link)) continue;
+      out.push({ cat, src, title: title.slice(0, 200), link, t: date ? new Date(date).toISOString() : null, traffic: g('ht:approx_traffic') || undefined });
+      if (out.length >= 25) break;
+    }
+    if (!out.length) throw new Error('rỗng');
+    return out;
+  });
+  news.items.push(...(got || oldNews.items.filter(i => i.src === src)));
+}
+news.status = Object.fromEntries(Object.entries(status).filter(([k]) => k.startsWith('Tin: ')));
+await writeJSON('news.json', news);

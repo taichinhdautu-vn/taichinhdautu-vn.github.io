@@ -87,6 +87,8 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
       <a href="#chung-khoan">Chứng khoán</a>
       <a href="#tien-ao">Tiền ảo</a>
       <a href="#bds">Bất động sản</a>
+      <a href="#xu-huong">Xu hướng</a>
+      <a href="#kinh-doanh">Kinh doanh</a>
     </nav>
   </div>
 </header>
@@ -190,11 +192,34 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
   </div>
 </section>
 
+<section class="tab" id="t-xu-huong">
+  <div class="bar"><h2>Xu hướng mới</h2><input id="n-q" placeholder="Lọc theo từ khóa: AI, xe điện, logistics…" style="max-width:340px"></div>
+  <p class="note" id="n-info" style="margin-top:-6px"></p>
+  <div class="box"><h3>Người Việt đang tìm nhiều trên Google</h3><div class="row" id="n-trends"></div><p class="note">Bấm một từ khóa để xem nó trên Google Trends; bấm ＋ để đưa vào danh sách mặt hàng ở tab Kinh doanh.</p></div>
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
+    <div class="box"><h3>Kinh doanh</h3><ul class="sig" id="n-kinhdoanh"></ul></div>
+    <div class="box"><h3>Công nghệ thông tin</h3><ul class="sig" id="n-congnghe"></ul></div>
+    <div class="box"><h3>Công nghệ thế giới</h3><ul class="sig" id="n-thegioi"></ul></div>
+  </div>
+</section>
+
+<section class="tab" id="t-kinh-doanh">
+  <div class="bar"><h2>Mặt hàng kinh doanh</h2></div>
+  <form id="k-form" class="box"><div class="form" style="margin:0">
+    <div><label for="k-ten">Mặt hàng / từ khóa</label><input id="k-ten" required placeholder="Ví dụ: máy lọc không khí"></div>
+    <div><label for="k-nhap">Giá nhập dự kiến (đ)</label><input id="k-nhap" type="number" inputmode="numeric"></div>
+    <div><label for="k-ban">Giá bán dự kiến (đ)</label><input id="k-ban" type="number" inputmode="numeric"></div>
+    <div><label for="k-ghi">Ghi chú</label><input id="k-ghi" placeholder="Nguồn hàng, khách mục tiêu…"></div>
+    <div style="align-self:end"><button type="submit">Thêm mặt hàng</button></div></div></form>
+  <div class="cards" id="k-list"></div>
+  <div class="box" style="margin-top:18px"><h3>Gợi ý ngành hàng để tìm</h3><p class="note" style="margin-top:-6px">Bấm để thêm vào danh sách, rồi dùng các nút tìm nhanh.</p><div class="row" id="k-goiy"></div></div>
+</section>
+
 <p class="note" style="border-top:1px solid var(--line);padding-top:14px">Giá tự cập nhật khoảng 30 phút một lần trong giờ hành chính, từ SJC, DOJI, PNJ, Bảo Tín Minh Châu, Yahoo Finance, VNDirect, CoinGecko, Binance. Tín hiệu là chỉ báo kỹ thuật tính tự động, chỉ để tham khảo, không phải khuyến nghị mua bán. <span id="src-st"></span></p>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
