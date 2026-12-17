@@ -783,7 +783,6 @@ renderVT();
 
 // ====== Giá dầu diesel ======
 let FUEL = null, fuP = store.get('fu_p', 'do05');
-const FU_SET = Object.assign({ xe: 24, km: 6000, dm: 35, vung: 'v1', ck: 0 }, store.get('fu_set', {}));
 const FUN = { do05: 'DO 0,05S-II', do001: 'DO 0,001S-V', ron95_3: 'RON 95-III', e5: 'E5 RON 92' };
 function renderFuel() {
   if (!FUEL) return;
@@ -794,25 +793,7 @@ function renderFuel() {
     return `<div class="tile" data-fu="${k}" style="cursor:pointer;${k === fuP ? 'border-color:var(--acc)' : ''}"><span class="note">${esc(t)}</span><b>${num(cur[k].v1, 0)}</b><span class="note">đ/lít · vùng 2: ${num(cur[k].v2, 0)}</span><br>${ch == null ? '' : `<span class="${ch > 0 ? 'down' : ch < 0 ? 'up' : 'mut'}">${ch > 0 ? '▲ +' : ch < 0 ? '▼ ' : '= '}${num(ch, 0)} đ so với kỳ trước</span>`}</div>`; }).join('');
   $('fu-p').innerHTML = `<span class="note">Biểu đồ: <b>${esc(FUN[fuP])}</b>, giá vùng 1 qua các kỳ điều chỉnh.</span>`;
   chart($('fu-ch'), [{ pts: H.map(h => ({ l: dmy(h.d), v: h[fuP] })), color: '#c96b3c', solid: 1 }]);
-  fuCalc();
 }
-function fuCalc() {
-  if (!FUEL) return;
-  const g = id => +$(id).value || 0, S = { xe: g('fu-xe'), km: g('fu-km'), dm: g('fu-dm'), vung: $('fu-vung').value, ck: g('fu-ck') };
-  store.set('fu_set', S);
-  const cur = FUEL.current?.prices?.do05, H = (FUEL.history || []).filter(h => h.do05 != null);
-  if (!cur) { $('fu-out').innerHTML = ''; return; }
-  const price = (S.vung === 'v2' ? cur.v2 || cur.v1 : cur.v1) - S.ck, lit = S.xe * S.km * S.dm / 100, cost = lit * price;
-  const prev = H.at(-2)?.do05, d1 = prev ? (H.at(-1).do05 - prev) * lit : null;
-  const yAgo = H.filter(h => h.d <= new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10)).at(-1)?.do05 ?? H[0]?.do05;
-  const mx = Math.max(...H.map(h => h.do05)), mn = Math.min(...H.map(h => h.do05));
-  $('fu-out').innerHTML = `<p>Đội ${num(S.xe, 0)} xe dùng khoảng <b>${num(lit, 0)} lít/tháng</b> → chi phí dầu <b>${num(cost / 1e6, 1)} triệu đ/tháng</b> (giá ${num(price, 0)} đ/lít${S.ck ? ' sau chiết khấu' : ''}).</p>
-    ${d1 != null ? `<p>Kỳ điều chỉnh gần nhất làm chi phí ${d1 > 0 ? 'tăng' : 'giảm'} <b class="${d1 > 0 ? 'down' : 'up'}">${num(Math.abs(d1) / 1e6, 1)} triệu đ/tháng</b>.</p>` : ''}
-    ${yAgo ? `<p>So với mốc đầu dữ liệu (${num(yAgo, 0)} đ/lít): ${(H.at(-1).do05 - yAgo) >= 0 ? 'đắt hơn' : 'rẻ hơn'} ${num(Math.abs(H.at(-1).do05 - yAgo) * lit / 1e6, 1)} triệu đ/tháng. Khoảng giá trong dữ liệu: ${num(mn, 0)}–${num(mx, 0)} đ/lít.</p>` : ''}
-    <p class="note">Mỗi 1.000 đ/lít thay đổi ≈ ${num(lit * 1000 / 1e6, 1)} triệu đ/tháng với đội xe này. Dùng để tham khảo khi báo giá cước.</p>`;
-}
-$('fu-xe').value = FU_SET.xe; $('fu-km').value = FU_SET.km; $('fu-dm').value = FU_SET.dm; $('fu-vung').value = FU_SET.vung; $('fu-ck').value = FU_SET.ck || '';
-$('fu-f').oninput = fuCalc; $('fu-f').onsubmit = e => e.preventDefault();
 $('fu-tiles').onclick = e => { const t = e.target.closest('[data-fu]'); if (t) { fuP = t.dataset.fu; store.set('fu_p', fuP); renderFuel(); } };
 fetch(`https://raw.githubusercontent.com/${REPO}/main/data/fuel.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
   .then(j => j || fetch('data/fuel.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null))
