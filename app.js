@@ -507,7 +507,7 @@ async function openPanel(i) {
   const show = async t => {
     for (const b of el.querySelectorAll('[data-pt]')) b.setAttribute('aria-pressed', b.dataset.pt === t);
     body.innerHTML = '';
-    if (t === 'xh') { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'Mức độ người Việt tìm “' + x.ten + '” trên Google 12 tháng qua (100 = cao nhất), và các từ khóa liên quan đang tăng.'; body.append(p, trendsFrame('TIMESERIES', x.ten), trendsFrame('RELATED_QUERIES', x.ten)); return; }
+    if (t === 'xh') { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'Mức độ người Việt tìm “' + x.ten + '” trên Google 12 tháng qua (100 = cao nhất), và các từ khóa liên quan đang tăng.'; const fb = document.createElement('p'); fb.className = 'note'; const al = document.createElement('a'); al.href = 'https://trends.google.com/explore?geo=VN&date=today%2012-m&q=' + encodeURIComponent(x.ten); al.target = '_blank'; al.rel = 'noopener'; al.textContent = 'Khung không hiện? Mở trên Google Trends'; fb.append(al); body.append(p, trendsFrame('TIMESERIES', x.ten), trendsFrame('RELATED_QUERIES', x.ten), fb); return; }
     if (!CSE_CX) { body.innerHTML = '<div class="empty" style="font-size:14px">Để hiện kết quả từ Facebook, Shopee, Lazada, Chợ Tốt ngay tại đây, cần một mã tìm kiếm Google miễn phí (làm một lần). Nhắn Claude “tạo mã tìm kiếm Google cho app” khi đang mở Chrome có khung Claude. Trong lúc chờ, dùng các nút tìm nhanh ở trên hoặc tab “Mức quan tâm”.</div>'; return; }
     const box = document.createElement('div'); box.id = 'cse-' + i; body.append(box);
     await loadCSE();
