@@ -440,6 +440,7 @@ async function loadPlots() {
     }
   } else plots = store.get('plots', []);
   renderPlots();
+  loadPrices();
 }
 async function savePlot(p) {
   if (sb && user) {
@@ -449,6 +450,55 @@ async function savePlot(p) {
   } else { if (!p.id) p.id = 'l' + Date.now(); store.set('plots', plots); }
 }
 async function delPlot(p) { plots = plots.filter(x => x !== p); if (sb && user && !String(p.id).startsWith('l')) await sb.from('dt_plots').delete().eq('id', p.id); else store.set('plots', plots); }
+
+// ====== Bản đồ giá: mỗi lần ghi giá là một điểm lưu riêng, xóa tin/lô đất vẫn còn ======
+let prices = [], mapMode = store.get('map_mode', 'so'), priceRange_ = store.get('price_rg', 'all');
+async function loadPrices() {
+  if (sb && user) { const { data } = await sb.from('dt_price').select('id,data').order('created_at'); prices = (data || []).map(r => ({ ...r.data, id: r.id })); }
+  else prices = store.get('prices', []);
+  // Lần đầu: lấy các lần ghi giá cũ trong sổ làm điểm giá
+  if (!prices.length && plots.some(p => (p.obs || []).length)) for (const p of plots) for (const o of p.obs || []) await addPrice(p, o, true);
+  drawPins(); renderPriceAreas();
+}
+async function addPrice(p, o, quiet) {
+  const don = dg(o, p);
+  const x = { d: o.d || today10(), lat: p.lat ?? null, lng: p.lng ?? null, gia_ty: o.gia_ty ?? null, don_gia: don != null ? Math.round(don * 10) / 10 : null, dt: p.dt ?? null, loai: p.loai || '', ten: p.ten || '', dia_chi: p.dia_chi || '', nguon: o.nguon || '', url: p.url || '', plot: p.id || null, luc: new Date().toISOString() };
+  if (x.don_gia == null && x.gia_ty == null) return;
+  if (sb && user) { const { data } = await sb.from('dt_price').insert({ data: x }).select('id').single(); if (data) x.id = data.id; }
+  prices.push(x); if (!(sb && user)) store.set('prices', prices);
+  if (!quiet) { drawPins(); renderPriceAreas(); }
+}
+async function movePrices(p) { // chỉ sửa vị trí khi anh chỉnh lại tọa độ của chính lô đó
+  for (const x of prices.filter(x => x.plot && x.plot === p.id)) { x.lat = p.lat; x.lng = p.lng; if (sb && user && x.id) { const { id, ...d } = x; await sb.from('dt_price').update({ data: d }).eq('id', id); } }
+  if (!(sb && user)) store.set('prices', prices);
+}
+const areaOf = x => { const a = String(x.dia_chi || '').split(',').map(t => t.trim()).filter(t => t && !/hải phòng|việt nam/i.test(t)); return a.at(-1) || 'Không rõ'; };
+const inRange = x => priceRange_ === 'all' || x.d >= new Date(Date.now() - +priceRange_ * 30.4 * 864e5).toISOString().slice(0, 10);
+const median = a => { const b = [...a].sort((x, y) => x - y), m = b.length >> 1; return b.length ? (b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2) : null; };
+function priceColor(v, lo, hi) { const t = hi > lo ? Math.min(1, Math.max(0, (v - lo) / (hi - lo))) : .5; const h = 130 - t * 130; return `hsl(${h} 75% 42%)`; }
+function renderPriceAreas() {
+  const el = $('pm-areas'); if (!el) return;
+  const pts = prices.filter(x => x.don_gia != null && inRange(x)), g = {};
+  for (const x of pts) (g[areaOf(x)] ||= []).push(x);
+  const rows = Object.entries(g).map(([k, a]) => ({ k, n: a.length, med: median(a.map(x => x.don_gia)), lo: Math.min(...a.map(x => x.don_gia)), hi: Math.max(...a.map(x => x.don_gia)), last: a.map(x => x.d).sort().at(-1) })).sort((a, b) => b.med - a.med);
+  el.innerHTML = rows.length ? `<table><thead><tr><th>Khu vực</th><th class="n">Trung vị tr/m²</th><th class="n">Thấp–cao</th><th class="n">Số điểm</th><th>Gần nhất</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.k)}</td><td class="n"><b>${num(r.med, 1)}</b></td><td class="n">${num(r.lo, 1)}–${num(r.hi, 1)}</td><td class="n">${r.n}</td><td>${esc(dmy(r.last))}</td></tr>`).join('')}</tbody></table>` : '<p class="note">Chưa có điểm giá nào có đơn giá (cần giá và diện tích).</p>';
+  $('pm-count').textContent = `${prices.length} điểm giá đã lưu${prices.length ? ' · từ ' + dmy(prices.map(x => x.d).sort()[0]) : ''}`;
+}
+function drawPriceLayer(fit) {
+  const pts = prices.filter(x => x.lat != null && x.don_gia != null && inRange(x));
+  const vals = pts.map(x => x.don_gia).sort((a, b) => a - b), lo = vals[Math.floor(vals.length * .1)] ?? 0, hi = vals[Math.floor(vals.length * .9)] ?? 1, b = [];
+  for (const x of pts) {
+    const m = L.circleMarker([x.lat, x.lng], { radius: 9, color: '#fff', weight: 2, fillColor: priceColor(x.don_gia, lo, hi), fillOpacity: .9 }).addTo(layer);
+    const el = document.createElement('div'); el.style.maxWidth = '230px';
+    const h = document.createElement('b'); h.textContent = `${num(x.don_gia, 1)} tr/m²`; el.append(h);
+    const t = document.createElement('div'); t.textContent = `${x.gia_ty != null ? num(x.gia_ty) + ' tỷ · ' : ''}${x.dt ? num(x.dt, 0) + ' m² · ' : ''}ngày ${dmy(x.d)}/${String(x.d).slice(0, 4)}`; el.append(t);
+    const n = document.createElement('div'); n.style.cssText = 'font-size:12px;opacity:.75;margin-top:4px'; n.textContent = [x.ten, x.dia_chi, x.nguon].filter(Boolean).join(' · '); el.append(n);
+    if (/^https:\/\//.test(x.url || '')) { const a = document.createElement('a'); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Tin gốc (có thể đã gỡ)'; a.style.display = 'block'; a.style.marginTop = '4px'; el.append(a); }
+    m.bindPopup(el); b.push([x.lat, x.lng]);
+  }
+  $('map-note').innerHTML = pts.length ? `Bản đồ giá: ${pts.length} điểm · màu theo đơn giá <span style="color:hsl(130 75% 42%)">●</span> rẻ ≤ ${num(lo, 0)} → <span style="color:hsl(0 75% 42%)">●</span> đắt ≥ ${num(hi, 0)} tr/m². Điểm giá vẫn giữ khi anh xóa lô đất hoặc tin rao.` : 'Chưa có điểm giá có tọa độ trong khoảng thời gian này.';
+  if (b.length && fit) map.fitBounds(b, { padding: [40, 40], maxZoom: 16 });
+}
 
 function initMap() {
   if (map || !window.L) return;
@@ -467,6 +517,8 @@ const markers = new Map(); let fitted = false;
 const okImg = u => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u || '');
 function drawPins(fit) {
   if (!map) return; layer.clearLayers(); markers.clear(); const b = [];
+  if (mapMode === 'gia') { drawPriceLayer(fit); return; }
+  $('map-note').textContent = 'Chấm xanh: giá tăng so với lần ghi đầu; đỏ: giảm; xám: chưa đủ dữ liệu.';
   for (const p of plots) {
     if (p.lat == null) continue;
     const ob = [...(p.obs || [])].sort((a, z) => a.d < z.d ? -1 : 1).filter(o => dg(o, p) != null);
@@ -477,7 +529,7 @@ function drawPins(fit) {
       ? L.divIcon({ className: '', iconSize: [52, 52], iconAnchor: [26, 26], popupAnchor: [0, -24], html: `<div style="width:52px;height:52px;border-radius:50%;border:3px solid ${col};background:#fff center/cover no-repeat url('${img}');box-shadow:0 2px 6px rgba(0,0,0,.4)"></div>` })
       : L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -10], html: `<div style="width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:${col};box-shadow:0 1px 4px rgba(0,0,0,.4)"></div>` });
     const m = L.marker([p.lat, p.lng], { icon, draggable: true, title: p.ten }).addTo(layer);
-    m.on('dragend', async () => { const ll = m.getLatLng(); p.lat = ll.lat; p.lng = ll.lng; p.muc = 'anh chỉnh trên bản đồ'; await savePlot(p); renderPlots(false); });
+    m.on('dragend', async () => { const ll = m.getLatLng(); p.lat = ll.lat; p.lng = ll.lng; p.muc = 'anh chỉnh trên bản đồ'; await savePlot(p); await movePrices(p); renderPlots(false); });
     const el = document.createElement('div'); el.style.maxWidth = '240px';
     const h = document.createElement('b'); h.textContent = p.ten; el.append(h);
     const t = document.createElement('div'); t.textContent = ob.length ? `${num(dg(ob.at(-1), p), 1)} tr/m²${ch != null ? ` (${ch >= 0 ? '+' : ''}${num(ch * 100, 1)}%)` : ''}${ob.at(-1)?.gia_ty ? ' · ' + num(ob.at(-1).gia_ty) + ' tỷ' : ''}` : 'Chưa có giá'; el.append(t);
@@ -500,6 +552,10 @@ async function shrink(file) {
 }
 
 $('p-ngay').value = today10();
+function syncMapMode() { for (const b of $('pm-mode').children) b.setAttribute('aria-pressed', b.dataset.m === mapMode); $('pm-rg').hidden = mapMode !== 'gia'; $('pm-rg').value = priceRange_; }
+$('pm-mode').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; mapMode = b.dataset.m; store.set('map_mode', mapMode); syncMapMode(); initMap(); drawPins(true); };
+$('pm-rg').onchange = () => { priceRange_ = $('pm-rg').value; store.set('price_rg', priceRange_); drawPins(true); renderPriceAreas(); };
+syncMapMode();
 $('p-add').onclick = () => { $('p-form').hidden = false; $('p-ten').focus(); };
 $('p-cancel').onclick = () => { $('p-form').hidden = true; pickMarker?.remove(); };
 $('g-map').onclick = () => { initMap(); picking = true; $('map').classList.add('picking'); $('g-st').textContent = 'Bấm vào đúng vị trí trên bản đồ phía trên.'; $('map').scrollIntoView({ behavior: 'smooth' }); };
@@ -526,7 +582,7 @@ $('p-form').onsubmit = async e => {
   const g = parseFloat($('p-gia').value);
   const p = { ten: $('p-ten').value.trim(), dia_chi: $('p-dc').value.trim(), lat: c?.lat ?? null, lng: c?.lng ?? null, dt: parseFloat($('p-dt').value) || null, loai: $('p-loai').value, obs: [] };
   if (!isNaN(g)) p.obs.push({ d: $('p-ngay').value || today10(), gia_ty: g, don_gia: null, nguon: $('p-ng').value.trim() });
-  plots.push(p); await savePlot(p);
+  plots.push(p); await savePlot(p); if (p.obs[0]) await addPrice(p, p.obs[0]);
   $('p-form').reset(); $('p-ngay').value = today10(); $('p-form').hidden = true; $('g-st').textContent = ''; pickMarker?.remove();
   renderPlots();
 };
@@ -574,13 +630,15 @@ $('o-plot').addEventListener('click', async e => {
   }
   if (b.dataset.a === 'fix') { const f = card.querySelector('.geof'); f.hidden = !f.hidden; return; }
   if (b.dataset.a === 'del') { if (b.dataset.c) { await delPlot(p); openPlot = -1; renderPlots(); } else { b.dataset.c = 1; b.textContent = 'Bấm lần nữa để xóa'; } return; }
-  if (b.dataset.a === 'pin') { b.disabled = true; st.textContent = 'Đang tìm…'; try { const g = await geocode(p.dia_chi); if (!g) throw 0; p.lat = g.lat; p.lng = g.lng; await savePlot(p); renderPlots(); } catch { st.className = 'status err'; st.textContent = 'Không tìm được địa chỉ. Dùng “Sửa tọa độ”.'; b.disabled = false; } }
+  if (b.dataset.a === 'pin') { b.disabled = true; st.textContent = 'Đang tìm…'; try { const g = await geocode(p.dia_chi); if (!g) throw 0; p.lat = g.lat; p.lng = g.lng; await savePlot(p); await movePrices(p); renderPlots(); } catch { st.className = 'status err'; st.textContent = 'Không tìm được địa chỉ. Dùng “Sửa tọa độ”.'; b.disabled = false; } }
 });
 $('o-plot').addEventListener('submit', async e => {
   e.preventDefault(); const f = e.target; const p = plots[+f.closest('[data-i]').dataset.i]; if (!p) return;
   if (f.classList.contains('geof')) { const c = coords(f.td.value); if (!c) { f.td.value = ''; f.td.placeholder = 'Không đọc được tọa độ'; return; } p.lat = c.lat; p.lng = c.lng; }
   else { const g = parseFloat(f.g.value), u = parseFloat(f.u.value); if (isNaN(g) && isNaN(u)) return; (p.obs ||= []).push({ d: f.d.value || today10(), gia_ty: isNaN(g) ? null : g, don_gia: isNaN(u) ? null : u, nguon: f.n.value.trim() }); }
-  await savePlot(p); renderPlots();
+  await savePlot(p);
+  if (f.classList.contains('geof')) await movePrices(p); else await addPrice(p, p.obs.at(-1));
+  renderPlots();
 });
 
 // Tìm nhanh
@@ -654,7 +712,7 @@ function renderListings() {
     const p = { ten: t.tieu_de, dia_chi: `${t.dia_chi ? t.dia_chi + ', ' : ''}${t.phuong}, Hải Phòng`, url: t.url, lat: t.lat ?? null, lng: t.lng ?? null, dt: t.dt, loai: 'Đất nền / thổ cư', obs: [{ d: t.ngay || today10(), gia_ty: t.gia_ty, don_gia: null, nguon: 'Tin ' + (SRC[t.src] || t.src) }] };
     if (p.lat == null) { try { const g = await geocode(p.dia_chi); if (g) { p.lat = g.lat; p.lng = g.lng; p.muc = g.how; } } catch {} }
     if (p.lat == null) { try { const g = await geocode(`${t.phuong}, Hải Phòng`); if (g) { p.lat = g.lat; p.lng = g.lng; p.muc = 'trung tâm phường'; } } catch {} }
-    plots.push(p); await savePlot(p); renderPlots(false); renderListings();
+    plots.push(p); await savePlot(p); await addPrice(p, p.obs[0]); renderPlots(false); renderListings();
     if (p.lat != null) focusPlot(p); else { b.textContent = 'Đã thêm vào sổ (chưa có tọa độ)'; }
   };
 }
@@ -671,17 +729,19 @@ function renderNews() {
   const it = NEWS.items.filter(i => !q || i.title.toLowerCase().includes(q));
   $('n-info').textContent = 'Cập nhật ' + ago(NEWS.updated) + ' trước · nguồn: Google Trends, VnExpress, Tuổi Trẻ, Hacker News, TechCrunch.';
   $('n-trends').innerHTML = it.filter(i => i.cat === 'trends').map(i => `<span style="display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden"><a href="https://trends.google.com/explore?geo=VN&q=${encodeURIComponent(i.title)}" target="_blank" rel="noopener" style="padding:8px 12px;text-decoration:none;font-weight:600">${esc(i.title)}${i.traffic ? ` <small class="mut">${esc(i.traffic)}</small>` : ''}</a><button class="ghost sm" data-add="${esc(i.title)}" style="border-radius:0;border:0;border-left:1px solid var(--line)" aria-label="Thêm ${esc(i.title)} vào mặt hàng">＋</button></span>`).join('') || '<span class="note">Không có từ khóa khớp.</span>';
-  for (const c of ['kinhdoanh', 'congnghe', 'thegioi']) $('n-' + c).innerHTML = it.filter(i => i.cat === c).sort((a, b) => String(b.t).localeCompare(String(a.t))).slice(0, 15).map(i => `<li><i class="mut">•</i><span><a href="${/^https?:\/\//.test(i.link) ? esc(i.link) : '#'}" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:none;font-weight:500">${esc(i.title)}</a><br><small class="mut">${esc(i.src)} · ${esc(ago(i.t))} trước</small></span></li>`).join('') || '<li class="note">Không có tin khớp.</li>';
+  for (const c of ['kinhdoanh', 'congnghe', 'thegioi']) $('n-' + c).innerHTML = it.filter(i => i.cat === c).sort((a, b) => String(b.t).localeCompare(String(a.t))).slice(0, 15).map(i => `<li><i class="mut">•</i><span><a href="${/^https?:\/\//.test(i.link) ? esc(i.link) : '#'}" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:none;font-weight:500">${esc(i.title)}</a><br><small class="mut">${esc(i.src)} · ${esc(ago(i.t))} trước</small></span>${saveBtn(i)}</li>`).join('') || '<li class="note">Không có tin khớp.</li>';
 }
 $('n-q').addEventListener('input', renderNews);
 $('n-trends').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) { addItem({ ten: b.dataset.add }); b.textContent = '✓'; } });
-fetch(`https://raw.githubusercontent.com/${REPO}/main/data/news.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j) { NEWS = j; renderNews(); renderVT(); renderPLNews(); } else $('n-info').textContent = 'Bộ cập nhật chưa lấy tin lần nào.'; }).catch(() => {});
+fetch(`https://raw.githubusercontent.com/${REPO}/main/data/news.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(j => j || fetch('data/news.json?t=' + Date.now()).then(r => r.ok ? r.json() : null).catch(() => null)).then(j => { if (j) { NEWS = j; renderNews(); renderVT(); renderPLNews(); } else $('n-info').textContent = 'Bộ cập nhật chưa lấy tin lần nào.'; }).catch(() => {});
 
 // ====== Vận tải ======
 const KW0 = ['Hải Phòng', 'container', 'Đình Vũ', 'Lạch Huyện', 'xăng dầu', 'diesel', 'BOT', 'cao tốc', 'tải trọng', 'đăng kiểm', 'cước', 'khu công nghiệp', 'xe tải', 'logistics'];
 let kws = store.get('vt_kw', KW0.map(k => ({ k, on: true })));
 const linkOk = l => /^https?:\/\//.test(l) ? l : '#';
-const newsLi = i => `<li><i class="mut">${i.hot ? '★' : '•'}</i><span><a href="${esc(linkOk(i.link))}" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:none;font-weight:${i.hot ? 700 : 500}">${esc(i.title)}</a><br><small class="mut">${esc(i.bao || i.src)} · ${esc(ago(i.t))} trước${i.hit ? ' · ' + esc(i.hit) : ''}</small></span></li>`;
+const savedLinks = () => new Set(docs.map(d => d.url).filter(Boolean));
+const saveBtn = i => { const on = savedLinks().has(i.link); return `<button type="button" class="ghost sm svn" data-svn="${esc(i.link)}" aria-pressed="${on}" aria-label="${on ? 'Đã lưu' : 'Lưu để tìm lại'}" title="${on ? 'Đã lưu' : 'Lưu để tìm lại'}">${on ? '📌' : '☆'}</button>`; };
+const newsLi = i => `<li><i class="mut">${i.hot ? '★' : '•'}</i><span style="flex:1"><a href="${esc(linkOk(i.link))}" target="_blank" rel="noopener" style="color:var(--ink);text-decoration:none;font-weight:${i.hot ? 700 : 500}">${esc(i.title)}</a><br><small class="mut">${esc(i.bao || i.src)} · ${esc(ago(i.t))} trước${i.hit ? ' · ' + esc(i.hit) : ''}</small></span>${saveBtn(i)}</li>`;
 function uniq(arr) { const seen = new Set(); return arr.filter(i => { const k = i.title.toLowerCase().replace(/\W+/g, ' ').slice(0, 80); if (seen.has(k)) return false; seen.add(k); return true; }); }
 function renderVT() {
   $('v-kw').innerHTML = kws.map((x, n) => `<button class="${x.on ? '' : 'ghost'} sm" data-kw="${n}" aria-pressed="${x.on}">${esc(x.k)}</button>`).join('');
@@ -741,17 +801,44 @@ async function loadDocs() {
   else docs = store.get('docs', []);
   renderDocs();
 }
+const NHOM = { phapluat: '⚖️ Pháp luật', vantai: '🚛 Vận tải', kinhdoanh: '💼 Kinh doanh', congnghe: '💻 Công nghệ', khac: '📄 Khác' };
+let docF = 'all';
 function renderDocs() {
-  $('d-list').innerHTML = docs.map((d, n) => `<li><i class="mut">📄</i><span style="flex:1">${d.url ? `<a href="${esc(linkOk(d.url))}" target="_blank" rel="noopener" style="font-weight:600">${esc(d.ten)}</a>` : `<b>${esc(d.ten)}</b>`}${d.so ? ` <small class="mut">· ${esc(d.so)}</small>` : ''}${d.hl ? ` <small class="mut">· hiệu lực ${esc(d.hl.split('-').reverse().join('/'))}</small>` : ''}${d.ghi ? `<br><small>${esc(d.ghi)}</small>` : ''}</span><button class="ghost sm" data-del="${n}" aria-label="Xóa ${esc(d.ten)}">Xóa</button></li>`).join('') || '<li class="note">Chưa lưu văn bản nào.</li>';
+  const q = ($('d-q')?.value || '').trim().toLowerCase();
+  const cnt = {}; for (const d of docs) cnt[d.nhom || 'phapluat'] = (cnt[d.nhom || 'phapluat'] || 0) + 1;
+  if ($('d-flt')) $('d-flt').innerHTML = [['all', 'Tất cả', docs.length], ...Object.entries(NHOM).filter(([k]) => cnt[k]).map(([k, t]) => [k, t, cnt[k]])].map(([k, t, n]) => `<button type="button" class="${k === docF ? '' : 'ghost'} sm" data-f="${k}">${t} (${n})</button>`).join('');
+  const rows = docs.map((d, n) => ({ d, n })).filter(({ d }) => (docF === 'all' || (d.nhom || 'phapluat') === docF) && (!q || [d.ten, d.so, d.ghi].join(' ').toLowerCase().includes(q)));
+  $('d-list').innerHTML = rows.map(({ d, n }) => `<li><i class="mut">${(NHOM[d.nhom || 'phapluat'] || '📄').split(' ')[0]}</i><span style="flex:1">${d.url ? `<a href="${esc(linkOk(d.url))}" target="_blank" rel="noopener" style="font-weight:600">${esc(d.ten)}</a>` : `<b>${esc(d.ten)}</b>`}${d.so ? ` <small class="mut">· ${esc(d.so)}</small>` : ''}${d.hl ? ` <small class="mut">· hiệu lực ${esc(d.hl.split('-').reverse().join('/'))}</small>` : ''}${d.ghi ? `<br><small>${esc(d.ghi)}</small>` : ''}${d.luc ? `<br><small class="mut">Lưu ngày ${esc(d.luc.slice(0, 10).split('-').reverse().join('/'))}</small>` : ''}</span><button class="ghost sm" data-del="${n}" aria-label="Xóa ${esc(d.ten)}">Xóa</button></li>`).join('') || `<li class="note">${docs.length ? 'Không có mục khớp.' : 'Chưa lưu gì. Bấm ☆ cạnh tin ở các mục Pháp luật, Vận tải, Xu hướng để lưu vào đây.'}</li>`;
+  if ($('v-saved')) { const vs = docs.filter(d => d.nhom === 'vantai'); $('v-saved').innerHTML = vs.length ? vs.slice(0, 8).map(d => `<li><i class="mut">📌</i><span><a href="${esc(linkOk(d.url))}" target="_blank" rel="noopener">${esc(d.ten)}</a><br><small class="mut">${esc(d.ghi || '')}</small></span></li>`).join('') + (vs.length > 8 ? `<li class="note">Xem đủ ${vs.length} tin ở mục Pháp luật → Đã lưu.</li>` : '') : '<li class="note">Bấm ☆ cạnh một tin để lưu lại.</li>'; }
 }
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-svn]'); if (!b) return;
+  const link = b.dataset.svn, have = docs.find(d => d.url === link);
+  b.disabled = true;
+  try {
+    if (have) {
+      if (sb && user && have.id) { const { error } = await sb.from('dt_docs').delete().eq('id', have.id); if (error) throw error; }
+      docs = docs.filter(d => d !== have);
+    } else {
+      const it = (NEWS?.items || []).find(i => i.link === link); if (!it) return;
+      const x = { ten: it.title, so: '', hl: '', url: link, ghi: `${it.bao || it.src}${it.t ? ' · ' + new Date(it.t).toLocaleDateString('vi-VN') : ''}`, nhom: it.cat === 'phapluat' || it.cat === 'vantai' ? it.cat : it.cat === 'kinhdoanh' ? 'kinhdoanh' : it.cat === 'congnghe' || it.cat === 'thegioi' ? 'congnghe' : 'khac', luc: new Date().toISOString() };
+      if (sb && user) { const { data, error } = await sb.from('dt_docs').insert({ data: x }).select('id').single(); if (error) throw error; x.id = data.id; }
+      docs.unshift(x);
+    }
+    if (!(sb && user)) store.set('docs', docs);
+    renderDocs(); renderVT(); renderPLNews(); renderNews();
+  } catch (er) { alert('Chưa lưu được: ' + (er.message || er)); } finally { b.disabled = false; }
+});
 $('d-f').onsubmit = async e => {
   e.preventDefault();
-  const x = { ten: $('d-ten').value.trim(), so: $('d-so').value.trim(), hl: $('d-hl').value, url: $('d-url').value.trim(), ghi: $('d-ghi').value.trim() };
+  const x = { ten: $('d-ten').value.trim(), so: $('d-so').value.trim(), hl: $('d-hl').value, url: $('d-url').value.trim(), ghi: $('d-ghi').value.trim(), nhom: 'phapluat', luc: new Date().toISOString() };
   if (!x.ten) return;
   if (sb && user) { const { data, error } = await sb.from('dt_docs').insert({ data: x }).select('id').single(); if (error) return alert('Chưa lưu được: ' + error.message); x.id = data.id; docs.unshift(x); }
   else { docs.unshift(x); store.set('docs', docs); }
   $('d-f').reset(); renderDocs();
 };
+$('d-flt')?.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { docF = b.dataset.f; renderDocs(); } });
+$('d-q')?.addEventListener('input', renderDocs);
 $('d-list').addEventListener('click', async e => {
   const b = e.target.closest('[data-del]'); if (!b) return; const d = docs[+b.dataset.del];
   if (!confirm(`Xóa "${d.ten}" khỏi danh sách?`)) return;
@@ -825,7 +912,10 @@ renderItems();
 // ====== Khởi động ======
 let dataReady = false, sessionReady = !sb, ovStarted = false;
 function tryInitOv() { if (dataReady && sessionReady && !ovStarted) { ovStarted = true; try { initOv(); } catch (e) { console.error(e); } } }
-function fixHeader() { const hd = $('hdr'), tk = $('tick'); if (hd && tk) hd.style.top = -(tk.offsetHeight + 24) + 'px'; }
+function fixHeader() { const hd = $('hdr'); if (hd) hd.style.top = '0px'; }
+// Cuộn xuống thì thu gọn đầu trang (ẩn dải giá), vẫn giữ nút menu ☰ luôn nhìn thấy
+let compact = false;
+addEventListener('scroll', () => { const c = scrollY > 120 ? true : scrollY < 40 ? false : compact; if (c !== compact) { compact = c; document.body.classList.toggle('compact', c); } }, { passive: true });
 // Menu chức năng bên trái: máy tính thì thu nhỏ/mở rộng, điện thoại thì trượt ra khi bấm ☰
 const wide = () => matchMedia('(min-width:1000px)').matches;
 function sideOpen(on) { document.body.classList.toggle('side-open', on); $('side-bg').hidden = !on; $('menu').setAttribute('aria-expanded', on); }

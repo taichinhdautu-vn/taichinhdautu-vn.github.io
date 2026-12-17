@@ -152,6 +152,10 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 .f-qs{border:0;padding:0;margin:0 0 12px}.f-qs legend{font-weight:600;margin-bottom:4px}.f-qs label{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:15px;font-weight:400;color:var(--ink);margin:0}.f-qs input[type=radio]{width:20px;height:20px;min-height:0;flex:none;margin:0;padding:0;accent-color:var(--acc)}
 .f-goal{padding:10px 12px;border-radius:12px;margin-bottom:10px}.f-goal.ok{background:light-dark(#e3f6ea,#123222)}.f-goal.no{background:light-dark(#fff1e0,#33240f)}
 .f-empty{text-align:center;padding:28px 16px}
+body.compact header{padding-top:8px}body.compact header h1{font-size:22px}body.compact #tick{display:none}body.compact header p#upd{display:none}
+body.compact #menu{min-height:36px;width:40px;font-size:19px}
+#pm-mode button{background:var(--card);color:var(--ink);border:1px solid var(--line)}#pm-mode button[aria-pressed=true]{background:var(--acc);color:var(--btnink);border-color:transparent}
+.sig li .svn{flex:none;min-height:34px;width:38px;padding:0;align-self:center}.sig li .svn[aria-pressed=true]{background:light-dark(#fff3d1,#3a2f10)}
 </style>
 </head>
 <body>
@@ -278,6 +282,8 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 <section class="tab" id="t-bds">
   <div class="bar"><h2>Sổ theo dõi giá đất</h2><button id="p-add">+ Thêm vị trí</button></div>
   <div class="box" id="auth"></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:8px"><div class="seg" id="pm-mode" style="margin:0" role="group" aria-label="Lớp bản đồ"><button type="button" class="sm" data-m="so">📍 Sổ theo dõi</button><button type="button" class="sm" data-m="gia">🗺️ Bản đồ giá</button></div>
+   <select id="pm-rg" aria-label="Khoảng thời gian" style="max-width:180px"><option value="all">Mọi thời gian</option><option value="3">3 tháng gần đây</option><option value="6">6 tháng</option><option value="12">12 tháng</option><option value="24">24 tháng</option></select></div>
   <div id="map" role="application" aria-label="Bản đồ vị trí các mảnh đất"></div>
   <p class="note" id="map-note">Chấm xanh: giá tăng so với lần ghi đầu; đỏ: giảm; xám: chưa đủ dữ liệu.</p>
 
@@ -300,6 +306,8 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
   </form>
 
   <div id="o-plot"></div>
+  <div class="box" style="margin-top:18px"><h3>Giá đất theo khu vực</h3><p class="note" id="pm-count" style="margin-top:-6px"></p><div class="scroll" id="pm-areas"></div>
+   <p class="note">Tổng hợp từ mọi lần anh ghim tin hoặc ghi giá. Mỗi điểm giá được lưu riêng nên xóa tin rao hay xóa lô đất trong sổ cũng không mất dữ liệu bản đồ giá.</p></div>
 
   <div class="box" style="margin-top:18px"><h3>Tìm tin rao</h3>
     <form id="q-form" class="form" style="margin-bottom:10px">
@@ -356,6 +364,7 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
     <div class="box"><h3>Container, cảng, cước biển</h3><ul class="sig" id="v-a"></ul></div>
     <div class="box"><h3>Xăng dầu, phí đường, logistics</h3><ul class="sig" id="v-b"></ul></div>
   </div>
+  <div class="box" style="margin-top:12px"><h3>📌 Tin vận tải đã lưu</h3><ul class="sig" id="v-saved"></ul></div>
 </section>
 
 <section class="tab" id="t-phap-luat">
@@ -364,11 +373,15 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
    <div class="row"><input id="pl-q" placeholder="Ví dụ: hóa đơn điện tử, tải trọng xe, thuế TNDN…" style="flex:1;min-width:220px" required><button type="submit">Tìm</button></div>
    <div class="row" style="margin-top:8px" id="pl-src"></div>
    <p class="note">Tìm trên các cơ sở dữ liệu văn bản: Cơ sở dữ liệu quốc gia về văn bản pháp luật (vbpl.vn), Cổng thông tin Chính phủ, Thư viện Pháp luật. Luôn kiểm tra văn bản <b>còn hiệu lực</b> và đã bị sửa đổi chưa trước khi áp dụng.</p></form>
+  <p class="note"><a href="#phap-luat" onclick="setTimeout(()=>document.getElementById('d-box').scrollIntoView({behavior:'smooth'}),50)">📌 Xem mục đã lưu</a></p>
   <div class="box"><h3>Văn bản mới & quy định sắp có hiệu lực</h3><p class="note" id="pl-info" style="margin-top:-6px"></p><ul class="sig" id="pl-news"></ul></div>
   <h3>Danh mục luật theo lĩnh vực</h3>
   <p class="note" style="margin-top:-6px">Bấm tên để tìm bản mới nhất. Danh mục chỉ là tên lĩnh vực; số hiệu và năm ban hành thay đổi theo từng lần sửa đổi nên app không ghi cố định.</p>
   <div class="cards" id="pl-cat" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"></div>
-  <div class="box" style="margin-top:18px"><h3>Văn bản của tôi</h3><p class="note" style="margin-top:-6px">Lưu các văn bản anh hay dùng, kèm ghi chú và ngày hiệu lực.</p>
+  <div class="box" style="margin-top:18px" id="d-box"><h3>📌 Đã lưu: văn bản & tin tức</h3><p class="note" style="margin-top:-6px">Mọi tin anh bấm ☆ ở Pháp luật, Vận tải, Xu hướng đều nằm ở đây. Có thể tự thêm văn bản bên dưới.</p>
+   <input id="d-q" type="search" placeholder="Tìm trong mục đã lưu…" style="margin-bottom:8px"><div class="seg" id="d-flt"></div>
+   <ul class="sig" id="d-list" style="margin:8px 0 14px"></ul>
+   <details><summary><b>+ Thêm văn bản thủ công</b></summary>
    <form id="d-f" class="form" style="margin:0">
     <div><label for="d-ten">Tên / trích yếu</label><input id="d-ten" required placeholder="Nghị định về hóa đơn, chứng từ"></div>
     <div><label for="d-so">Số hiệu</label><input id="d-so" placeholder="Ví dụ: 123/2020/NĐ-CP"></div>
@@ -376,7 +389,7 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
     <div><label for="d-url">Link</label><input id="d-url" type="url" placeholder="https://…"></div>
     <div><label for="d-ghi">Ghi chú</label><input id="d-ghi" placeholder="Điều khoản cần nhớ…"></div>
     <div style="align-self:end"><button type="submit">Lưu văn bản</button></div></form>
-   <ul class="sig" id="d-list" style="margin-top:12px"></ul></div>
+   </details></div>
   <p class="note">Đây là công cụ tra cứu, không thay thế ý kiến luật sư hay cơ quan thuế.</p>
 </section>
 
@@ -385,7 +398,7 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=29"></script>
+<script src="app.js?v=31"></script>
 <script src="fin.js?v=3"></script>
 </body>
 </html>
