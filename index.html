@@ -127,7 +127,15 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
         <svg class="chart" id="c-chart"></svg><p class="note">Đường đậm: giá đóng cửa. Đường mảnh: trung bình 20 phiên (MA20).</p></div>
       <div class="box"><h3>Mã theo dõi</h3><p class="note" style="margin-top:-6px">Bấm một dòng để xem biểu đồ và tín hiệu của mã đó.</p><div id="c-table"></div></div>
     </div>
-    <div><div class="box"><h3 id="c-sigt">Tín hiệu</h3><ul class="sig" id="c-sig"></ul></div></div>
+    <div><div class="box"><h3 id="c-sigt">Tín hiệu</h3><ul class="sig" id="c-sig"></ul></div>
+      <div class="box" id="ag-box"><h3>Hội đồng agent</h3>
+        <div id="ag-report"></div>
+        <button id="ag-go" style="width:100%">Hỏi các agent</button>
+        <p class="status" id="ag-st"></p>
+        <div id="ag-out"></div>
+        <form id="ag-chat" hidden style="margin-top:10px"><div id="ag-msgs"></div><div class="row" style="flex-wrap:nowrap"><input id="ag-q" placeholder="Hỏi thêm, ví dụ: nếu giảm về 45 thì sao?" style="flex:1"><button type="submit">Gửi</button></div></form>
+        <p class="note" style="margin-bottom:0">Agent dùng AI Gemini có tìm Google. Chỉ để tham khảo, có thể sai; không phải khuyến nghị mua bán.</p>
+      </div></div>
   </div>
 </section>
 
@@ -221,6 +229,6 @@ input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px sol
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

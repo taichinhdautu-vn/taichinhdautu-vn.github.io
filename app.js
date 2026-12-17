@@ -191,12 +191,64 @@ function selCK(sym) {
   chart($('c-chart'), withMA(it.series, cRange, '#0a8a4a'));
   $('c-sig').innerHTML = sigHTML(signals(it.series, { step: 'phiên' }));
   for (const r of $('c-table').querySelectorAll('tr.pick')) r.classList.toggle('sel', r.dataset.sym === sym);
+  if (typeof agReset === 'function') try { agReset(); } catch {}
 }
 for (const id of ['c-tiles', 'c-table']) {
   $(id).addEventListener('click', e => { const t = e.target.closest('[data-sym]'); if (t) { selCK(t.dataset.sym); if (id === 'c-table') $('c-title').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
   $(id).addEventListener('keydown', e => { const t = e.target.closest('[data-sym]'); if (t && e.key === 'Enter') selCK(t.dataset.sym); });
 }
 segPick($('c-range'), 'r', r => { cRange = +r; selCK(cSel); });
+
+// ---- Hội đồng agent ----
+let agHist = [], agCtx = null, REPORT = null;
+function ctxFor(it) {
+  const s = it.series, c = s.map(p => p.c), last = c.at(-1);
+  const v = s.map(p => p.v).filter(Boolean);
+  return { ma: it.sym, ten: it.ten || it.sym, phien_cuoi: s.at(-1)?.d, gia: last, ma20: sma(c, 20).at(-1), ma50: sma(c, 50).at(-1), rsi14: rsi(c), thay_doi_pct: { '1_phien': chgN(c, 1), '1_tuan': chgN(c, 5), '1_thang': chgN(c, 21), '3_thang': chgN(c, 63) }, cao_nhat: Math.max(...c), thap_nhat: Math.min(...c), kl_so_tb20: v.length > 21 ? v.at(-1) / (v.slice(-21, -1).reduce((a, b) => a + b, 0) / 20) : null, gia_10_phien: c.slice(-10), don_vi: it.ten ? 'điểm' : 'nghìn đồng' };
+}
+function agReset() {
+  agHist = []; $('ag-out').innerHTML = ''; $('ag-msgs').innerHTML = ''; $('ag-chat').hidden = true; $('ag-st').textContent = '';
+  $('ag-go').textContent = 'Hỏi các agent về ' + cSel;
+  const r = REPORT?.ma?.[cSel];
+  $('ag-report').innerHTML = r ? `<div style="background:var(--card);border-radius:10px;padding:10px;margin-bottom:10px"><b>Báo cáo sáng ${esc(dmy(REPORT.ngay || ''))}</b> <span class="note">(Claude viết)</span><p style="margin:6px 0 0;font-size:15px">${esc(r.tom_tat || '')}</p>${(r.theo_doi || []).length ? `<ul class="pts" style="font-size:14px">${r.theo_doi.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${(r.nguon || []).filter(s => /^https:\/\//.test(s.url || '')).slice(0, 4).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" style="font-size:13px;margin-right:8px">${esc(s.ten || 'Nguồn')}</a>`).join('')}</div>` : '';
+}
+async function agCall(body) {
+  if (!sb) throw new Error('Chưa kết nối máy chủ.');
+  if (!user) throw new Error('Cần đăng nhập (tab Bất động sản) để dùng agent.');
+  const { data, error } = await sb.functions.invoke('stock-agent', { body });
+  if (error) { let m = error.message; try { const j = await error.context.json(); m = j.error || m; } catch {} throw new Error(m === 'missing_key' ? 'Chưa gắn khóa Gemini trên Supabase.' : /429|quota/i.test(m) ? 'Hết lượt miễn phí của Gemini, thử lại sau ít phút.' : m); }
+  return data;
+}
+const DIEM = d => d == null ? '' : `<span class="${d > 0 ? 'up' : d < 0 ? 'down' : 'mut'}" style="font-weight:700">${d > 0 ? '+' : ''}${esc(d)}</span>`;
+$('ag-go').onclick = async () => {
+  const it = (D.indices || []).find(i => i.sym === cSel) || (D.stocks || []).find(s => s.sym === cSel); if (!it) return;
+  agCtx = ctxFor(it); const b = $('ag-go'); b.disabled = true; const t0 = Date.now();
+  const tick = setInterval(() => $('ag-st').textContent = `4 agent đang phân tích ${cSel}… ${Math.round((Date.now() - t0) / 1000)} giây`, 1000);
+  try {
+    const r = await agCall({ sym: cSel, mode: 'analyze', context: agCtx }); const d = r.data;
+    $('ag-st').textContent = '';
+    if (!d) { $('ag-out').innerHTML = `<p style="white-space:pre-wrap">${esc(r.text)}</p>`; }
+    else {
+      const k = d.ky_thuat || {}, c = d.co_ban || {}, x = d.rui_ro || {}, t = d.tong_hop || {};
+      const card = (ten, body) => `<div style="border-top:1px solid var(--line);padding:10px 0"><b>${ten}</b><div style="font-size:15px;margin-top:4px">${body}</div></div>`;
+      $('ag-out').innerHTML = `<div style="padding:10px;border-radius:10px;background:var(--card);margin-bottom:6px"><small class="mut">Agent tổng hợp</small><div style="font:700 22px/1.2 'Inter Tight',sans-serif" class="${/tích cực/i.test(t.xu_huong) ? 'up' : /tiêu cực/i.test(t.xu_huong) ? 'down' : ''}">${esc(t.xu_huong || '—')}</div></div>` +
+        card(`Agent kỹ thuật ${DIEM(k.diem)}`, esc(k.nhan_dinh)) + card(`Agent tin tức và cơ bản ${DIEM(c.diem)}`, esc(c.nhan_dinh)) +
+        card('Agent rủi ro', esc(x.nhan_dinh) + `<div class="note" style="margin-top:4px">Hỗ trợ ${num(x.vung_ho_tro)} · Kháng cự ${num(x.vung_khang_cu)} · Mức cảnh báo ${num(x.muc_canh_bao)}</div>`) +
+        card('Kịch bản', `<span class="up">Tăng:</span> ${esc(t.kich_ban_tang)}<br><span class="down">Giảm:</span> ${esc(t.kich_ban_giam)}${(t.theo_doi || []).length ? `<ul class="pts">${t.theo_doi.map(z => `<li>${esc(z)}</li>`).join('')}</ul>` : ''}`) +
+        ((r.sources || []).length ? `<div class="note">Nguồn: ${r.sources.filter(s => /^https:\/\//.test(s.url)).map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || 'link')}</a>`).join(' · ')}</div>` : '');
+    }
+    agHist = [{ role: 'user', text: 'Phân tích ' + cSel }, { role: 'model', text: r.text.slice(0, 2500) }]; $('ag-chat').hidden = false;
+  } catch (e) { $('ag-st').className = 'status err'; $('ag-st').textContent = e.message; setTimeout(() => $('ag-st').className = 'status', 8000); }
+  finally { clearInterval(tick); b.disabled = false; }
+};
+$('ag-chat').onsubmit = async e => {
+  e.preventDefault(); const q = $('ag-q').value.trim(); if (!q) return; $('ag-q').value = '';
+  const add = (who, txt) => { const d = document.createElement('div'); d.style.cssText = `padding:8px 10px;border-radius:10px;margin:6px 0;white-space:pre-wrap;font-size:15px;${who === 'user' ? 'background:var(--card);margin-left:20%' : 'border:1px solid var(--line)'}`; d.textContent = txt; $('ag-msgs').append(d); return d; };
+  add('user', q); const w = add('model', 'Đang trả lời…');
+  try { const r = await agCall({ sym: cSel, mode: 'chat', question: q, context: agCtx, history: agHist }); w.textContent = r.text; agHist.push({ role: 'user', text: q }, { role: 'model', text: r.text }); }
+  catch (e2) { w.textContent = e2.message; }
+};
+fetch(`https://raw.githubusercontent.com/${REPO}/main/data/analysis.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (j) { REPORT = j; if (cSel) agReset(); } }).catch(() => {});
 
 // ---- Tiền ảo ----
 let tSel = 'BTC', tRange = 90;
