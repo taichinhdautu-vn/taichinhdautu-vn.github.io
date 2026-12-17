@@ -12,7 +12,6 @@ const FEEDS = [
   ['vn', 'VnExpress Số hóa', 'https://vnexpress.net/rss/so-hoa.rss'],
   ['vn', 'Tuổi Trẻ Nhịp sống số', 'https://tuoitre.vn/rss/nhip-song-so.rss'],
   ['vn', 'Thanh Niên Công nghệ', 'https://thanhnien.vn/rss/cong-nghe.rss'],
-  ['vn', 'Dân trí Sức mạnh số', 'https://dantri.com.vn/rss/suc-manh-so.rss'],
   ['vn', 'VietNamNet Thông tin – Truyền thông', 'https://vietnamnet.vn/rss/thong-tin-truyen-thong.rss'],
   ['vn', 'Genk', 'https://genk.vn/rss/home.rss'],
   ['vn', 'Google Tin tức: trí tuệ nhân tạo', gn('trí tuệ nhân tạo AI Việt Nam')],
