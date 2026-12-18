@@ -1,7 +1,7 @@
 'use strict';
 {
 // ====== Cấu hình ======
-const REPO = 'xetaihaidang-boop/tt-dautu';
+const REPO = 'taichinhdautu-vn/taichinhdautu-vn.github.io';
 const SUPABASE_URL = 'https://ksxstxsbfjehmuzaoixw.supabase.co';
 // Mã Google Programmable Search (cx) để hiện kết quả tìm trên Facebook, Shopee, Chợ Tốt… ngay trong app. Để trống thì app hướng dẫn cách tạo.
 const CSE_CX = '60a37e992b1884ddc';

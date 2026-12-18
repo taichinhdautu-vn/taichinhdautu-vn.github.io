@@ -3,7 +3,7 @@
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, 'Content-Type': 'application/json' } });
 function claims(req: Request) { try { const t = (req.headers.get('authorization') || '').split(' ')[1]; return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return {}; } }
-const REPO = Deno.env.get('GH_REPO') || 'xetaihaidang-boop/tt-dautu', WF = 'update-data.yml';
+const REPO = Deno.env.get('GH_REPO') || 'taichinhdautu-vn/taichinhdautu-vn.github.io', WF = 'update-data.yml';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });

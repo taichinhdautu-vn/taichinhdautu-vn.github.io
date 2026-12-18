@@ -79,7 +79,7 @@ mark{background:#ffd166;color:#1b2a6b;border-radius:3px;padding:0 2px}
  <details class="src"><summary>Nguồn tin</summary><div id="src"></div><p>App chỉ hiện tiêu đề, tóm tắt ngắn và dẫn link về bài gốc. Tin tự cập nhật khoảng 30 phút một lần trong giờ hành chính.</p></details>
 </main>
 <script>
-const REPO = 'xetaihaidang-boop/tt-dautu';
+const REPO = 'taichinhdautu-vn/taichinhdautu-vn.github.io';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
