@@ -1,64 +1,180 @@
 {
-  "ngay": "2026-12-18",
-  "tong_quan": "Phiên 17/12 VN-Index giảm 0,54% về 1.648,63 điểm, thanh khoản thấp hơn trung bình 20 phiên khoảng 16%; chỉ số giảm 1,4% trong tuần và 3,2% trong tháng, đang nằm dưới đường trung bình 20 phiên. Ngược lại HNX-Index tăng 2,4% trong phiên và 3,8% trong tuần. Trong danh mục theo dõi, HAH và FPT là hai mã nằm trên trung bình 20 phiên, còn VCB, VHM, SSI, TCB yếu hơn mặt bằng. Ngoài sàn, giá dầu diesel trong nước vừa giảm hơn 1.600 đ/lít từ 15h ngày 17/12, và ba tuyến cao tốc BOT (trong đó có Hà Nội - Hải Phòng) lùi lịch tăng phí.",
-  "ma": {
-    "VNINDEX": {
-      "tom_tat": "Đóng cửa 1.648,63 điểm (-0,54% phiên, -1,40% tuần, -3,19% tháng), thấp hơn trung bình 20 phiên 0,9%. Khối lượng 367 triệu cp, thấp hơn mức trung bình 20 phiên (~436 triệu). VN30 yếu hơn chỉ số chung (-0,78% phiên).",
-      "theo_doi": ["Thanh khoản có trở lại mức trung bình hay không", "Vùng 1.640-1.650 điểm sau chuỗi giảm", "Diễn biến nhóm vốn hóa lớn VN30 so với HNX đang tăng"],
-      "nguon": []
+ "ngay": "2026-12-23",
+ "tong_quan": "Phiên 22/12 VN-Index nhích 0,06% lên 1.619,59 điểm sau 5 phiên giảm, có lúc xuống 1.593,94 điểm trong phiên; chỉ số vẫn giảm 2,4% trong tuần, 4,1% trong tháng và thấp hơn trung bình 20 phiên khoảng 2,1%. Khối ngoại quay lại mua ròng khoảng 360 tỷ đồng trên HOSE, tập trung ở FPT và SSI; nhóm chứng khoán, công nghệ tăng, còn dầu khí và ngân hàng giảm. HNX-Index tăng mạnh 2,3% và đã cao hơn trung bình 20 phiên 6,5%. Trong danh mục, HAH và FPT là hai mã nằm trên trung bình 20 phiên; VCB, TCB, VSC, VHM yếu nhất so với mặt bằng.",
+ "ma": {
+  "VNINDEX": {
+   "tom_tat": "Đóng cửa 1.619,59 điểm (+0,06% phiên, -2,39% tuần, -4,10% tháng), thấp hơn trung bình 20 phiên 2,1%. Khối lượng 462 triệu cp, cao hơn nhẹ trung bình 20 phiên; giá trị khớp HOSE khoảng 14.559 tỷ đồng. Theo các bản tin, độ rộng còn yếu (142 mã tăng/164 mã giảm) và vùng 1.580-1.600 điểm được nhắc đến như vùng hỗ trợ cần quan sát.",
+   "theo_doi": [
+    "Vùng 1.594-1.600 điểm (đáy trong phiên 22/12)",
+    "Khối ngoại có duy trì mua ròng sau phiên đảo chiều",
+    "Thanh khoản và độ rộng thị trường"
+   ],
+   "nguon": [
+    {
+     "ten": "Nhân Dân – Chứng khoán ngày 22/12",
+     "url": "https://nhandan.vn/infographic-chung-khoan-ngay-2212-vn-index-tang-nhe-093-diem-len-161959-khoi-ngoai-mua-rong-khoang-360-ty-dong-post1012485.html"
     },
-    "VCB": {
-      "tom_tat": "Giá 46,85 (-0,85% phiên, -3,70% tuần, -7,78% tháng), thấp hơn trung bình 20 phiên 4,5% — yếu nhất danh mục theo tháng. Khối lượng 4,7 triệu cp, cao hơn trung bình. Không tìm thấy tin mới trong 3 ngày qua; tin gần nhất (11/12) là kế hoạch chào bán riêng lẻ khoảng 357,7 triệu cp giá 49.815 đ/cp cho Mizuho, SCIC, FWD.",
-      "theo_doi": ["Tiến độ đợt chào bán riêng lẻ (giá chào bán cao hơn thị giá hiện tại)", "Áp lực bán khi khối lượng tăng"],
-      "nguon": [{"ten": "VNBA (11/12/2026)", "url": "https://vnba.org.vn/vi/vietcombank-du-kien-chao-ban-rieng-le-hon-357-6-trieu-co-phieu--huy-dong-khoang-17-818-ty-dong-24649.htm"}]
+    {
+     "ten": "Tin nhanh chứng khoán – Phiên chiều 22/12",
+     "url": "https://www.tinnhanhchungkhoan.vn/giao-dich-phien-chieu-2212-tim-duoc-diem-tua-vn-index-dao-chieu-tang-nhe-post403629.html"
     },
-    "FPT": {
-      "tom_tat": "Giá 47,75 (đứng giá phiên, -1,14% tuần, +4,04% tháng), cao hơn trung bình 20 phiên 3%. Khối lượng 7 triệu cp, chỉ khoảng một nửa mức trung bình. Không tìm thấy tin mới trong 3 ngày qua; bài ngày 8/12 ghi nhận cổ phiếu hồi hơn 13% từ đáy cuối tháng 11 và khối ngoại mua ròng khoảng 470 tỷ đồng giai đoạn 23/11-4/12.",
-      "theo_doi": ["Thanh khoản thấp trong nhịp đi ngang", "Dòng tiền khối ngoại"],
-      "nguon": [{"ten": "CafeF (08/12/2026)", "url": "https://cafef.vn/niem-vui-cua-fpt-188261208104528096.chn"}]
-    },
-    "HPG": {
-      "tom_tat": "Giá 19,90 (đứng giá phiên, -1,49% tuần, -2,69% tháng), quanh trung bình 20 phiên (-0,7%). Khối lượng 11,2 triệu cp, thấp hơn trung bình 15,4 triệu. Không tìm thấy tin mới trong 3 ngày qua.",
-      "theo_doi": ["Số liệu sản lượng thép tháng 12 (thường công bố đầu tháng sau)"],
-      "nguon": []
-    },
-    "GMD": {
-      "tom_tat": "Giá 49,65 (+0,10% phiên, +1,33% tuần, -3,03% tháng), nhỉnh hơn trung bình 20 phiên 0,6%. Khối lượng thấp (1,3 triệu cp). Tin ngành ngày 17/12 nhắc tới Gemadept và Cảng Hải Phòng trước cơ hội từ cảng nước sâu; cùng thời điểm cảng Lạch Huyện được báo tăng trưởng 47%.",
-      "theo_doi": ["Tin về cảng nước sâu Lạch Huyện/Nam Đình Vũ", "Thanh khoản thấp"],
-      "nguon": [{"ten": "Tin tổng hợp Google News (17/12/2026)", "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWWJKdWFmaFZJdTNIYnYzNnBjWHMwLUxHcmhOc1loalQ1M01WUm9fN0lQNy1DUm1BUXZscFIzWkp5Wmw4ZzFMZWpPeTVkdXVMZENac2dmdDlVejFLTlFsXzdOT1AxQkVhaFRBd2ZsVEJaQ0hXNWFBV3lUY1Y5d2lGYV9DOFhtZXRkV2tMZDJZQ0Q?oc=5"}]
-    },
-    "HAH": {
-      "tom_tat": "Giá 48,00 (+0,84% phiên, +4,58% tuần, +4,12% tháng), cao hơn trung bình 20 phiên 4,9% — mạnh nhất danh mục trong tuần. Khối lượng 0,32 triệu cp, cao hơn trung bình 0,24 triệu. Không tìm thấy tin doanh nghiệp mới trong 3 ngày qua.",
-      "theo_doi": ["Diễn biến cước tàu container", "Thanh khoản mỏng, dễ biến động"],
-      "nguon": []
-    },
-    "VSC": {
-      "tom_tat": "Giá 12,35 (đứng giá phiên, +2,07% tuần, -5,00% tháng), quanh trung bình 20 phiên. Khối lượng 3,7 triệu cp, thấp hơn trung bình. Không tìm thấy tin mới trong 3 ngày qua.",
-      "theo_doi": ["Sản lượng cảng khu vực Hải Phòng", "Liên hệ sở hữu tại HAH"],
-      "nguon": []
-    },
-    "MWG": {
-      "tom_tat": "Giá 69,60 (-1,14% phiên, -1,56% tuần, -4,13% tháng), sát trung bình 20 phiên. Theo công bố ngày 14/12, doanh thu thuần 11 tháng đạt khoảng 185.040 tỷ đồng (+30%), tương đương mục tiêu doanh thu cả năm 185.000 tỷ; Điện Máy Xanh gần 123.400 tỷ (+27%), Bách Hóa Xanh trên 58.000 tỷ (+36%).",
-      "theo_doi": ["Kết quả tháng 12 và lợi nhuận cả năm so với mục tiêu 9.200 tỷ", "Kế hoạch IPO Điện Máy Xanh"],
-      "nguon": [{"ten": "Doanh nhân - Báo Pháp luật (14/12/2026)", "url": "https://doanhnhan.baophapluat.vn/dau-tu-the-gioi-di-dong-mwg-dat-185-000-ty-dong-doanh-thu-sau-11-thang.html"}]
-    },
-    "SSI": {
-      "tom_tat": "Giá 18,35 (-0,81% phiên, -0,54% tuần, -6,14% tháng), thấp hơn trung bình 20 phiên 2,6%. Khối lượng 7,1 triệu cp, chỉ khoảng một nửa trung bình — phù hợp với thanh khoản toàn thị trường đang thấp. Không tìm thấy tin mới trong 3 ngày qua.",
-      "theo_doi": ["Thanh khoản toàn thị trường (ảnh hưởng trực tiếp doanh thu môi giới)"],
-      "nguon": []
-    },
-    "VHM": {
-      "tom_tat": "Giá 55,70 (-2,28% phiên, +1,27% tuần, -8,39% tháng), thấp hơn trung bình 20 phiên 2,8%. Ngày 14/12 cổ phiếu tăng 5,28% lên 57,8 với khối ngoại mua ròng khoảng 160 tỷ đồng; công ty thông qua phương án chào bán tối đa 9.000 tỷ đồng trái phiếu riêng lẻ kỳ hạn tối đa 24 tháng, dự án Hạ Long Xanh điều chỉnh tổng mức đầu tư lên khoảng 528.480 tỷ đồng.",
-      "theo_doi": ["Biến động mạnh sau phiên tăng 14/12", "Tiến độ phát hành trái phiếu"],
-      "nguon": [
-        {"ten": "CafeF (14/12/2026) - Vinhomes bất ngờ tăng giá mạnh", "url": "https://cafef.vn/vinhomes-bat-ngo-tang-gia-manh-188261214152217174.chn"},
-        {"ten": "CafeF (14/12/2026) - kế hoạch phát hành 9.000 tỷ trái phiếu", "url": "https://cafef.vn/vinhomes-len-ke-hoach-phat-hanh-9000-ty-dong-trai-phieu-188261214115711942.chn"}
-      ]
-    },
-    "TCB": {
-      "tom_tat": "Giá 20,40 (-1,69% phiên, -3,09% tuần, -1,69% tháng), thấp hơn trung bình 20 phiên 2,1%. Khối lượng 11,9 triệu cp, xấp xỉ trung bình. Không tìm thấy tin mới trong 3 ngày qua; đầu tháng 12 ngân hàng phát hành 3.000 tỷ đồng trái phiếu và mua lại trước hạn lô 2.000 tỷ.",
-      "theo_doi": ["Xu hướng nhóm ngân hàng cùng VCB"],
-      "nguon": [{"ten": "Doanh nhân - Báo Pháp luật (09/12/2026)", "url": "https://doanhnhan.baophapluat.vn/techcombank-tcb-huy-dong-3-000-ty-dong-trai-phieu-va-mua-lai-truoc-han-lo-trai-phieu-2-000-ty-dong.html"}]
+    {
+     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
+     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
     }
+   ]
+  },
+  "VCB": {
+   "tom_tat": "45,4 nghìn đ (+0,22% phiên, -4,42% tuần, -9,56% tháng), thấp hơn trung bình 20 phiên 6,1% – yếu nhất nhóm. Khối lượng 5,9 triệu cp, cao hơn trung bình 20 phiên (~4,1 triệu). Nhóm ngân hàng nhìn chung vẫn là lực kéo giảm chỉ số phiên 22/12.",
+   "theo_doi": [
+    "Diễn biến nhóm ngân hàng",
+    "Khối lượng cao bất thường so với trung bình"
+   ],
+   "nguon": [
+    {
+     "ten": "Vietstock Daily 23/12/2026 (Investing.com)",
+     "url": "https://vn.investing.com/news/stock-market-news/vietstock-daily-23122026-no-luc-giu-moc-1600-diem-2791015"
+    },
+    {
+     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
+     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
+    }
+   ]
+  },
+  "FPT": {
+   "tom_tat": "47,8 nghìn đ (+1,59% phiên, -1,85% tuần, +8,67% tháng), cao hơn trung bình 20 phiên 2,3%. Khối ngoại mua ròng khoảng 91 tỷ đồng trong phiên 22/12, nhiều nhất thị trường; nhóm công nghệ tăng hơn 1%. Khối lượng 6,3 triệu cp, thấp hơn trung bình 20 phiên.",
+   "theo_doi": [
+    "Khối ngoại có tiếp tục mua ròng",
+    "Giữ được trên trung bình 20 phiên"
+   ],
+   "nguon": [
+    {
+     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
+     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
+    },
+    {
+     "ten": "Vietstock Daily 23/12/2026 (Investing.com)",
+     "url": "https://vn.investing.com/news/stock-market-news/vietstock-daily-23122026-no-luc-giu-moc-1600-diem-2791015"
+    }
+   ]
+  },
+  "HPG": {
+   "tom_tat": "19,25 nghìn đ (-0,52% phiên, -3,99% tuần, -5,87% tháng), thấp hơn trung bình 20 phiên 3,2%. Khối lượng 14,3 triệu cp, quanh mức trung bình. Không tìm thấy tin riêng về HPG trong 3 ngày qua.",
+   "theo_doi": [
+    "Diễn biến nhóm công nghiệp – vật liệu"
+   ],
+   "nguon": [
+    {
+     "ten": "Vietstock Daily 23/12/2026 (Investing.com)",
+     "url": "https://vn.investing.com/news/stock-market-news/vietstock-daily-23122026-no-luc-giu-moc-1600-diem-2791015"
+    }
+   ]
+  },
+  "GMD": {
+   "tom_tat": "47,0 nghìn đ (-1,05% phiên, -4,76% tuần, -6,00% tháng), thấp hơn trung bình 20 phiên 3,8%; khối lượng 1,1 triệu cp, thấp hơn trung bình. Ngày 22/12 có tin Gemadept chưa giải ngân hơn 900 tỷ đồng cho kế hoạch mua tàu container, và báo cáo MBS cho rằng doanh nghiệp cảng biển có thể tăng lợi nhuận hai chữ số năm 2027.",
+   "theo_doi": [
+    "Tiến độ kế hoạch mua tàu container",
+    "Sản lượng cảng Hải Phòng / Lạch Huyện"
+   ],
+   "nguon": [
+    {
+     "ten": "Tin 22/12: Gemadept chưa giải ngân hơn 900 tỷ mua tàu container (Google News)",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNDM2N1pSa01GaUMwdWp1dEZJR180b0xnMnBtQ2JjN1dfTmtpMEdPZHFFTi0tSi0zVjUtUXR0VG9PQ0dYUmdGY2RETGR6cE5WQTZGZHpWRmg0MlA4NU05dVJ0OXViWV84a0VwNTdzUjBsMXVMYWJXSUJtc1JCdnVad1J5ZTc0ZUFCQ1MteHFCdS02MkZUMVR3NE0xbkwyZw?oc=5"
+    },
+    {
+     "ten": "Tin 22/12: MBS – doanh nghiệp cảng biển có thể tăng lợi nhuận hai chữ số năm 2027 (Google News)",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQazdOSlY0SE5XQm4xcWVwdU9ORnhTVGRQSVhRdnN0VnllZmxiUTQ3QUxTU0V6eVpKNk5wTUdLd19NY28xeXVqSG1OSUxXazBsV2xlRmFuRGRKMzR0bFZXSVEyR0VBcnJrTUFFY1B1Tkd4bVduYmY4OUtfaE9iRkVTVk43cHJBOHJjclRLS1RLVE4xQW90RGhUS1Vydkt4ZzBUOHlYUmU0SHdMM2kxUmU5YXBXUEU3VFpLcTlBSUpqWTk2bGNNY3RHdTJSY19Vc245MVR0ckZXN3gzSDQ?oc=5"
+    }
+   ]
+  },
+  "HAH": {
+   "tom_tat": "47,75 nghìn đ (+1,60% phiên, +2,91% tuần, +4,49% tháng), cao hơn trung bình 20 phiên 3,9% – mạnh nhất danh mục. Khối lượng 0,31 triệu cp, cao hơn trung bình 20 phiên (~0,25 triệu). Không tìm thấy tin riêng trong 3 ngày qua; tin ngành cảng biển (MBS) ngày 22/12 nhìn tích cực về lợi nhuận 2027.",
+   "theo_doi": [
+    "Thanh khoản thấp, biến động giá có thể mạnh",
+    "Giá cước vận tải container"
+   ],
+   "nguon": [
+    {
+     "ten": "Tin 22/12: MBS – doanh nghiệp cảng biển có thể tăng lợi nhuận hai chữ số năm 2027 (Google News)",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQazdOSlY0SE5XQm4xcWVwdU9ORnhTVGRQSVhRdnN0VnllZmxiUTQ3QUxTU0V6eVpKNk5wTUdLd19NY28xeXVqSG1OSUxXazBsV2xlRmFuRGRKMzR0bFZXSVEyR0VBcnJrTUFFY1B1Tkd4bVduYmY4OUtfaE9iRkVTVk43cHJBOHJjclRLS1RLVE4xQW90RGhUS1Vydkt4ZzBUOHlYUmU0SHdMM2kxUmU5YXBXUEU3VFpLcTlBSUpqWTk2bGNNY3RHdTJSY19Vc245MVR0ckZXN3gzSDQ?oc=5"
+    }
+   ]
+  },
+  "VSC": {
+   "tom_tat": "11,4 nghìn đ (0,00% phiên, -5,79% tuần, -11,97% tháng), thấp hơn trung bình 20 phiên 5,7% – giảm mạnh nhất tháng trong danh mục. Khối lượng 5,9 triệu cp, cao hơn trung bình. Không tìm thấy tin riêng về VSC trong 3 ngày qua.",
+   "theo_doi": [
+    "Có giữ được vùng giá hiện tại sau chuỗi giảm",
+    "Tin ngành cảng Hải Phòng"
+   ],
+   "nguon": [
+    {
+     "ten": "Tin 22/12: MBS – doanh nghiệp cảng biển có thể tăng lợi nhuận hai chữ số năm 2027 (Google News)",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQazdOSlY0SE5XQm4xcWVwdU9ORnhTVGRQSVhRdnN0VnllZmxiUTQ3QUxTU0V6eVpKNk5wTUdLd19NY28xeXVqSG1OSUxXazBsV2xlRmFuRGRKMzR0bFZXSVEyR0VBcnJrTUFFY1B1Tkd4bVduYmY4OUtfaE9iRkVTVk43cHJBOHJjclRLS1RLVE4xQW90RGhUS1Vydkt4ZzBUOHlYUmU0SHdMM2kxUmU5YXBXUEU3VFpLcTlBSUpqWTk2bGNNY3RHdTJSY19Vc245MVR0ckZXN3gzSDQ?oc=5"
+    }
+   ]
+  },
+  "MWG": {
+   "tom_tat": "68,0 nghìn đ (+1,04% phiên, -3,41% tuần, -5,16% tháng), thấp hơn trung bình 20 phiên 1,7%. Khối lượng 4,0 triệu cp, cao hơn rõ so với trung bình 20 phiên (~2,5 triệu); nhóm tiêu dùng không thiết yếu tăng trên 1% phiên 22/12.",
+   "theo_doi": [
+    "Khối lượng tăng có duy trì",
+    "Sức mua mùa cuối năm, Tết"
+   ],
+   "nguon": [
+    {
+     "ten": "Vietstock Daily 23/12/2026 (Investing.com)",
+     "url": "https://vn.investing.com/news/stock-market-news/vietstock-daily-23122026-no-luc-giu-moc-1600-diem-2791015"
+    },
+    {
+     "ten": "Tin nhanh chứng khoán – Phiên chiều 22/12",
+     "url": "https://www.tinnhanhchungkhoan.vn/giao-dich-phien-chieu-2212-tim-duoc-diem-tua-vn-index-dao-chieu-tang-nhe-post403629.html"
+    }
+   ]
+  },
+  "SSI": {
+   "tom_tat": "18,2 nghìn đ (+1,68% phiên, -1,62% tuần, -9,00% tháng), thấp hơn trung bình 20 phiên 2,1%. Khối ngoại mua ròng khoảng 53 tỷ đồng; nhóm chứng khoán tăng tốt phiên 22/12. Khối lượng 18,4 triệu cp, cao hơn trung bình 20 phiên (~13,8 triệu).",
+   "theo_doi": [
+    "Thanh khoản toàn thị trường (ảnh hưởng trực tiếp ngành chứng khoán)",
+    "Dòng tiền khối ngoại"
+   ],
+   "nguon": [
+    {
+     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
+     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
+    },
+    {
+     "ten": "Tin nhanh chứng khoán – Phiên chiều 22/12",
+     "url": "https://www.tinnhanhchungkhoan.vn/giao-dich-phien-chieu-2212-tim-duoc-diem-tua-vn-index-dao-chieu-tang-nhe-post403629.html"
+    }
+   ]
+  },
+  "VHM": {
+   "tom_tat": "53,4 nghìn đ (0,00% phiên, -7,93% tuần, -11,59% tháng), thấp hơn trung bình 20 phiên 5,1%. Khối lượng 5,0 triệu cp, thấp hơn trung bình. Bất động sản nằm trong nhóm được khuyến cáo thận trọng ở một số bản nhận định ngày 23/12.",
+   "theo_doi": [
+    "Nhóm bất động sản – Vingroup",
+    "Có hình thành vùng cân bằng sau tuần giảm mạnh"
+   ],
+   "nguon": [
+    {
+     "ten": "Vietstock Daily 23/12/2026 (Investing.com)",
+     "url": "https://vn.investing.com/news/stock-market-news/vietstock-daily-23122026-no-luc-giu-moc-1600-diem-2791015"
+    },
+    {
+     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
+     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
+    }
+   ]
+  },
+  "TCB": {
+   "tom_tat": "19,4 nghìn đ (-0,26% phiên, -7,62% tuần, -8,49% tháng), thấp hơn trung bình 20 phiên 6,1%. Khối lượng 12,6 triệu cp, quanh trung bình. Không tìm thấy tin riêng về TCB trong 3 ngày qua; nhóm ngân hàng tiếp tục kéo chỉ số phiên 22/12.",
+   "theo_doi": [
+    "Diễn biến nhóm ngân hàng"
+   ],
+   "nguon": [
+    {
+     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
+     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
+    }
+   ]
   }
+ }
 }
