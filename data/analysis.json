@@ -1,79 +1,80 @@
 {
- "ngay": "2026-12-23",
- "tong_quan": "Phiên 22/12 VN-Index nhích 0,06% lên 1.619,59 điểm sau 5 phiên giảm, có lúc xuống 1.593,94 điểm trong phiên; chỉ số vẫn giảm 2,4% trong tuần, 4,1% trong tháng và thấp hơn trung bình 20 phiên khoảng 2,1%. Khối ngoại quay lại mua ròng khoảng 360 tỷ đồng trên HOSE, tập trung ở FPT và SSI; nhóm chứng khoán, công nghệ tăng, còn dầu khí và ngân hàng giảm. HNX-Index tăng mạnh 2,3% và đã cao hơn trung bình 20 phiên 6,5%. Trong danh mục, HAH và FPT là hai mã nằm trên trung bình 20 phiên; VCB, TCB, VSC, VHM yếu nhất so với mặt bằng.",
+ "ngay": "2026-12-24",
+ "tong_quan": "Phiên 23/12 VN-Index giảm 14 điểm (-0,86%) xuống 1.605,59 điểm, có lúc về 1.597,58; chỉ số giảm 3,1% trong tuần, 5,4% trong tháng và thấp hơn trung bình 20 phiên 2,7%. Thanh khoản khớp lệnh HOSE chỉ khoảng 6.700 tỷ đồng, thuộc vùng thấp nhất gần đây; VIC, VHM, BID, BSR kéo giảm hơn 9,6 điểm. Khối ngoại quay lại bán ròng khoảng 230 tỷ đồng trên HOSE, bán nhiều HDB, VCB. HNX-Index ngược chiều tăng 0,61%. Trong danh mục chỉ HAH và FPT còn trên trung bình 20 phiên; VSC, VHM, TCB, VCB yếu nhất.",
  "ma": {
   "VNINDEX": {
-   "tom_tat": "Đóng cửa 1.619,59 điểm (+0,06% phiên, -2,39% tuần, -4,10% tháng), thấp hơn trung bình 20 phiên 2,1%. Khối lượng 462 triệu cp, cao hơn nhẹ trung bình 20 phiên; giá trị khớp HOSE khoảng 14.559 tỷ đồng. Theo các bản tin, độ rộng còn yếu (142 mã tăng/164 mã giảm) và vùng 1.580-1.600 điểm được nhắc đến như vùng hỗ trợ cần quan sát.",
+   "tom_tat": "Đóng cửa 1.605,59 điểm (-0,86% phiên, -3,14% tuần, -5,39% tháng), thấp hơn trung bình 20 phiên 2,7%. Khối lượng 342 triệu cp, thấp hơn khoảng 20% so với trung bình 20 phiên; độ rộng toàn thị trường 243 mã tăng/421 mã giảm. Một số công ty chứng khoán nhắc vùng 1.580-1.600 điểm là hỗ trợ, mốc 1.586 (đáy tháng 3) nếu thủng 1.603.",
    "theo_doi": [
-    "Vùng 1.594-1.600 điểm (đáy trong phiên 22/12)",
-    "Khối ngoại có duy trì mua ròng sau phiên đảo chiều",
-    "Thanh khoản và độ rộng thị trường"
+    "Vùng 1.580-1.600 điểm",
+    "Khối ngoại có tiếp tục bán ròng",
+    "Thanh khoản có hồi lại trên trung bình 20 phiên"
    ],
    "nguon": [
     {
-     "ten": "Nhân Dân – Chứng khoán ngày 22/12",
-     "url": "https://nhandan.vn/infographic-chung-khoan-ngay-2212-vn-index-tang-nhe-093-diem-len-161959-khoi-ngoai-mua-rong-khoang-360-ty-dong-post1012485.html"
+     "ten": "Dân Việt – VN-Index giảm 14 điểm, khối ngoại bán HDB, VCB, BSR (23/12)",
+     "url": "https://danviet.vn/vn-index-giam-14-diem-khoi-ngoai-manh-tay-ban-co-phieu-hdb-vcb-bsr-d1484921.html"
     },
     {
-     "ten": "Tin nhanh chứng khoán – Phiên chiều 22/12",
-     "url": "https://www.tinnhanhchungkhoan.vn/giao-dich-phien-chieu-2212-tim-duoc-diem-tua-vn-index-dao-chieu-tang-nhe-post403629.html"
+     "ten": "CafeF – Phiên 23/12: VN-Index mất 14 điểm, thanh khoản xuống đáy",
+     "url": "https://cafef.vn/chung-khoan-ruc-lua-phien-23-12-vn-index-mat-14-diem-thanh-khoan-xuong-day-188261223155818837.chn"
     },
     {
-     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
-     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
+     "ten": "Vietnam+ – Chứng khoán ngày 23/12: VN-Index lùi sát mốc 1.600",
+     "url": "https://www.vietnamplus.vn/chung-khoan-ngay-2312-sac-do-bao-trum-vn-index-lui-sat-moc-1600-diem-post1156380.vnp"
     }
    ]
   },
   "VCB": {
-   "tom_tat": "45,4 nghìn đ (+0,22% phiên, -4,42% tuần, -9,56% tháng), thấp hơn trung bình 20 phiên 6,1% – yếu nhất nhóm. Khối lượng 5,9 triệu cp, cao hơn trung bình 20 phiên (~4,1 triệu). Nhóm ngân hàng nhìn chung vẫn là lực kéo giảm chỉ số phiên 22/12.",
+   "tom_tat": "45,0 nghìn đ (-0,88% phiên, -4,76% tuần, -10,54% tháng), thấp hơn trung bình 20 phiên 6,4%. Khối lượng 5,1 triệu cp, cao hơn trung bình (~4,2 triệu). Phiên 23/12 VCB bị khối ngoại bán ròng khoảng 38 tỷ đồng, đứng thứ hai sau HDB trên HOSE.",
    "theo_doi": [
-    "Diễn biến nhóm ngân hàng",
-    "Khối lượng cao bất thường so với trung bình"
+    "Giao dịch khối ngoại",
+    "Diễn biến chung nhóm ngân hàng"
    ],
    "nguon": [
     {
-     "ten": "Vietstock Daily 23/12/2026 (Investing.com)",
-     "url": "https://vn.investing.com/news/stock-market-news/vietstock-daily-23122026-no-luc-giu-moc-1600-diem-2791015"
+     "ten": "CafeF – Phiên 23/12: VN-Index mất 14 điểm, thanh khoản xuống đáy",
+     "url": "https://cafef.vn/chung-khoan-ruc-lua-phien-23-12-vn-index-mat-14-diem-thanh-khoan-xuong-day-188261223155818837.chn"
     },
     {
-     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
-     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
+     "ten": "Vietnam+ – Chứng khoán ngày 23/12: VN-Index lùi sát mốc 1.600",
+     "url": "https://www.vietnamplus.vn/chung-khoan-ngay-2312-sac-do-bao-trum-vn-index-lui-sat-moc-1600-diem-post1156380.vnp"
     }
    ]
   },
   "FPT": {
-   "tom_tat": "47,8 nghìn đ (+1,59% phiên, -1,85% tuần, +8,67% tháng), cao hơn trung bình 20 phiên 2,3%. Khối ngoại mua ròng khoảng 91 tỷ đồng trong phiên 22/12, nhiều nhất thị trường; nhóm công nghệ tăng hơn 1%. Khối lượng 6,3 triệu cp, thấp hơn trung bình 20 phiên.",
+   "tom_tat": "47,35 nghìn đ (-0,94% phiên, -0,84% tuần, +3,39% tháng), vẫn cao hơn trung bình 20 phiên 1,1%. Khối lượng 6,1 triệu cp, chỉ khoảng một nửa trung bình 20 phiên. Nhóm công nghệ giảm nhẹ 0,2% phiên 23/12, sau phiên 22/12 được khối ngoại mua ròng mạnh.",
    "theo_doi": [
-    "Khối ngoại có tiếp tục mua ròng",
+    "Khối ngoại có quay lại mua",
     "Giữ được trên trung bình 20 phiên"
    ],
    "nguon": [
     {
-     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
-     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
+     "ten": "Dân Việt – VN-Index giảm 14 điểm, khối ngoại bán HDB, VCB, BSR (23/12)",
+     "url": "https://danviet.vn/vn-index-giam-14-diem-khoi-ngoai-manh-tay-ban-co-phieu-hdb-vcb-bsr-d1484921.html"
     },
     {
-     "ten": "Vietstock Daily 23/12/2026 (Investing.com)",
-     "url": "https://vn.investing.com/news/stock-market-news/vietstock-daily-23122026-no-luc-giu-moc-1600-diem-2791015"
+     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
+     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
     }
    ]
   },
   "HPG": {
-   "tom_tat": "19,25 nghìn đ (-0,52% phiên, -3,99% tuần, -5,87% tháng), thấp hơn trung bình 20 phiên 3,2%. Khối lượng 14,3 triệu cp, quanh mức trung bình. Không tìm thấy tin riêng về HPG trong 3 ngày qua.",
+   "tom_tat": "18,9 nghìn đ (-1,82% phiên, -5,03% tuần, -7,35% tháng), thấp hơn trung bình 20 phiên 4,7%. Khối lượng 15,6 triệu cp, quanh trung bình. Không tìm thấy tin riêng về HPG trong 3 ngày qua.",
    "theo_doi": [
-    "Diễn biến nhóm công nghiệp – vật liệu"
+    "Mốc 19 nghìn đ",
+    "Tin ngành thép"
    ],
    "nguon": [
     {
-     "ten": "Vietstock Daily 23/12/2026 (Investing.com)",
-     "url": "https://vn.investing.com/news/stock-market-news/vietstock-daily-23122026-no-luc-giu-moc-1600-diem-2791015"
+     "ten": "Dân Việt – VN-Index giảm 14 điểm, khối ngoại bán HDB, VCB, BSR (23/12)",
+     "url": "https://danviet.vn/vn-index-giam-14-diem-khoi-ngoai-manh-tay-ban-co-phieu-hdb-vcb-bsr-d1484921.html"
     }
    ]
   },
   "GMD": {
-   "tom_tat": "47,0 nghìn đ (-1,05% phiên, -4,76% tuần, -6,00% tháng), thấp hơn trung bình 20 phiên 3,8%; khối lượng 1,1 triệu cp, thấp hơn trung bình. Ngày 22/12 có tin Gemadept chưa giải ngân hơn 900 tỷ đồng cho kế hoạch mua tàu container, và báo cáo MBS cho rằng doanh nghiệp cảng biển có thể tăng lợi nhuận hai chữ số năm 2027.",
+   "tom_tat": "46,55 nghìn đ (-0,96% phiên, -6,15% tuần, -10,31% tháng), thấp hơn trung bình 20 phiên 4,2%; khối lượng 0,7 triệu cp, chưa bằng một nửa trung bình. Tin 22/12: Gemadept chưa giải ngân hơn 900 tỷ đồng cho kế hoạch mua tàu container; MBS cho rằng doanh nghiệp cảng biển có thể tăng lợi nhuận hai chữ số năm 2027.",
    "theo_doi": [
-    "Tiến độ kế hoạch mua tàu container",
+    "Tiến độ kế hoạch mua tàu",
     "Sản lượng cảng Hải Phòng / Lạch Huyện"
    ],
    "nguon": [
@@ -88,10 +89,10 @@
    ]
   },
   "HAH": {
-   "tom_tat": "47,75 nghìn đ (+1,60% phiên, +2,91% tuần, +4,49% tháng), cao hơn trung bình 20 phiên 3,9% – mạnh nhất danh mục. Khối lượng 0,31 triệu cp, cao hơn trung bình 20 phiên (~0,25 triệu). Không tìm thấy tin riêng trong 3 ngày qua; tin ngành cảng biển (MBS) ngày 22/12 nhìn tích cực về lợi nhuận 2027.",
+   "tom_tat": "47,75 nghìn đ (0,00% phiên, +0,32% tuần, +3,35% tháng), cao hơn trung bình 20 phiên 3,7% – mạnh nhất danh mục. Khối lượng 0,29 triệu cp, nhỉnh hơn trung bình. Không có tin riêng trong 3 ngày qua; tin ngành cảng biển (MBS, 22/12) nhìn tích cực lợi nhuận 2027.",
    "theo_doi": [
-    "Thanh khoản thấp, biến động giá có thể mạnh",
-    "Giá cước vận tải container"
+    "Giữ trên trung bình 20 phiên",
+    "Cước vận tải container nội Á"
    ],
    "nguon": [
     {
@@ -101,10 +102,10 @@
    ]
   },
   "VSC": {
-   "tom_tat": "11,4 nghìn đ (0,00% phiên, -5,79% tuần, -11,97% tháng), thấp hơn trung bình 20 phiên 5,7% – giảm mạnh nhất tháng trong danh mục. Khối lượng 5,9 triệu cp, cao hơn trung bình. Không tìm thấy tin riêng về VSC trong 3 ngày qua.",
+   "tom_tat": "10,9 nghìn đ (-4,39% phiên, -11,74% tuần, -16,79% tháng), thấp hơn trung bình 20 phiên 9,0% – yếu nhất danh mục. Khối lượng 5,4 triệu cp, cao hơn nhẹ trung bình. Không tìm thấy tin riêng về VSC trong 3 ngày qua; các bài 23/12 không nhắc tới mã này.",
    "theo_doi": [
-    "Có giữ được vùng giá hiện tại sau chuỗi giảm",
-    "Tin ngành cảng Hải Phòng"
+    "Áp lực bán có giảm",
+    "Mốc 10,9 nghìn đ (giá thấp nhất phiên 23/12)"
    ],
    "nguon": [
     {
@@ -114,65 +115,69 @@
    ]
   },
   "MWG": {
-   "tom_tat": "68,0 nghìn đ (+1,04% phiên, -3,41% tuần, -5,16% tháng), thấp hơn trung bình 20 phiên 1,7%. Khối lượng 4,0 triệu cp, cao hơn rõ so với trung bình 20 phiên (~2,5 triệu); nhóm tiêu dùng không thiết yếu tăng trên 1% phiên 22/12.",
+   "tom_tat": "67,5 nghìn đ (-0,74% phiên, -4,12% tuần, -4,80% tháng), thấp hơn trung bình 20 phiên 2,3%. Khối lượng 1,5 triệu cp, thấp hơn rõ trung bình (~2,6 triệu). Không tìm thấy tin riêng trong 3 ngày qua.",
    "theo_doi": [
-    "Khối lượng tăng có duy trì",
-    "Sức mua mùa cuối năm, Tết"
+    "Sức mua nhóm bán lẻ cuối năm"
    ],
    "nguon": [
     {
      "ten": "Vietstock Daily 23/12/2026 (Investing.com)",
      "url": "https://vn.investing.com/news/stock-market-news/vietstock-daily-23122026-no-luc-giu-moc-1600-diem-2791015"
-    },
-    {
-     "ten": "Tin nhanh chứng khoán – Phiên chiều 22/12",
-     "url": "https://www.tinnhanhchungkhoan.vn/giao-dich-phien-chieu-2212-tim-duoc-diem-tua-vn-index-dao-chieu-tang-nhe-post403629.html"
     }
    ]
   },
   "SSI": {
-   "tom_tat": "18,2 nghìn đ (+1,68% phiên, -1,62% tuần, -9,00% tháng), thấp hơn trung bình 20 phiên 2,1%. Khối ngoại mua ròng khoảng 53 tỷ đồng; nhóm chứng khoán tăng tốt phiên 22/12. Khối lượng 18,4 triệu cp, cao hơn trung bình 20 phiên (~13,8 triệu).",
+   "tom_tat": "17,8 nghìn đ (-2,20% phiên, -3,78% tuần, -9,87% tháng), thấp hơn trung bình 20 phiên 3,8%. Khối lượng 9,0 triệu cp, thấp hơn trung bình (~13,9 triệu). Nhóm chứng khoán giảm đồng loạt phiên 23/12 (VIX, TCX, VND) khi thanh khoản thị trường xuống thấp.",
    "theo_doi": [
-    "Thanh khoản toàn thị trường (ảnh hưởng trực tiếp ngành chứng khoán)",
-    "Dòng tiền khối ngoại"
+    "Thanh khoản toàn thị trường",
+    "Diễn biến nhóm chứng khoán"
    ],
    "nguon": [
     {
-     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
-     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
+     "ten": "Dân Việt – VN-Index giảm 14 điểm, khối ngoại bán HDB, VCB, BSR (23/12)",
+     "url": "https://danviet.vn/vn-index-giam-14-diem-khoi-ngoai-manh-tay-ban-co-phieu-hdb-vcb-bsr-d1484921.html"
     },
     {
-     "ten": "Tin nhanh chứng khoán – Phiên chiều 22/12",
-     "url": "https://www.tinnhanhchungkhoan.vn/giao-dich-phien-chieu-2212-tim-duoc-diem-tua-vn-index-dao-chieu-tang-nhe-post403629.html"
+     "ten": "CafeF – Phiên 23/12: VN-Index mất 14 điểm, thanh khoản xuống đáy",
+     "url": "https://cafef.vn/chung-khoan-ruc-lua-phien-23-12-vn-index-mat-14-diem-thanh-khoan-xuong-day-188261223155818837.chn"
     }
    ]
   },
   "VHM": {
-   "tom_tat": "53,4 nghìn đ (0,00% phiên, -7,93% tuần, -11,59% tháng), thấp hơn trung bình 20 phiên 5,1%. Khối lượng 5,0 triệu cp, thấp hơn trung bình. Bất động sản nằm trong nhóm được khuyến cáo thận trọng ở một số bản nhận định ngày 23/12.",
+   "tom_tat": "51,7 nghìn đ (-3,18% phiên, -9,30% tuần, -15,93% tháng), thấp hơn trung bình 20 phiên 7,4%. Khối lượng 4,7 triệu cp, thấp hơn trung bình. VHM cùng VIC, BID, BSR là nhóm kéo VN-Index giảm mạnh nhất phiên 23/12; bài báo không nêu lý do riêng.",
    "theo_doi": [
-    "Nhóm bất động sản – Vingroup",
-    "Có hình thành vùng cân bằng sau tuần giảm mạnh"
+    "Áp lực bán nhóm Vingroup",
+    "Mốc 51 nghìn đ"
    ],
    "nguon": [
     {
-     "ten": "Vietstock Daily 23/12/2026 (Investing.com)",
-     "url": "https://vn.investing.com/news/stock-market-news/vietstock-daily-23122026-no-luc-giu-moc-1600-diem-2791015"
+     "ten": "Dân Việt – VN-Index giảm 14 điểm, khối ngoại bán HDB, VCB, BSR (23/12)",
+     "url": "https://danviet.vn/vn-index-giam-14-diem-khoi-ngoai-manh-tay-ban-co-phieu-hdb-vcb-bsr-d1484921.html"
     },
     {
-     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
-     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
+     "ten": "CafeF – Phiên 23/12: VN-Index mất 14 điểm, thanh khoản xuống đáy",
+     "url": "https://cafef.vn/chung-khoan-ruc-lua-phien-23-12-vn-index-mat-14-diem-thanh-khoan-xuong-day-188261223155818837.chn"
+    },
+    {
+     "ten": "Vietnam+ – Chứng khoán ngày 23/12: VN-Index lùi sát mốc 1.600",
+     "url": "https://www.vietnamplus.vn/chung-khoan-ngay-2312-sac-do-bao-trum-vn-index-lui-sat-moc-1600-diem-post1156380.vnp"
     }
    ]
   },
   "TCB": {
-   "tom_tat": "19,4 nghìn đ (-0,26% phiên, -7,62% tuần, -8,49% tháng), thấp hơn trung bình 20 phiên 6,1%. Khối lượng 12,6 triệu cp, quanh trung bình. Không tìm thấy tin riêng về TCB trong 3 ngày qua; nhóm ngân hàng tiếp tục kéo chỉ số phiên 22/12.",
+   "tom_tat": "19,15 nghìn đ (-1,29% phiên, -7,71% tuần, -7,71% tháng), thấp hơn trung bình 20 phiên 7,0%. Khối lượng 8,4 triệu cp, thấp hơn trung bình (~12,3 triệu). Nhóm ngân hàng giảm phiên 23/12 (BID, ACB, EIB hơn 2%); không có tin riêng về TCB.",
    "theo_doi": [
-    "Diễn biến nhóm ngân hàng"
+    "Diễn biến nhóm ngân hàng",
+    "Khối ngoại tại nhóm ngân hàng"
    ],
    "nguon": [
     {
-     "ten": "Sức khỏe & Đời sống – Xu hướng chứng khoán 23/12",
-     "url": "https://suckhoedoisong.vn/xu-huong-chung-khoan-23-12-dong-luc-phan-tan-16926122223581723.htm"
+     "ten": "Dân Việt – VN-Index giảm 14 điểm, khối ngoại bán HDB, VCB, BSR (23/12)",
+     "url": "https://danviet.vn/vn-index-giam-14-diem-khoi-ngoai-manh-tay-ban-co-phieu-hdb-vcb-bsr-d1484921.html"
+    },
+    {
+     "ten": "CafeF – Phiên 23/12: VN-Index mất 14 điểm, thanh khoản xuống đáy",
+     "url": "https://cafef.vn/chung-khoan-ruc-lua-phien-23-12-vn-index-mat-14-diem-thanh-khoan-xuong-day-188261223155818837.chn"
     }
    ]
   }
