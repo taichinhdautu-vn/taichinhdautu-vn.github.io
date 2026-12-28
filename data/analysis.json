@@ -1,188 +1,172 @@
 {
- "ngay": "2026-12-28",
- "tong_quan": "Phiên 25/12 VN-Index hồi nhẹ 0,13% lên 1.573,14 điểm sau phiên giảm mạnh 24/12, nhưng cả tuần vẫn mất 70,19 điểm (-4,27%), thấp hơn trung bình 20 phiên khoảng 4,3%. Khối ngoại bán ròng khoảng 482-499 tỷ đồng trên HoSE, tập trung VIC; mua ròng FPT, CTG, STB. Trong danh mục theo dõi, FPT tăng mạnh nhất phiên (+3,5%), TCB giảm 2,4%; VSC, VHM, TCB là các mã yếu nhất trong tuần. Từ hôm nay 28/12, 299 mã HNX chuyển sang giao dịch trên HoSE và HNX-Index dừng tính.",
+ "ngay": "2026-12-29",
+ "tong_quan": "Phiên 28/12 VN-Index mở cửa xanh nhưng bị bán mạnh hơn một giờ cuối, mất 16,2 điểm (-1,03%) về 1.556,94 điểm, thấp nhất từ tháng 8/2025 theo Petrotimes; 537 mã giảm, 201 mã tăng. Đây là phiên đầu HoSE tiếp nhận 299 mã từ HNX (tổng 712 mã). Khối ngoại quay lại mua ròng khoảng 177-200 tỷ đồng, tập trung VIC, HPG, TCB, VNM; bán ròng MSB, SHB, FPT, GMD. Trong danh mục, chỉ HAH tăng nhẹ; FPT, SSI, TCB, VSC giảm mạnh nhất và phần lớn mã đều nằm dưới trung bình 20 phiên.",
  "ma": {
   "VNINDEX": {
-   "tom_tat": "Đóng cửa 1.573,14 điểm: +0,13% phiên, -4,27% tuần, -3,47% tháng, dưới trung bình 20 phiên 4,3%. Đầu phiên có lúc lùi về vùng 1.556-1.558 điểm rồi đảo chiều nhờ VIC, CTG, VHM, STB, FPT; VPL, TCB, MCH, VPB kéo giảm. Thanh khoản HoSE khoảng 13.030 tỷ đồng, thấp hơn bình quân 20 phiên; tỷ lệ cổ phiếu trên MA20 chỉ còn khoảng 18%.",
+   "tom_tat": "Đóng cửa 28/12 1.556,94 điểm: -1,03% phiên, -3,81% tuần, -5,86% tháng, dưới trung bình 20 phiên 5,0%. VHM, VCB, BID, CTG kéo giảm hơn 7,4 điểm; VIC, VPL, VJC, HCM đỡ khoảng 13,4 điểm. Nhóm công nghệ (-4,99%), năng lượng (-4,43%), nguyên vật liệu (-3,25%) giảm sâu nhất; thanh khoản HoSE hơn 10.400 tỷ đồng.",
    "theo_doi": [
-    "Vùng hỗ trợ 1.550 và kháng cự 1.600 điểm theo các bài tổng kết",
-    "Phiên đầu 299 mã HNX giao dịch trên HoSE (28/12), biên độ ±7%",
-    "Khối ngoại bán ròng trở lại sau phiên mua ròng 24/12"
+    "Vùng 1.550 điểm sau khi thủng đáy hơn một năm",
+    "Khối ngoại có duy trì mua ròng sau phiên 28/12",
+    "Biến động sau khi 299 mã HNX chuyển sang HoSE"
    ],
    "nguon": [
     {
-     "ten": "Thời báo Tài chính VN - Chứng khoán ngày 25/12",
-     "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-25-12-luc-cau-vung-gia-thap-dua-vn-index-tro-lai-sac-xanh-209078.html"
+     "ten": "Báo Tin tức - VN-Index giảm hơn 16 điểm ngày đầu HoSE tiếp nhận cổ phiếu HNX",
+     "url": "https://baotintuc.vn/vn-index-giam-hon-16-diem-trong-ngay-dau-hose-tiep-nhan-co-phieu-tu-hnx-post1414594.html"
     },
     {
-     "ten": "Tiền Phong - Khối ngoại bán ròng gần 500 tỷ phiên 25/12",
-     "url": "https://tienphong.vn/vn-index-thoat-sac-do-khoi-ngoai-ban-rong-gan-500-ty-dong-post1906300.tpo"
+     "ten": "MoneyF - VN-Index đảo chiều cuối phiên 28/12",
+     "url": "https://moneyf.vn/tu-sac-xanh-den-lan-song-ban-thao-vn-index-dao-chi-0qdlun66"
     },
     {
-     "ten": "Công Luận - VN-Index giảm 70 điểm trong tuần",
-     "url": "https://congluan.vn/chung-khoan-hom-nay-25122026-vn-index-giam-70-diem-trong-tuan-lui-ve-vung-1570-diem-post372439.html"
-    },
-    {
-     "ten": "Doanh nhân Pháp luật - 299 mã HNX chuyển sang HOSE từ 28/12",
-     "url": "https://doanhnhan.baophapluat.vn/gan-300-co-phieu-hnx-chuyen-sang-hose-tu-ngay-28-12-bien-do-giam-con-7-va-dung-tinh-hnx-index.html"
+     "ten": "Petrotimes - Nhìn lại 2026: VN-Index đi lùi",
+     "url": "https://petrotimes.vn/nhin-lai-2026-vn-index-di-lui-co-phieu-phan-hoa-manh-750032.html"
     }
    ]
   },
   "VCB": {
-   "tom_tat": "Giá 43,95: -0,23% phiên, -5,89% tuần, -10,21% tháng, dưới trung bình 20 phiên 7,6%. Nhóm ngân hàng được đánh giá là nhóm gây áp lực lớn nhất lên chỉ số trong tuần; không tìm thấy tin riêng về VCB trong 3 ngày qua.",
+   "tom_tat": "Đóng cửa 28/12 42,85 nghìn đ: -2,50% phiên, -5,41% tuần, -12,91% tháng, dưới trung bình 20 phiên 9,3%. Nằm trong nhóm kéo VN-Index giảm mạnh nhất phiên 28/12 cùng VHM, BID, CTG; ngân hàng giảm đồng loạt.",
    "theo_doi": [
-    "Diễn biến chung nhóm ngân hàng",
-    "Khoảng cách dưới MA20 còn lớn"
+    "Diễn biến nhóm ngân hàng quốc doanh",
+    "Dòng tiền khối ngoại vào ngân hàng"
    ],
    "nguon": [
     {
-     "ten": "Công Luận - VN-Index giảm 70 điểm trong tuần",
-     "url": "https://congluan.vn/chung-khoan-hom-nay-25122026-vn-index-giam-70-diem-trong-tuan-lui-ve-vung-1570-diem-post372439.html"
+     "ten": "Báo Tin tức - VN-Index giảm hơn 16 điểm ngày đầu HoSE tiếp nhận cổ phiếu HNX",
+     "url": "https://baotintuc.vn/vn-index-giam-hon-16-diem-trong-ngay-dau-hose-tiep-nhan-co-phieu-tu-hnx-post1414594.html"
+    },
+    {
+     "ten": "MoneyF - VN-Index đảo chiều cuối phiên 28/12",
+     "url": "https://moneyf.vn/tu-sac-xanh-den-lan-song-ban-thao-vn-index-dao-chi-0qdlun66"
     }
    ]
   },
   "FPT": {
-   "tom_tat": "Giá 47,1: +3,52% phiên (mạnh nhất hơn 2 tuần), +0,11% tuần, +8,28% tháng, xấp xỉ trung bình 20 phiên. Khối ngoại mua ròng FPT khoảng 91-92 tỷ đồng phiên 25/12, đứng đầu danh sách mua; nhóm công nghệ thông tin tăng trên 2%. Bài báo không nêu nguyên nhân riêng cho cú tăng.",
+   "tom_tat": "Đóng cửa 28/12 44,8 nghìn đ: -4,88% phiên, -4,78% tuần, +0,45% tháng, dưới trung bình 20 phiên 4,7%. Nhóm công nghệ giảm gần 5% phiên 28/12. Khối ngoại đảo chiều bán ròng khoảng 82 tỷ đồng FPT, sau khi mua ròng ở các phiên 21/12 và 25/12.",
    "theo_doi": [
-    "Dòng tiền khối ngoại vào FPT",
-    "Khối lượng 8,4 triệu, thấp hơn bình quân 20 phiên"
+    "Khối ngoại mua hay bán ròng FPT các phiên tới",
+    "Mức giảm so với trung bình 20 phiên"
    ],
    "nguon": [
     {
-     "ten": "Tuổi Trẻ - VN-Index tìm lại sắc xanh, FPT tăng mạnh (25/12)",
-     "url": "https://tuoitre.vn/vn-index-tim-lai-sac-xanh-fpt-tang-manh-co-phieu-thep-nam-kim-cham-tran-100261225152747714.htm"
+     "ten": "MoneyF - VN-Index đảo chiều cuối phiên 28/12",
+     "url": "https://moneyf.vn/tu-sac-xanh-den-lan-song-ban-thao-vn-index-dao-chi-0qdlun66"
     },
     {
-     "ten": "Tiền Phong - Khối ngoại bán ròng gần 500 tỷ phiên 25/12",
-     "url": "https://tienphong.vn/vn-index-thoat-sac-do-khoi-ngoai-ban-rong-gan-500-ty-dong-post1906300.tpo"
+     "ten": "Báo Tin tức - VN-Index giảm hơn 16 điểm ngày đầu HoSE tiếp nhận cổ phiếu HNX",
+     "url": "https://baotintuc.vn/vn-index-giam-hon-16-diem-trong-ngay-dau-hose-tiep-nhan-co-phieu-tu-hnx-post1414594.html"
     },
     {
-     "ten": "Thời báo Tài chính VN - Chứng khoán ngày 25/12",
-     "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-25-12-luc-cau-vung-gia-thap-dua-vn-index-tro-lai-sac-xanh-209078.html"
+     "ten": "VnEconomy - Khối ngoại lại bán ròng gần 500 tỷ (25/12)",
+     "url": "https://vneconomy.vn/khoi-ngoai-lai-ban-rong-gan-500-ty.htm"
     }
    ]
   },
   "HPG": {
-   "tom_tat": "Giá 18,35: +0,27% phiên, -7,32% tuần, -6,38% tháng, dưới trung bình 20 phiên 6,8%. Khối ngoại mua ròng HPG khoảng 25 tỷ đồng phiên 25/12; nhóm thép có NKG tăng trần, HSG tăng gần 3%.",
+   "tom_tat": "Đóng cửa 28/12 17,8 nghìn đ: -3,00% phiên, -8,01% tuần, -10,55% tháng, dưới trung bình 20 phiên 9,1%. Nhóm nguyên vật liệu giảm 3,25% nhưng HPG được khối ngoại mua ròng khoảng 49 tỷ đồng, đứng thứ hai sau VIC.",
    "theo_doi": [
-    "Diễn biến nhóm thép",
-    "Khối lượng cao hơn bình quân 20 phiên"
+    "Mua ròng của khối ngoại có tiếp diễn",
+    "Giá thép và nhóm nguyên vật liệu"
    ],
    "nguon": [
     {
-     "ten": "Thời báo Tài chính VN - Chứng khoán ngày 25/12",
-     "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-25-12-luc-cau-vung-gia-thap-dua-vn-index-tro-lai-sac-xanh-209078.html"
+     "ten": "MoneyF - VN-Index đảo chiều cuối phiên 28/12",
+     "url": "https://moneyf.vn/tu-sac-xanh-den-lan-song-ban-thao-vn-index-dao-chi-0qdlun66"
     },
     {
-     "ten": "Tuổi Trẻ - VN-Index tìm lại sắc xanh, FPT tăng mạnh (25/12)",
-     "url": "https://tuoitre.vn/vn-index-tim-lai-sac-xanh-fpt-tang-manh-co-phieu-thep-nam-kim-cham-tran-100261225152747714.htm"
+     "ten": "Báo Tin tức - VN-Index giảm hơn 16 điểm ngày đầu HoSE tiếp nhận cổ phiếu HNX",
+     "url": "https://baotintuc.vn/vn-index-giam-hon-16-diem-trong-ngay-dau-hose-tiep-nhan-co-phieu-tu-hnx-post1414594.html"
     }
    ]
   },
   "GMD": {
-   "tom_tat": "Giá 46,5: đứng giá phiên 25/12, -4,71% tuần, -4,81% tháng, dưới trung bình 20 phiên 3,7%. Không tìm thấy tin riêng về GMD trong 3 ngày qua; tin ngành cho thấy cảng Lạch Huyện (Hải Phòng) đang khởi công thêm bến 7, 8 của nhà đầu tư khác.",
+   "tom_tat": "Đóng cửa 28/12 46,4 nghìn đ: -0,22% phiên, -2,32% tuần, -6,26% tháng, dưới trung bình 20 phiên 3,7%. Khối ngoại bán ròng khoảng 24 tỷ đồng GMD phiên 28/12. Không tìm thấy tin doanh nghiệp riêng trong 3 ngày qua.",
    "theo_doi": [
-    "Cạnh tranh cảng nước sâu Lạch Huyện",
-    "Sản lượng container qua cảng Hải Phòng"
+    "Áp lực bán của khối ngoại",
+    "Tin ngành cảng: khởi công bến 7-8 Lạch Huyện (Hải Phòng)"
    ],
    "nguon": [
     {
-     "ten": "Công Luận - VN-Index giảm 70 điểm trong tuần",
-     "url": "https://congluan.vn/chung-khoan-hom-nay-25122026-vn-index-giam-70-diem-trong-tuan-lui-ve-vung-1570-diem-post372439.html"
+     "ten": "MoneyF - VN-Index đảo chiều cuối phiên 28/12",
+     "url": "https://moneyf.vn/tu-sac-xanh-den-lan-song-ban-thao-vn-index-dao-chi-0qdlun66"
     }
    ]
   },
   "HAH": {
-   "tom_tat": "Giá 47,0: +1,40% phiên, -1,16% tuần, +5,62% tháng, trên trung bình 20 phiên 1,6%; là một trong ít mã của danh mục còn trên MA20. Không tìm thấy tin riêng về HAH trong 3 ngày qua; tin ngành nói về tình trạng dư thừa tàu container sau năm bội thu.",
+   "tom_tat": "Đóng cửa 28/12 47,15 nghìn đ: +0,32% phiên, +0,32% tuần, +5,96% tháng, trên trung bình 20 phiên 1,7%. HĐQT thông qua đóng mới 2 tàu container 1.900 TEU tại Trung Quốc, vốn tối đa 71 triệu USD, giao cuối 2029 - đầu 2030. 9 tháng 2026 LNST 1.183,6 tỷ đồng (+13,7%), đạt 94,7% kế hoạch năm; khối lượng phiên 28/12 cao hơn bình quân 10 phiên.",
    "theo_doi": [
-    "Cước tàu container và dư cung tàu",
-    "Thanh khoản thấp (khoảng 0,3 triệu cp/phiên)"
+    "Chi phí khấu hao tăng khi đội tàu mở rộng mạnh 2027-2029",
+    "Biên lợi nhuận gộp giảm từ 41,5% (quý II) còn 35,5% (quý III)"
    ],
    "nguon": [
     {
-     "ten": "Công Luận - VN-Index giảm 70 điểm trong tuần",
-     "url": "https://congluan.vn/chung-khoan-hom-nay-25122026-vn-index-giam-70-diem-trong-tuan-lui-ve-vung-1570-diem-post372439.html"
+     "ten": "Tinnhanhchungkhoan - Hải An đóng mới 2 tàu, vốn tối đa 71 triệu USD",
+     "url": "https://www.tinnhanhchungkhoan.vn/hai-an-hah-len-ke-hoach-dong-moi-2-tau-voi-tong-von-dau-tu-toi-da-71-trieu-usd-post403925.html"
+    },
+    {
+     "ten": "Người Quan Sát - Cổ phiếu đáng chú ý ngày 29/12",
+     "url": "https://nguoiquansat.vn/co-phieu-dang-chu-y-ngay-29-12-vgc-vnm-hah-335747.html"
     }
    ]
   },
   "VSC": {
-   "tom_tat": "Giá 10,35: +0,49% phiên, -15,16% tuần, -14,11% tháng, dưới trung bình 20 phiên 12,3%; là mã giảm sâu nhất danh mục trong tuần. Không tìm thấy tin riêng về VSC trong 3 ngày qua để giải thích mức giảm.",
+   "tom_tat": "Đóng cửa 28/12 9,96 nghìn đ: -3,77% phiên, -12,63% tuần, -17,69% tháng, dưới trung bình 20 phiên 14,8%. Giảm sâu nhất danh mục trong tháng. Không tìm thấy tin doanh nghiệp mới trong 3 ngày qua.",
    "theo_doi": [
-    "Mã yếu nhất danh mục tuần qua",
-    "Có cân bằng lại sau chuỗi giảm hay không"
+    "Mức giảm so với trung bình 20 phiên (-15%)",
+    "Tin ngành cảng Hải Phòng"
    ],
-   "nguon": [
-    {
-     "ten": "Công Luận - VN-Index giảm 70 điểm trong tuần",
-     "url": "https://congluan.vn/chung-khoan-hom-nay-25122026-vn-index-giam-70-diem-trong-tuan-lui-ve-vung-1570-diem-post372439.html"
-    }
-   ]
+   "nguon": []
   },
   "MWG": {
-   "tom_tat": "Giá 65,0: +1,25% phiên, -6,20% tuần, -2,99% tháng, dưới trung bình 20 phiên 5,4%. Phiên 25/12 hồi lại sau khi MWG nằm trong nhóm giảm mạnh phiên 24/12.",
+   "tom_tat": "Đóng cửa 28/12 64 nghìn đ: -1,54% phiên, -4,90% tuần, -6,98% tháng, dưới trung bình 20 phiên 6,5%. Không tìm thấy tin doanh nghiệp mới trong 3 ngày qua; giảm theo thị trường chung.",
    "theo_doi": [
-    "Khả năng giữ nhịp hồi",
-    "Khối lượng cao hơn bình quân 20 phiên"
+    "Sức mua cuối năm, trước Tết"
    ],
-   "nguon": [
-    {
-     "ten": "Tuổi Trẻ - VN-Index tìm lại sắc xanh, FPT tăng mạnh (25/12)",
-     "url": "https://tuoitre.vn/vn-index-tim-lai-sac-xanh-fpt-tang-manh-co-phieu-thep-nam-kim-cham-tran-100261225152747714.htm"
-    }
-   ]
+   "nguon": []
   },
   "SSI": {
-   "tom_tat": "Giá 16,9: -0,59% phiên, -6,63% tuần, -10,58% tháng, dưới trung bình 20 phiên 7,7%. Nhóm chứng khoán tiếp tục giảm phiên 25/12 (TCX, VPX, VND, VIX, SSI); dịch vụ tài chính là nhóm ngành giảm.",
+   "tom_tat": "Đóng cửa 28/12 16,15 nghìn đ: -4,44% phiên, -9,78% tuần, -14,55% tháng, dưới trung bình 20 phiên 11,1%. Nhóm chứng khoán bị bán mạnh phiên 28/12 khi thị trường đảo chiều và thanh khoản thấp.",
    "theo_doi": [
-    "Thanh khoản thị trường (ảnh hưởng doanh thu môi giới)",
-    "Nhóm chứng khoán vẫn yếu"
+    "Thanh khoản thị trường - yếu tố chính với nhóm chứng khoán"
    ],
    "nguon": [
     {
-     "ten": "Tuổi Trẻ - VN-Index tìm lại sắc xanh, FPT tăng mạnh (25/12)",
-     "url": "https://tuoitre.vn/vn-index-tim-lai-sac-xanh-fpt-tang-manh-co-phieu-thep-nam-kim-cham-tran-100261225152747714.htm"
-    },
-    {
-     "ten": "Thời báo Tài chính VN - Chứng khoán ngày 25/12",
-     "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-25-12-luc-cau-vung-gia-thap-dua-vn-index-tro-lai-sac-xanh-209078.html"
+     "ten": "MoneyF - VN-Index đảo chiều cuối phiên 28/12",
+     "url": "https://moneyf.vn/tu-sac-xanh-den-lan-song-ban-thao-vn-index-dao-chi-0qdlun66"
     }
    ]
   },
   "VHM": {
-   "tom_tat": "Giá 50,5: +1,00% phiên, -8,84% tuần, -14,41% tháng, dưới trung bình 20 phiên 8,1%. VHM nằm trong nhóm hỗ trợ VN-Index phiên 25/12 (đóng góp khoảng 0,86 điểm) cùng VIC.",
+   "tom_tat": "Đóng cửa 28/12 49,05 nghìn đ: -2,87% phiên, -8,15% tuần, -17,01% tháng, dưới trung bình 20 phiên 10,0%. Là mã kéo VN-Index giảm mạnh nhất phiên 28/12, ngược chiều VIC (+3,04%); nhiều cổ phiếu bất động sản giảm gần sàn.",
    "theo_doi": [
-    "Nhóm Vingroup (VIC bị khối ngoại bán ròng mạnh ~463 tỷ)",
-    "Mức giảm 1 tháng lớn nhất danh mục"
+    "Phân hóa trong nhóm Vingroup",
+    "Diễn biến nhóm bất động sản"
    ],
    "nguon": [
     {
-     "ten": "Tuổi Trẻ - VN-Index tìm lại sắc xanh, FPT tăng mạnh (25/12)",
-     "url": "https://tuoitre.vn/vn-index-tim-lai-sac-xanh-fpt-tang-manh-co-phieu-thep-nam-kim-cham-tran-100261225152747714.htm"
+     "ten": "Báo Tin tức - VN-Index giảm hơn 16 điểm ngày đầu HoSE tiếp nhận cổ phiếu HNX",
+     "url": "https://baotintuc.vn/vn-index-giam-hon-16-diem-trong-ngay-dau-hose-tiep-nhan-co-phieu-tu-hnx-post1414594.html"
     },
     {
-     "ten": "Tiền Phong - Khối ngoại bán ròng gần 500 tỷ phiên 25/12",
-     "url": "https://tienphong.vn/vn-index-thoat-sac-do-khoi-ngoai-ban-rong-gan-500-ty-dong-post1906300.tpo"
+     "ten": "MoneyF - VN-Index đảo chiều cuối phiên 28/12",
+     "url": "https://moneyf.vn/tu-sac-xanh-den-lan-song-ban-thao-vn-index-dao-chi-0qdlun66"
     }
    ]
   },
   "TCB": {
-   "tom_tat": "Giá 18,3: -2,40% phiên, -9,41% tuần, -6,87% tháng, dưới trung bình 20 phiên 10,5%; đã giảm 8 phiên liên tiếp. Ngày 25/12 hơn 3,54 tỷ cổ phiếu TCB niêm yết bổ sung bắt đầu giao dịch, tạo nguồn cung ngắn hạn; khối ngoại bán ròng khoảng 55-56 tỷ đồng. TCB kéo VN-Index giảm khoảng 0,96 điểm.",
+   "tom_tat": "Đóng cửa 28/12 17,6 nghìn đ: -3,83% phiên, -9,51% tuần, -12,66% tháng, dưới trung bình 20 phiên 13,4%. Giảm 3,83% phiên 28/12 dù khối ngoại mua ròng khoảng 45 tỷ đồng, sau các phiên bị bán ròng 21/12 và 25/12.",
    "theo_doi": [
-    "Áp lực cung từ cổ phiếu niêm yết bổ sung",
-    "Khối lượng 20 triệu, cao hơn bình quân 20 phiên khoảng 65%"
+    "Khối ngoại có tiếp tục mua ròng",
+    "Mức giảm sâu so với trung bình 20 phiên"
    ],
    "nguon": [
     {
-     "ten": "24hMoney - Cổ phiếu TCB chìm trong sắc đỏ",
-     "url": "https://24hmoney.vn/news/co-phieu-tcb-chim-trong-sac-do-chua-thay-diem-dung-c1a2874555.html"
+     "ten": "MoneyF - VN-Index đảo chiều cuối phiên 28/12",
+     "url": "https://moneyf.vn/tu-sac-xanh-den-lan-song-ban-thao-vn-index-dao-chi-0qdlun66"
     },
     {
-     "ten": "Tuổi Trẻ - VN-Index tìm lại sắc xanh, FPT tăng mạnh (25/12)",
-     "url": "https://tuoitre.vn/vn-index-tim-lai-sac-xanh-fpt-tang-manh-co-phieu-thep-nam-kim-cham-tran-100261225152747714.htm"
-    },
-    {
-     "ten": "Tiền Phong - Khối ngoại bán ròng gần 500 tỷ phiên 25/12",
-     "url": "https://tienphong.vn/vn-index-thoat-sac-do-khoi-ngoai-ban-rong-gan-500-ty-dong-post1906300.tpo"
+     "ten": "VnEconomy - Khối ngoại lại bán ròng gần 500 tỷ (25/12)",
+     "url": "https://vneconomy.vn/khoi-ngoai-lai-ban-rong-gan-500-ty.htm"
     }
    ]
   }
