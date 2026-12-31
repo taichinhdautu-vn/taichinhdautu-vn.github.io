@@ -1,82 +1,67 @@
 {
- "ngay": "2026-12-31",
- "tong_quan": "Phiên 30/12 VN-Index tăng nhẹ 2,8 điểm (+0,18%) lên 1.574,46 điểm nhờ lực mua cuối phiên, nhưng vẫn giảm 1,94% trong tuần, 6,06% trong tháng và nằm dưới trung bình 20 phiên khoảng 3,3%. Thanh khoản HoSE giảm khoảng 26-27% xuống khoảng 10.400 tỷ đồng; độ rộng nghiêng về bên giảm (210 mã tăng, 236 mã giảm). Khối ngoại mua ròng phiên thứ ba liên tiếp, khoảng 232-236 tỷ đồng, dẫn đầu là TCB (106,5 tỷ) và có SSI (38,7 tỷ). Trong danh mục, SSI, VHM, MWG, TCB tăng; FPT giảm mạnh nhất (-1,76%); đa số mã vẫn dưới trung bình 20 phiên, chỉ HAH nằm trên.",
+ "ngay": "2027-01-01",
+ "tong_quan": "Phiên cuối năm 31/12/2026 VN-Index tăng 5,49 điểm (+0,35%) lên 1.579,95 điểm, tăng phiên thứ ba liên tiếp, nhưng vẫn giảm khoảng 5,4% trong tháng và nằm dưới trung bình 20 phiên khoảng 2,8%. Thanh khoản HoSE khoảng 11.600 tỷ đồng, độ rộng gần cân bằng (239 mã tăng, 233 mã giảm). Khối ngoại mua ròng phiên thứ tư liên tiếp (khoảng 282-316 tỷ đồng tùy nguồn), tập trung vào cổ phiếu ngân hàng, dù tính cả tháng 12 vẫn bán ròng khoảng 6.300 tỷ đồng. Ngày 1/1/2027 thị trường nghỉ Tết Dương lịch; giá dầu diesel tăng khoảng 2.150 đ/lít từ 0h 1/1 do thuế VAT trở lại 10%, là yếu tố chi phí cần lưu ý với nhóm vận tải.",
  "ma": {
   "VNINDEX": {
-   "tom_tat": "Đóng cửa 30/12 ở 1.574,46 điểm: +0,18% phiên, -1,94% tuần, -6,06% tháng, dưới trung bình 20 phiên 3,3%. Thanh khoản HoSE khoảng 10.436 tỷ đồng, giảm khoảng 26,7% so với phiên trước. VIC, VHM, VJC, GVR đóng góp hơn 3,5 điểm; khối ngoại mua ròng khoảng 232-236 tỷ đồng, bán ròng nhiều nhất VIC.",
-   "theo_doi": ["Phiên cuối năm 31/12 có giữ được trên 1.566 điểm (đáy trong phiên 30/12)", "Khối ngoại có tiếp tục mua ròng phiên thứ tư", "Thanh khoản có hồi lại sau phiên giảm hơn 26%"],
+   "tom_tat": "Đóng cửa 1.579,95 điểm (+0,35% phiên, +0,56% tuần, -5,38% tháng), thấp hơn trung bình 20 phiên khoảng 2,8%. Lực kéo chính đến từ nhóm ngân hàng, VCB tăng hơn 2%. Khối ngoại mua ròng 4 phiên liền, hơn 1.000 tỷ đồng trong tuần cuối năm.",
+   "theo_doi": ["Dòng tiền khối ngoại sau chuỗi mua ròng cuối năm", "Phản ứng của thị trường với giá xăng dầu tăng do VAT 10% từ 1/1/2027", "Mùa công bố kết quả kinh doanh quý IV/2026"],
    "nguon": [
-    {"ten": "Báo Đầu tư - Chứng khoán phiên 30/12: Giao dịch trầm lắng, khối ngoại tiếp tục mua ròng", "url": "https://baodautu.vn/chung-khoan-phien-3012-giao-dich-tram-lang-khoi-ngoai-tiep-tuc-mua-rong-d769661.html"},
-    {"ten": "Thời báo Tài chính VN - Chứng khoán ngày 30/12: Lực mua cuối phiên đưa VN-Index trở lại sắc xanh", "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-30-12-luc-mua-cuoi-phien-dua-vn-index-tro-lai-sac-xanh-209328.html"}
+    {"ten": "Thương Trường - Chứng khoán phiên 31/12", "url": "https://thuongtruong.com.vn/news/chung-khoan-phien-3112-vn-index-tang-diem-phien-cuoi-nam-khoi-ngoai-mua-rong-hon-300-ty-dong-174083.html"},
+    {"ten": "Vietstock - Theo dấu dòng tiền cá mập 31/12", "url": "https://vietstock.vn/2026/12/theo-dau-dong-tien-ca-map-3112-co-phieu-ngan-hang-hut-tien-phien-cuoi-nam-830-1530240.htm"}
    ]
   },
   "VCB": {
-   "tom_tat": "Đóng cửa 30/12 ở 44,35 nghìn đồng: -0,34% phiên, -1,44% tuần, -11,83% tháng, dưới trung bình 20 phiên khoảng 5%. VCB đóng cửa dưới tham chiếu phiên 30/12; phiên 28/12 mã này lấy đi khoảng 1,79 điểm của VN-Index. Thanh khoản phiên 30/12 khoảng 71% mức trung bình 20 phiên.",
-   "theo_doi": ["Có giữ được vùng 44 nghìn đồng", "Diễn biến nhóm ngân hàng phiên cuối năm"],
-   "nguon": [
-    {"ten": "Thời báo Tài chính VN - Chứng khoán ngày 30/12", "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-30-12-luc-mua-cuoi-phien-dua-vn-index-tro-lai-sac-xanh-209328.html"},
-    {"ten": "VnEconomy - Khối ngoại bất ngờ mua ròng (28/12)", "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong.htm"}
-   ]
+   "tom_tat": "Đóng cửa 45,25 (+2,03% phiên, +2,72% tuần, -8,59% tháng), vẫn dưới trung bình 20 phiên khoảng 2,7%. VCB dẫn đầu danh sách khối ngoại mua ròng phiên 31/12 với khoảng 81 tỷ đồng và là trụ đỡ chính của chỉ số.",
+   "theo_doi": ["Khối ngoại có tiếp tục mua ròng", "Kết quả kinh doanh quý IV/2026"],
+   "nguon": [{"ten": "Thương Trường - Chứng khoán phiên 31/12", "url": "https://thuongtruong.com.vn/news/chung-khoan-phien-3112-vn-index-tang-diem-phien-cuoi-nam-khoi-ngoai-mua-rong-hon-300-ty-dong-174083.html"}]
   },
   "FPT": {
-   "tom_tat": "Đóng cửa 30/12 ở 44,6 nghìn đồng: -1,76% phiên, -5,81% tuần, -2,19% tháng, dưới trung bình 20 phiên khoảng 5%. FPT giảm gần 2% phiên 30/12 trong bối cảnh nhóm công nghệ chịu áp lực; phiên 28/12 khối ngoại bán ròng khoảng 82,4 tỷ đồng ở mã này. Thanh khoản thấp, chỉ khoảng 39% trung bình 20 phiên.",
-   "theo_doi": ["Áp lực bán của khối ngoại ở FPT", "Mức giảm 1 tuần gần 6% có chậm lại"],
-   "nguon": [
-    {"ten": "Báo Đầu tư - Chứng khoán phiên 30/12", "url": "https://baodautu.vn/chung-khoan-phien-3012-giao-dich-tram-lang-khoi-ngoai-tiep-tuc-mua-rong-d769661.html"},
-    {"ten": "VnEconomy - Khối ngoại bất ngờ mua ròng (28/12)", "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong.htm"}
-   ]
+   "tom_tat": "Đóng cửa 44,05 (-1,23% phiên, -3,19% tuần, -2,33% tháng), dưới trung bình 20 phiên khoảng 6,1%. FPT nằm trong nhóm giảm phiên cuối năm, ngược chiều nhóm ngân hàng. Chưa thấy tin doanh nghiệp riêng trong 3 ngày gần đây.",
+   "theo_doi": ["Kết quả kinh doanh năm 2026", "Diễn biến so với trung bình 20 phiên"],
+   "nguon": [{"ten": "Thương Trường - Chứng khoán phiên 31/12", "url": "https://thuongtruong.com.vn/news/chung-khoan-phien-3112-vn-index-tang-diem-phien-cuoi-nam-khoi-ngoai-mua-rong-hon-300-ty-dong-174083.html"}]
   },
   "HPG": {
-   "tom_tat": "Đóng cửa 30/12 ở 18,25 nghìn đồng, đứng giá: -3,44% tuần, -10,10% tháng, dưới trung bình 20 phiên khoảng 5,9%. Phiên 28/12 khối ngoại mua ròng khoảng 49,2 tỷ đồng HPG trong khi tự doanh bán ròng. Thanh khoản 30/12 khoảng 61% trung bình 20 phiên.",
-   "theo_doi": ["Khối ngoại có tiếp tục mua ròng HPG", "Vùng 18 nghìn đồng"],
-   "nguon": [
-    {"ten": "VnEconomy - Khối ngoại bất ngờ mua ròng (28/12)", "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong.htm"}
-   ]
+   "tom_tat": "Đóng cửa 18,2 (-0,27% phiên, -0,55% tuần, -9,23% tháng), dưới trung bình 20 phiên khoảng 5,7%. Phiên 31/12 khối ngoại mua ròng khoảng 31 tỷ đồng, trong khi tự doanh bán ròng nhẹ.",
+   "theo_doi": ["Dòng tiền khối ngoại", "Kết quả kinh doanh quý IV/2026"],
+   "nguon": [{"ten": "Vietstock - Theo dấu dòng tiền cá mập 31/12", "url": "https://vietstock.vn/2026/12/theo-dau-dong-tien-ca-map-3112-co-phieu-ngan-hang-hut-tien-phien-cuoi-nam-830-1530240.htm"}]
   },
   "GMD": {
-   "tom_tat": "Đóng cửa 30/12 ở 46,4 nghìn đồng, đứng giá: -0,32% tuần, -4,53% tháng, dưới trung bình 20 phiên khoảng 3,2%. Thanh khoản rất thấp, khoảng 16% trung bình 20 phiên. Không tìm thấy tin riêng về GMD trong 3 ngày gần đây.",
-   "theo_doi": ["Thanh khoản có trở lại", "Tin ngành cảng biển đầu năm 2027"],
-   "nguon": []
+   "tom_tat": "Đóng cửa 47,8 (+3,02% phiên, +2,80% tuần, -1,34% tháng), gần bằng trung bình 20 phiên. Phiên 31/12 tự doanh công ty chứng khoán mua ròng GMD hơn 60 tỷ đồng.",
+   "theo_doi": ["Sản lượng cảng năm 2026 và kế hoạch 2027", "Giá dầu diesel tăng ảnh hưởng chi phí vận tải"],
+   "nguon": [
+    {"ten": "Thương Trường - Chứng khoán phiên 31/12", "url": "https://thuongtruong.com.vn/news/chung-khoan-phien-3112-vn-index-tang-diem-phien-cuoi-nam-khoi-ngoai-mua-rong-hon-300-ty-dong-174083.html"},
+    {"ten": "Vietstock - Theo dấu dòng tiền cá mập 31/12", "url": "https://vietstock.vn/2026/12/theo-dau-dong-tien-ca-map-3112-co-phieu-ngan-hang-hut-tien-phien-cuoi-nam-830-1530240.htm"}
+   ]
   },
   "HAH": {
-   "tom_tat": "Đóng cửa 30/12 ở 47,8 nghìn đồng: -0,42% phiên, +0,10% tuần, +7,30% tháng, là mã duy nhất trong danh mục nằm trên trung bình 20 phiên (khoảng +2,3%). Thanh khoản khoảng 37% trung bình 20 phiên. Không tìm thấy tin riêng về HAH trong 3 ngày gần đây.",
-   "theo_doi": ["Có giữ được trên trung bình 20 phiên", "Diễn biến cước vận tải container"],
-   "nguon": []
+   "tom_tat": "Đóng cửa 48 (+0,42% phiên, +3,56% tuần, +7,50% tháng), trên trung bình 20 phiên khoảng 2,3%, là mã có diễn biến tháng tốt nhất danh mục. Tin gần đây: Hải An đầu tư tối đa 71 triệu USD đóng mới hai tàu container để mở rộng đội tàu.",
+   "theo_doi": ["Tiến độ đóng tàu mới", "Giá cước container và tình trạng dư thừa tàu"],
+   "nguon": [{"ten": "Tin tổng hợp (Google Tin tức) - Hải An đầu tư 71 triệu USD", "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTXFQckhDUjluQXlyd0tEVUtobzhvb1FJbmFMamJXQzFKb0N2RVAzWnNWUFZ2bmVPNElMX1hDQ3BFR3RaV0xUOWZtZ1hFUXNVWnZsRWtVUU8xcVhXWDBwSV9ETy1RTnVoTVhaek40TW1LTmowRHgyaDNpNDg4bWFWZGF0WmROVG9TV21POGJ6MGZoQ2N3em5qcm5KUE4?oc=5"}]
   },
   "VSC": {
-   "tom_tat": "Đóng cửa 30/12 ở 10,05 nghìn đồng: -0,99% phiên, -7,80% tuần, -18,62% tháng, dưới trung bình 20 phiên khoảng 12,5%, yếu nhất danh mục. Thanh khoản khoảng 79% trung bình 20 phiên. Không tìm thấy tin riêng về VSC trong 3 ngày gần đây.",
-   "theo_doi": ["Đà giảm có chậm lại quanh vùng 10 nghìn đồng", "Tin về doanh nghiệp hoặc ngành cảng"],
-   "nguon": []
+   "tom_tat": "Đóng cửa 9,67 (-3,78% phiên, -6,12% tuần, -20,41% tháng), dưới trung bình 20 phiên khoảng 15%, yếu nhất danh mục. Viconship có kế hoạch phát hành gần 206 triệu cổ phiếu: cổ tức tỷ lệ 20:1 (ngày GDKHQ 05/01/2027) và chào bán cho cổ đông hiện hữu tỷ lệ 2:1 giá 10.000 đ/cp, chủ yếu để trả nợ vay và góp vốn đóng tàu. Giá thị trường hiện đã thấp hơn giá chào bán.",
+   "theo_doi": ["Ngày GDKHQ cổ tức cổ phiếu 05/01/2027", "Đợt chào bán quyền mua 13/01-22/02/2027", "Thị giá so với giá chào bán 10.000 đ"],
+   "nguon": [{"ten": "Vietstock - Viconship sắp phát hành gần 206 triệu cp", "url": "https://vietstock.vn/2026/12/viconship-sap-phat-hanh-gan-206-trieu-cp-huy-dong-gan-19-ngan-ty-tra-no-va-dong-tau-764-1526707.htm"}]
   },
   "MWG": {
-   "tom_tat": "Đóng cửa 30/12 ở 65,3 nghìn đồng: +0,46% phiên, -3,26% tuần, -5,77% tháng, dưới trung bình 20 phiên khoảng 4,1%. Phiên 28/12 MWG nằm trong nhóm được tự doanh mua ròng nhiều. Thanh khoản 30/12 khoảng 35% trung bình 20 phiên.",
-   "theo_doi": ["Tự doanh có tiếp tục mua", "Kết quả kinh doanh quý 4 nhóm bán lẻ"],
-   "nguon": [
-    {"ten": "VnEconomy - Khối ngoại bất ngờ mua ròng (28/12)", "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong.htm"}
-   ]
+   "tom_tat": "Đóng cửa 65,2 (-0,15% phiên, +1,56% tuần, -5,09% tháng), dưới trung bình 20 phiên khoảng 4%. Chưa thấy tin doanh nghiệp riêng trong 3 ngày gần đây.",
+   "theo_doi": ["Kết quả kinh doanh tháng 12 và cả năm 2026", "Sức mua tiêu dùng mùa Tết"],
+   "nguon": []
   },
   "SSI": {
-   "tom_tat": "Đóng cửa 30/12 ở 16,85 nghìn đồng: +1,20% phiên, -5,34% tuần, -12,47% tháng, dưới trung bình 20 phiên khoảng 6%. Khối ngoại mua ròng khoảng 38,7 tỷ đồng SSI phiên 30/12; thanh khoản xấp xỉ trung bình 20 phiên dù thị trường chung giảm mạnh thanh khoản.",
-   "theo_doi": ["Khối ngoại có tiếp tục mua SSI", "Thanh khoản nhóm chứng khoán"],
-   "nguon": [
-    {"ten": "Thời báo Tài chính VN - Chứng khoán ngày 30/12", "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-30-12-luc-mua-cuoi-phien-dua-vn-index-tro-lai-sac-xanh-209328.html"}
-   ]
+   "tom_tat": "Đóng cửa 16,95 (+0,59% phiên, -0,29% tuần, -10,55% tháng), dưới trung bình 20 phiên khoảng 5%. Phiên 31/12 khối ngoại mua ròng SSI khoảng 66 tỷ đồng, nằm trong nhóm mua ròng mạnh nhất.",
+   "theo_doi": ["Thanh khoản thị trường đầu năm", "Dòng tiền khối ngoại"],
+   "nguon": [{"ten": "Thương Trường - Chứng khoán phiên 31/12", "url": "https://thuongtruong.com.vn/news/chung-khoan-phien-3112-vn-index-tang-diem-phien-cuoi-nam-khoi-ngoai-mua-rong-hon-300-ty-dong-174083.html"}]
   },
   "VHM": {
-   "tom_tat": "Đóng cửa 30/12 ở 48,6 nghìn đồng: +1,25% phiên, -6,00% tuần, -17,63% tháng, dưới trung bình 20 phiên khoảng 9%. VHM nằm trong nhóm VIC, VHM, VJC, GVR đóng góp hơn 3,5 điểm cho VN-Index phiên 30/12, sau khi lấy đi khoảng 2,32 điểm phiên 28/12.",
-   "theo_doi": ["Nhịp hồi có kéo dài sau tháng giảm hơn 17%", "Diễn biến nhóm Vingroup"],
-   "nguon": [
-    {"ten": "Báo Đầu tư - Chứng khoán phiên 30/12", "url": "https://baodautu.vn/chung-khoan-phien-3012-giao-dich-tram-lang-khoi-ngoai-tiep-tuc-mua-rong-d769661.html"},
-    {"ten": "VnEconomy - Khối ngoại bất ngờ mua ròng (28/12)", "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong.htm"}
-   ]
+   "tom_tat": "Đóng cửa 48,6 (đứng giá phiên, -2,80% tuần, -17,63% tháng), dưới trung bình 20 phiên khoảng 8,5%. Phiên 31/12 khối ngoại mua ròng khoảng 20 tỷ đồng.",
+   "theo_doi": ["Tiến độ bán hàng dự án và kết quả quý IV", "Dòng tiền khối ngoại"],
+   "nguon": [{"ten": "Vietstock - Theo dấu dòng tiền cá mập 31/12", "url": "https://vietstock.vn/2026/12/theo-dau-dong-tien-ca-map-3112-co-phieu-ngan-hang-hut-tien-phien-cuoi-nam-830-1530240.htm"}]
   },
   "TCB": {
-   "tom_tat": "Đóng cửa 30/12 ở 18,2 nghìn đồng: +0,28% phiên, -4,96% tuần, -15,74% tháng, dưới trung bình 20 phiên khoảng 9%. TCB dẫn đầu mua ròng của khối ngoại phiên 30/12 với khoảng 106,5 tỷ đồng (phiên 28/12 cũng mua ròng khoảng 45,3 tỷ); thanh khoản cao hơn trung bình 20 phiên khoảng 31%.",
-   "theo_doi": ["Khối ngoại có duy trì mua ròng TCB", "Thanh khoản cao bất thường có tiếp diễn"],
-   "nguon": [
-    {"ten": "Báo Đầu tư - Chứng khoán phiên 30/12", "url": "https://baodautu.vn/chung-khoan-phien-3012-giao-dich-tram-lang-khoi-ngoai-tiep-tuc-mua-rong-d769661.html"},
-    {"ten": "VnEconomy - Khối ngoại bất ngờ mua ròng (28/12)", "url": "https://vneconomy.vn/khoi-ngoai-bat-ngo-mua-rong.htm"}
-   ]
+   "tom_tat": "Đóng cửa 18,35 (+0,82% phiên, -2,13% tuần, -13,44% tháng), dưới trung bình 20 phiên khoảng 7,6%. Phiên 31/12 khối ngoại mua ròng khoảng 39 tỷ đồng, tự doanh cũng mua ròng mạnh.",
+   "theo_doi": ["Kết quả kinh doanh quý IV/2026", "Dòng tiền khối ngoại vào nhóm ngân hàng"],
+   "nguon": [{"ten": "Vietstock - Theo dấu dòng tiền cá mập 31/12", "url": "https://vietstock.vn/2026/12/theo-dau-dong-tien-ca-map-3112-co-phieu-ngan-hang-hut-tien-phien-cuoi-nam-830-1530240.htm"}]
   }
  }
 }
