@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T03:50:09.834Z",
+ "updated": "2027-01-01T08:02:12.731Z",
  "status": {
   "VnExpress Số hóa": "ok · 30",
   "Tuổi Trẻ Nhịp sống số": "ok · 30",
@@ -10,7 +10,7 @@
   "Google Tin tức: an ninh mạng": "ok · 30",
   "Google Tin tức: chuyển đổi số": "ok · 30",
   "Google Tin tức: bán dẫn": "ok · 30",
-  "Hacker News": "ok · 15",
+  "Hacker News": "lỗi: fetch failed",
   "TechCrunch": "ok · 20",
   "The Verge": "ok · 10",
   "Ars Technica": "ok · 20",
@@ -18,6 +18,418 @@
   "GitHub Blog": "ok · 10"
  },
  "items": [
+  {
+   "title": "Mạng lưới chuyên gia AI Việt Nam mở đăng ký hoạt động đầu tiên",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQX3ZfazRTSENPM3ExQVlVdU9DMDJxcWtMMF9rdTllMlQ1cEhjWlV0RTJnNzNqRHhCTzNCalBWZzZkNlZXNDM4bjc3YXo5Q3BRbWFVZzBGZ1F3Q0dnMHBxLVRBRnpfUnJaSHZKcFhZTDRLbGxFc1UzcTdsamhhVWdMWklERk5VcDIweWg1T2t5VXR6LXdab0lYWEdHOGk?oc=5",
+   "t": "2027-01-01T07:52:58.000Z",
+   "bao": "Mekong ASEAN",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [
+    "ai"
+   ],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Sẽ không có iPhone 19?",
+   "link": "https://genk.vn/se-khong-co-iphone-19-165261231220949635.chn",
+   "t": "2027-01-01T07:43:00.000Z",
+   "mo": "Cột mốc 20 năm khiến nhiều người nhớ lại cách hãng từng xoá sổ một con số, song tin mới nhất lại hé lộ kịch bản khác.",
+   "vung": "vn",
+   "src": "Genk",
+   "chude": [
+    "dienthoai"
+   ],
+   "first": "2027-01-01T08:02:12.709Z"
+  },
+  {
+   "title": "Người lao động đưa AI vào công việc, lan tỏa cách làm nông nghiệp xanh",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcHBiOU9QYXlQLW0xcElod0tWOGpSMlZJLW5IZkdmdk90em9QeXJZNkF4YzMxS1UwQi1uYVNBbnFBQUNzYV9YcUR3VjI3SHpGNXpUWm9UMHhkVmlmV1haMndNb1FlOTBzRDI0QlNyNVBFRmlOOHhjMFNzOWlGVkhJM0FhUWpGcE5tdGxzdGhtTVRVdHc1UnN3MmEwQUJHUUtlY0FsM2ZpT3VyTWMxMHlBWVJ6MS1oNUVfaDJ1bmEzLUxLZw?oc=5",
+   "t": "2027-01-01T07:21:39.000Z",
+   "bao": "Tổng Liên Đoàn Lao Động Việt Nam",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [
+    "ai"
+   ],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Việt Nam gây kinh ngạc trên bản đồ công nghệ thế giới",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPaXBIek83WmhSRHREcFVJVHFDd05CdTZvR3hlZWtQU1lKU0ZiSElJT2FxSW9JanRQcWxwMTItVDI5LU1sOGFyMEpELVpOSTBOemVLRFU4bkRZYUUtZzlUM1Mwd1BRZkVPZ2t1dy1udmlmQXJvWWhfUlhBYjNOS0h1cTA5SFJGajRXczA5cEhnS3pYZk1WUGZrb1RHMA?oc=5",
+   "t": "2027-01-01T07:18:45.000Z",
+   "bao": "Sputnik Việt Nam",
+   "vung": "vn",
+   "src": "Google Tin tức: bán dẫn",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.711Z"
+  },
+  {
+   "title": "Vụ Google bị tin tặc tấn công làm dấy lên lo ngại về an ninh AI",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOc3lncjZWa1RXQ1ZDSWYzN3l4MzBHMXRvZkFJemNkYlVlM2ZubEVEYVdtb2VxdDNudjR4cl9tbUZKZG1ER2hZYjRaV3prd0RCdU84dm84alpxWWpWTk9Pc2I0UUxIaHpXcGIzWW5iak5JVFAxMmVET3pmS1ZZOWh6WFhyLWVrX2lGX0VNaUlQR2xfZUlVODBMOWc3TlJNWldZ?oc=5",
+   "t": "2027-01-01T07:13:47.000Z",
+   "bao": "Tia Sáng",
+   "vung": "vn",
+   "src": "Google Tin tức: an ninh mạng",
+   "chude": [
+    "ai",
+    "baomat"
+   ],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Đồng chí Phó Bí thư Thường trực Tỉnh ủy Hoàng Giang cắt băng khánh thành ki-ốt số tại phường Sa Pa",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOTEJOeUVDMDRpSEJVeWU3YTktZW9KYnp3dXZBbzlJZDBibE50a2d6VC1fd2ZiSzFtY3hJQVNHQ2ZmcGZ3dHBqYlllaW1ra0hwdmxZYVAtV0dnRjg2a1EtOE9KSmp5NS0tUTM5cHdlN2NaVTdUcGdsdXplWnpIOThXRWJxc2dpRTlHaExXNmRvQzhsZ1ZyNTd4RWw3ZFp4bC14S09faDNWUzlweG96UkxTRnFiZjFCeFVlbmlRcVV4QmJjOUJqWFJmOGdfbjlVRUpO?oc=5",
+   "t": "2027-01-01T07:05:11.000Z",
+   "bao": "Báo Lào Cai điện tử",
+   "vung": "vn",
+   "src": "Google Tin tức: chuyển đổi số",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.711Z"
+  },
+  {
+   "title": "Việt Nam có bộ phim được Netflix phát hành độc quyền ở 190 quốc gia, đạt 92% điểm Rotten Tomatoes quá dữ dội",
+   "link": "https://genk.vn/viet-nam-co-bo-phim-duoc-netflix-phat-hanh-doc-quyen-o-190-quoc-gia-dat-92-diem-rotten-tomatoes-qua-du-doi-165270101133639811.chn",
+   "t": "2027-01-01T07:03:00.000Z",
+   "mo": "Đây là bộ phim chiếu mạng Việt Nam đầu tiên được phát hành toàn cầu trên Netflix.",
+   "vung": "vn",
+   "src": "Genk",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.709Z"
+  },
+  {
+   "title": "Những dấu ấn của Hội Truyền thông số Việt Nam trong năm 2026",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcVJuRUp0aGdHRjNLYTJTQVg0YTFTUExYZjNhdHFPQkRfUHpBQ1pZQTV3QXZSWFR2MDFnZWVCLTRqc0w5SW5qWDBadUFBX0cxaVhDWUJ6OVR5cGhxUl9NVkU5bTBzeWYwSldSa0ZwZTR2X3Z2NEdsd0xlOUllanVsWFQ0UzJtSktxNW5EM19MNmVmME1vQnBYMVgwYWN5UQ?oc=5",
+   "t": "2027-01-01T07:02:06.000Z",
+   "bao": "VIETTIMES",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Cốc Cốc ra mắt ứng dụng bản đồ, cạnh tranh Google Maps",
+   "link": "https://vnexpress.net/coc-coc-ra-mat-ung-dung-ban-do-canh-tranh-google-maps-5162620.html",
+   "t": "2027-01-01T07:00:00.000Z",
+   "mo": "Cốc Cốc Maps cung cấp tính năng tìm kiếm địa điểm, dẫn đường và cảnh báo giao thông miễn phí, hướng đến người dùng trong nước.",
+   "vung": "vn",
+   "src": "VnExpress Số hóa",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.706Z"
+  },
+  {
+   "title": "An ninh dữ liệu – lá chắn bảo vệ an toàn trên không gian mạng",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOcFcwTVRSQnFFcVB5WG95NnhZTTJVYTNFRFZDOUFvckNhcjkzQVhBN2p2T1ZMeEJBSVBNZk1Nbnd6RVVlVlVLaDY0bkJHRlJIWU55WHlDd3JfVEk3UXpEOW9CdVVlSF9Wd2RqNThmVmw5TXBVSi05M2U4ZTljRjJ0cG0xVVcyUEtXV0Voa24zeVZnS3ZNZWg5eDN4cnJLUkRPQ0hJVlUtQQ?oc=5",
+   "t": "2027-01-01T06:58:14.000Z",
+   "bao": "CÔNG AN TỈNH CÀ MAU",
+   "vung": "vn",
+   "src": "Google Tin tức: an ninh mạng",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.711Z"
+  },
+  {
+   "title": "Mạng lưới chuyên gia AI Việt Nam toàn cầu mở đăng ký tham gia các hoạt động năm 2027",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPRzUycVJNOTNSZmtjY2pQN3dZTnZmZHhWUWFncDFyVFFjVVFGMkc4b2VGWk9DaG1mQlZpUjY0YlJicG1JU0stUzBUMzRTTTMyX2FmUzczS0R3QlZaaWh2bEtzcGlIMkszTzFzdjNCOFplWTd5YzJobVIwMjUwXzJQRW5mVjh3MVZuYXN0X0JrbGhjTU00UWRrSFd3d3FXdkpMdWdKbnRXTzV6V0F0WVVSZjBad1p1MWQ3SjNQeEJrUmFtWE1nUW5BSw?oc=5",
+   "t": "2027-01-01T06:46:00.000Z",
+   "bao": "baochinhphu.vn",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [
+    "ai"
+   ],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Sếp Microsoft: Một thảm hoạ năm 2027 sẽ buộc thế giới tạm dừng AI",
+   "link": "https://genk.vn/sep-microsoft-mot-tham-hoa-nam-2027-se-buoc-the-gioi-tam-dung-ai-165270101094421397.chn",
+   "t": "2027-01-01T06:29:00.000Z",
+   "mo": "Mustafa Suleyman cho rằng cả Mỹ và Trung Quốc chỉ chịu giảm tốc khi công chúng không còn chấp nhận rủi ro.",
+   "vung": "vn",
+   "src": "Genk",
+   "chude": [
+    "ai"
+   ],
+   "first": "2027-01-01T08:02:12.709Z"
+  },
+  {
+   "title": "Động lực tăng trưởng mới",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBYUXY5cUk3MnVlcHA0ZDJrTEF2a3JsUV9BRGRfeGl3OVhzZ2ZjWkpuSndoRmd1X1MzSUhPWnpWTzIyUHBldkVwUlpDSnVkbkg3dWpGX0lwb3FvSXR6R1I1YW8xNzFweVdUM2c?oc=5",
+   "t": "2027-01-01T06:27:43.000Z",
+   "bao": "Báo Thanh Hóa",
+   "vung": "vn",
+   "src": "Google Tin tức: chuyển đổi số",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.711Z"
+  },
+  {
+   "title": "Quảng Ninh nâng chất lượng du lịch từ những điểm chạm số",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOVEswLU1SYWt2Vlo4aXZWVm8zVEk2dkx5X2xaSmtzWWswanFLR3l1OTBCVnFGN2t0U0xGUm1OdHVnU29FTHRDMFBzdGlfYV9Sb05sQWVsUmc3Zm1jQjJqeUs1N1RPdE1vcDNMSDRlNkplaS1mUWNFc3hJMVQtSW05ZXJ6c2dhek0ybmNRS2UzaXNHRklXTkVYUkVyeEZvczdJODFwaQ?oc=5",
+   "t": "2027-01-01T06:26:01.000Z",
+   "bao": "thitruongtaichinhtiente.vn",
+   "vung": "vn",
+   "src": "Google Tin tức: chuyển đổi số",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.711Z"
+  },
+  {
+   "title": "Doanh nghiệp nhỏ và vừa trước bài toán nâng cao chất lượng tăng trưởng",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSVNEUThrYVFzamxsMW81ZFNZMmoxN1FzeFBtZjhsZHVoYkVVRUk4ZW1tZGw4c3dhb3BGTVpCNnh0YVh4N29xV2VLZGdxUHdhR3NnLWozWVphVXZTLTFBWGNzMkRXMU8yLUZ4cWRHZ0lpQmFqcFBRX2xpSnhvY0JjSjRqMkoyVjgzbFd0QnJZM1VjejJHbG03Qlg5Mm1xalp1Z0FmQWo5Vm5JdUdwUEJlY1FrSWZUZw?oc=5",
+   "t": "2027-01-01T06:24:49.000Z",
+   "bao": "Tạp chí Doanh nghiệp & Kinh tế xanh",
+   "vung": "vn",
+   "src": "Google Tin tức: chuyển đổi số",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.711Z"
+  },
+  {
+   "title": "Những vụ tấn công mạng chấn động nhất năm 2026: AI bắt đầu tự đi hack, sàn tiền số mất 6,3 tỷ USD và cả tủ lạnh siêu thị cũng trở thành mục tiêu của tin tặc",
+   "link": "https://genk.vn/nhung-vu-tan-cong-mang-chan-dong-nhat-nam-2026-ai-bat-dau-tu-di-hack-san-tien-so-mat-63-ty-usd-va-ca-tu-lanh-sieu-thi-cung-tro-thanh-muc-tieu-cua-tin-tac-165270101132222825.chn",
+   "t": "2027-01-01T06:22:00.000Z",
+   "mo": "Năm 2026 khép lại với hàng loạt sự cố an ninh mạng chưa từng có tiền lệ. Từ việc các AI Agent tự ý vượt rào tấn công nền tảng mã nguồn mở, vụ trộm tiền số lớn nhất lịch sử nhằm vào Binance cho đến những đợt hack xuyên biên giới nhắm vào nhà máy nước và hệ thốn",
+   "vung": "vn",
+   "src": "Genk",
+   "chude": [
+    "ai",
+    "baomat",
+    "phanmem"
+   ],
+   "first": "2027-01-01T08:02:12.709Z"
+  },
+  {
+   "title": "Trí tuệ nhân tạo đang thay đổi trải nghiệm tiêu dùng",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxORWRPQVBpbWxSMXFlRjNqRExRX2VUY0pTRkdTeWxrMkhENWRaeEpfZkxraV8tTFhPQnNJRkZUY1gybVhnYWE0NjNsc1dxVlpubXRCVDF0ZHFqTGJRZ3pLdXNzS3NwZTVPcUx6cDFCVE1BUkdJVGZWRjFXVGg4ZXlrX1BCeUk?oc=5",
+   "t": "2027-01-01T06:18:54.000Z",
+   "bao": "Vietnam.vn",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [
+    "ai"
+   ],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Nâng tầm quản lý thuế doanh nghiệp lớn trong thời kỳ hội nhập",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxObFFkMmh4Xzg5aHpLVkZzZGhpengtVU1nVURxT3hvNXVtOFRPSUttY2NDeXRFcS1Qbmxkb3J1MEN2YVhQdGZpaWJ6WEZ1SHFMTGVFM2gwTjNwQnlyN1doOHcyeW0wRG1DNDdNTmllZ25SSGpnLTNrYjhibFBSUzBRVU80UVZpaE82djR5QzFrLWMwMmtqMV8wSVVLV1l1RE5uTUljY0Y4dnR4OTFXZGwtRnRNcHdIaGFN?oc=5",
+   "t": "2027-01-01T06:18:27.000Z",
+   "bao": "Tạp chí Kinh tế - Tài chính Online",
+   "vung": "vn",
+   "src": "Google Tin tức: chuyển đổi số",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.711Z"
+  },
+  {
+   "title": "Những hiện tượng đáng chú ý trên bầu trời năm 2027",
+   "link": "https://vnexpress.net/nhung-hien-tuong-dang-chu-y-tren-bau-troi-nam-2027-5162587.html",
+   "t": "2027-01-01T06:00:00.000Z",
+   "mo": "Người yêu thiên văn có cơ hội quan sát nhiều hiện tượng hấp dẫn năm nay, bao gồm những trận mưa sao băng, siêu trăng, nhật thực và nguyệt thực.",
+   "vung": "vn",
+   "src": "VnExpress Số hóa",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.707Z"
+  },
+  {
+   "title": "Doanh nghiệp bắt nhịp chuyển đổi số",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE40SmxObG4xMlFVT0VBc1I2WGxveVhhMENTMUxEUGtxR1R0ejNlVDR6dEFIem5WdzhTOEh0NzN5MXQtWFZiZUVKbmJJckF3VnV6R1pjT3VoYnF2UmVtd3RZUWVIWkhLUjA5OFE?oc=5",
+   "t": "2027-01-01T05:53:08.000Z",
+   "bao": "Vietnam.vn",
+   "vung": "vn",
+   "src": "Google Tin tức: chuyển đổi số",
+   "chude": [
+    "kinhdoanh"
+   ],
+   "first": "2027-01-01T08:02:12.711Z"
+  },
+  {
+   "title": "Bộ trưởng KH-CN kêu gọi chuyên gia AI về nước làm việc",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNb1dpOC1YbEQzdmFRNlNjYU1SU09iUmVpTTZlRDV6b19wUWtrcUJJZ29abWNhOG9UVng4VVNkM05xdU9SUXl3MnhJbDl6TTZ1MGhJa0tseXVfWHdXSFpXTVBlYjlseWFVVlVJRkF2R1FYblJtOFY5MHNTMVhka0hOdjlMSnlwWnoyRDRvc2xFOHhFQzd4cFFlX1JvaUhpMGM?oc=5",
+   "t": "2027-01-01T05:38:00.000Z",
+   "bao": "Báo Thanh Niên",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [
+    "ai"
+   ],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Từng ngã sấp mặt thành trò cười, robot hình người Nga tái xuất, thách thức Mỹ và Trung Quốc?",
+   "link": "https://genk.vn/tung-nga-sap-mat-thanh-tro-cuoi-robot-hinh-nguoi-nga-tai-xuat-thach-thuc-my-va-trung-quoc-165261230114153884.chn",
+   "t": "2027-01-01T05:35:00.000Z",
+   "mo": "Một năm sau cú ngã sấp mặt thành trò cười toàn cầu tại Moscow, Nga đang xoay chuyển cục diện đua robot hình người bằng loạt bước đi táo bạo: lập kỳ tích trên vũ trụ, ngân hàng lớn nhất nước nhập cuộc và màn tái xuất của AIDOL.",
+   "vung": "vn",
+   "src": "Genk",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.709Z"
+  },
+  {
+   "title": "Chuyển đổi kép - Động lực tăng trưởng mới",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1NX0o2dlZJYVplSmZWYWQtemJfVHVSZ0ZvcjdyWHc4dTdfd1FvSE1pS0ozMkdDaER1ekpaVmNWWV9talNHalRncGV5YjFPSEpIaVRQbHBFZTcyeXF1MDY3cGM4aWlsRUxQcmU2d3VBMkcyRFpTdW8zWmFCY1lDdw?oc=5",
+   "t": "2027-01-01T05:35:00.000Z",
+   "bao": "Báo và Phát thanh, truyền hình Thái Nguyên",
+   "vung": "vn",
+   "src": "Google Tin tức: chuyển đổi số",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.711Z"
+  },
+  {
+   "title": "Viện Hàn lâm Khoa học xã hội Việt Nam đổi mới hoạt động, nâng cao chất lượng tư vấn chính sách",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQZjB1MV93eU1oWUljejJEVldNc3pUSWdWaVk0WE8xRllFV1NaRkxhWFc5N3dVcFJpanROOXpOMVlhZEV2MUtRZWxWa2pKYkZMQXRZd2FfUjVFVGY4NlNRdWJTQXY0UTVHOTJ3UG5mcTBIZFRSSk1xcTVGQ1R3WDBzdm1kblZMZVBCRUZqMUZQX2szNDI4Y3NEbUhlSldVS1M1WE5NM3d4VmZxb3k1TmdnRXh4VU5GdFY1NmNtVjRpUmFEZ1dwc1Y5Mk5oWjhfYm5vczM5YUJnblo?oc=5",
+   "t": "2027-01-01T05:31:00.000Z",
+   "bao": "chinhsachcuocsong.vnanet.vn",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Đề xuất ba hướng hoạt động dành cho chuyên gia AI Việt Nam toàn cầu năm 2027",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVE9ZZWtoS0JIZG1xQmpWY3pJbUN5NUtDb1FDcFVtekdkS3ZrMWhCNXlaNzFxRlBYQnZ5bzhPa2hVTEYtUFR3UzhtZ3lQSXh3RkFWMzhOVlJkcXdCTjBvN25tV1ExbDVoeHRqNWFyUHhkblpYel9QWENHX0thX3RQb1gtUGM3TG0tSFFJaE1fYVJONWxnZFVVUVAzSkR4MzMydkdYWGJTUkQ3S1RRTmxERzFjLVk?oc=5",
+   "t": "2027-01-01T05:20:07.000Z",
+   "bao": "Báo Tin tức và Dân tộc - TTXVN",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [
+    "ai"
+   ],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Mạng lưới chuyên gia AI Việt Nam toàn cầu mở đăng ký hoạt động đầu tiên",
+   "link": "https://vnexpress.net/mang-luoi-chuyen-gia-ai-viet-nam-toan-cau-mo-dang-ky-hoat-dong-dau-tien-5162597.html",
+   "t": "2027-01-01T05:18:41.000Z",
+   "mo": "Bộ Khoa học và Công nghệ bắt đầu tiếp nhận đề xuất của các nhà khoa học, chuyên gia Việt Nam trong và ngoài nước nghiên cứu về AI và tham gia giảng dạy, hướng dẫn.",
+   "vung": "vn",
+   "src": "VnExpress Số hóa",
+   "chude": [
+    "ai"
+   ],
+   "first": "2027-01-01T08:02:12.707Z"
+  },
+  {
+   "title": "Mạng lưới chuyên gia AI Việt Nam toàn cầu chiêu mộ nhân tài",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObU9QckxlX3lyM3ppUG1pOEhkSEhlVkR5REZmYmZzcVVIVnFEbTBqM1E1YmxMU0xxaFJNZ3BmSmJ0Tzl3TUc4LWVobkMzUUQzUEJGLUs2NnQ1bklzejFsSmRGWkpNS0E4RGZfREF2RWJWLXdORE1rSlBKSHBmU1BzdjRvOEZxUEhzR21uYWxYNlBLN3lVdHY5MEt1UUxIMk0?oc=5",
+   "t": "2027-01-01T05:17:04.000Z",
+   "bao": "Báo Điện tử An ninh Thủ đô",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [
+    "ai"
+   ],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Kết luận của Bộ Chính trị về tiếp tục đẩy mạnh phát triển con người Việt Nam toàn diện trong kỷ nguyên mới",
+   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQd1pyeklZdkVPeGQ3NDlSVWpuY1dwYXZoSkRHd3FrSjVWLTE4dVFaSTJFUXVpbnVUdUtGZ080Rl8xLW9rVWVrNXhYOHVOVzREVS1INDJPQXg4ZERkdTVmX1F6VnhFRVJHSTl2WXJ6cjU5WnFMajFMblg2b205aS1fQlpreFJTTDBpZndZbHF5ck9waTNzeGFxOUE2d1o5LU9fNWE4cjdKdnhXUWxQV3ktZi1fc2JIREJRbDAxcmhKWVZRMTlZR2RpV0RTUkQ1WEpQYU93bDg0b1dvejU1aXhJ?oc=5",
+   "t": "2027-01-01T05:13:00.000Z",
+   "bao": "Thông Tin Đối Ngoại",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Cuộc chiến robot bí mật trước 2027: Nvidia chao đảo, Meta bắt tay Trung Quốc, Big Tech tăng tốc",
+   "link": "https://genk.vn/cuoc-chien-robot-bi-mat-truoc-2027-nvidia-chao-dao-meta-bat-tay-trung-quoc-big-tech-tang-toc-165261230120341178.chn",
+   "t": "2027-01-01T05:03:00.000Z",
+   "mo": "Trước thềm 2027, cuộc chiến robot của Big Tech leo thang đầy kịch tính. Khi biến cố lãnh đạo tại Nvidia đe dọa đà tăng trưởng toàn ngành, Meta âm thầm bắt tay đối tác Thượng Hải, còn Apple, Amazon, OpenAI, Anthropic và Google đồng loạt phô diễn quân bài mới.",
+   "vung": "vn",
+   "src": "Genk",
+   "chude": [
+    "ai",
+    "chip"
+   ],
+   "first": "2027-01-01T08:02:12.709Z"
+  },
+  {
+   "title": "Giới công nghệ chạy đua đưa trung tâm dữ liệu ra biển",
+   "link": "https://vnexpress.net/gioi-cong-nghe-chay-dua-dua-trung-tam-du-lieu-ra-bien-5161533.html",
+   "t": "2027-01-01T05:00:00.000Z",
+   "mo": "Nhiều công ty trên khắp thế giới đang phát triển và thử nghiệm trung tâm dữ liệu ngoài khơi nhằm tận dụng khả năng làm mát của nước biển và năng lượng tái tạo sản xuất tại chỗ.",
+   "vung": "vn",
+   "src": "VnExpress Số hóa",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.707Z"
+  },
+  {
+   "title": "Trung Quốc chế tạo và thử nghiệm xe chạy bằng từ trường được thiết kế để đạt tốc độ 200 km/h trên bề mặt Mặt Trăng",
+   "link": "https://genk.vn/trung-quoc-che-tao-va-thu-nghiem-xe-chay-bang-tu-truong-duoc-thiet-ke-de-dat-toc-do-200-km-h-tren-be-mat-mat-trang-165261231105024868.chn",
+   "t": "2027-01-01T04:37:00.000Z",
+   "mo": "Không cần bánh xe, không tiếp xúc trực tiếp với mặt đất, phương tiện đệm từ do Trung Quốc phát triển hứa hẹn thay đổi cách vận chuyển trên Mặt Trăng trong tương lai.",
+   "vung": "vn",
+   "src": "Genk",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.709Z"
+  },
+  {
+   "title": "Năng lượng xanh và công nghiệp bán dẫn: Hai cánh chim báo hiệu kỷ nguyên mới",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQ0pOV0VISVllSjNGTld6RHdBR0NFMFcwanVlZG02N3Rka2pBeVB3TzRsa0FrQlNITlNSNXpDRDdBUXo4RS1ENU1fQm9KMFR5NVpmSE5MRHVEdDhieUNJTlRyWWVIaUZIR3VuY29lRXNQQUpYbVJIRDJmMjdEZUJpV1JtcV94YUltSGZVLVJvVFgyOFBIUFJHRy15QWFBbWM?oc=5",
+   "t": "2027-01-01T04:27:40.000Z",
+   "bao": "Vietnam.vn",
+   "vung": "vn",
+   "src": "Google Tin tức: bán dẫn",
+   "chude": [
+    "chip"
+   ],
+   "first": "2027-01-01T08:02:12.712Z"
+  },
+  {
+   "title": "Vì sao FPT bảo trợ giải thưởng AI trị giá 26 tỷ đồng?",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNTWw0RzZDZDEzMThnY0wyUVppRFEzUWRLQnIzWGlVUTl3cmRNWEN1VVVoZHo0UVpOREhyQ3RUMlNiWDZNbGhwN3RQVUEzanhPNkRIa3YwOXl4ZHJYSTdIMm5sM2lNeXA2c1B2YkJienhFQTlLcUN3TDhoS2lMMm42am9ZM2JPTmhCakRNMzdJdE82MkpYVUhrWkpR?oc=5",
+   "t": "2027-01-01T04:24:00.000Z",
+   "bao": "Chungta",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [
+    "ai"
+   ],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Thông báo về việc tuyển chọn đề xuất tham gia các hoạt động của Mạng lưới chuyên gia trí tuệ nhân tạo (AI) Việt Nam toàn cầu - đợt 1 năm 2027",
+   "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPQVpuZzRRQU9xQ0VQZlZnVEY2MGdKdGZwTFZ4SGstazE5aFY0VmtmX2FjNUtPaW5SSDJnM0otdWxleElLWVhHbkVvVUdXenJNdlMzRHVmd1RncmFoOU5JMVZ0ZVNKbjZSMTdvbTNOMTIzYTJyaEdwZlFma2tmdHNFTjlCa2liOTI2ckJwdU9OUW1hY1FmZmRQZzVKSW91VmxBWFNnWkwzUzJoUEY1YlhaVERJakZ3NmhiZFFHWXBEZmdzV09kVGk1OGhQSklyc0hpYmszS1BNSTZUNnphMUo3eGVFXzhPTVl4b2JUYWxLNjVKVjlJcFlEZ00xZHFOQ21TcklHa1pKNXFCNDA?oc=5",
+   "t": "2027-01-01T04:10:00.000Z",
+   "bao": "https://mst.gov.vn/",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [
+    "ai"
+   ],
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Tái cấu trúc chuỗi vận hành để giảm chi phí logistics năm 2027",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOTXNJYmVCMXgxT1ltOURtQ3Q5U29OdEhlLU5Tak94WWM0UWd5aVdhS0xsVFU2dGhHRmVIelVndGFaTFd0TTVqM19jTWVlRkVxSzRXWldzT2lEclVCR3ZVTGU5LXR3MmJCem9VWTFlb0ozTkUyZ19QV1R1bzZCMGlXY1V4eURaSWpKT2V4RlA5ZzRpbVlxYjZVU1c1encxSklOOTNqQTItZUE0VmhVbjBRZDJxampLM3NNRHc?oc=5",
+   "t": "2027-01-01T04:06:34.000Z",
+   "bao": "Tạp chí Kinh tế - Tài chính Online",
+   "vung": "vn",
+   "src": "Google Tin tức: chuyển đổi số",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.711Z"
+  },
+  {
+   "title": "Điện thoại Samsung có thể dùng tốt trong bao nhiêu năm?",
+   "link": "https://thanhnien.vn/dien-thoai-samsung-co-the-dung-tot-trong-bao-nhieu-nam-185261231093733816.htm",
+   "t": "2027-01-01T04:03:00.000Z",
+   "mo": "Điện thoại Samsung hiện có thời gian cập nhật dài, nhưng tuổi thọ thực tế còn phụ thuộc vào pin, độ bền và nhu cầu sử dụng.",
+   "vung": "vn",
+   "src": "Thanh Niên Công nghệ",
+   "chude": [
+    "dienthoai"
+   ],
+   "first": "2027-01-01T08:02:12.708Z"
+  },
+  {
+   "title": "NSA cảnh báo 4 nhóm thuật toán mã hóa, yêu cầu khẩn trương nâng cấp bảo mật hậu lượng tử",
+   "link": "https://genk.vn/nsa-canh-bao-4-nhom-thuat-toan-ma-hoa-yeu-cau-khan-truong-nang-cap-bao-mat-hau-luong-tu-165261231105431384.chn",
+   "t": "2027-01-01T04:02:00.000Z",
+   "mo": "Nhiều công nghệ đang bảo vệ hoạt động duyệt web, VPN và đăng nhập trực tuyến có thể đối mặt với rủi ro từ máy tính lượng tử. NSA muốn các tổ chức đẩy nhanh quá trình chuyển đổi sang tiêu chuẩn bảo mật mới.",
+   "vung": "vn",
+   "src": "Genk",
+   "chude": [
+    "baomat"
+   ],
+   "first": "2027-01-01T08:02:12.709Z"
+  },
   {
    "title": "Xuất khẩu của Hàn Quốc đạt mức tốt nhất trong hơn nửa thế kỷ nhờ sự bùng nổ của AI",
    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNS1JQUmxDYU03cU52aWx6UFJHNEM1UzRqTnZGbUdzei1LTDcwY0loOGF6UGJZaDhvdFlILWpQWlNFTzlBT3JDX3o3bk1naFp2STgyMjlKR2lKdGdubGRFYzU0dlpDRmtFV1pwd2tqbGg0UnYtcWZWNFJYR3BFMTdPbFM2UDJtdmdSeFYzbm5EV2F2OTIyZy1vTE93T1pBQVdUVTZKOFpXZ3A3alUyZnN5TUhXZVZaZGdFZUpOcWt1WkM?oc=5",
@@ -28,7 +440,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Phát biểu của Trưởng ban Tuyên giáo Trung ương Trịnh Văn Quyết tại Hội nghị báo chí, xuất bản toàn quốc năm 2026",
@@ -38,7 +450,7 @@
    "vung": "vn",
    "src": "Google Tin tức: trí tuệ nhân tạo",
    "chude": [],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Thông điệp quốc gia của Tổng Bí thư, Chủ tịch nước Tô Lâm về việc Việt Nam đăng cai Năm APEC 2027",
@@ -60,7 +472,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Windows 11 có sẵn giải pháp khôi phục dữ liệu người dùng nên khai thác",
@@ -72,7 +484,7 @@
    "chude": [
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "CEO của Google DeepMind: ‘Kẻ mộng mơ' dùng trí tuệ nhân tạo giải mã sự sống",
@@ -84,7 +496,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Trái Đất sẽ tiến gần Mặt Trời nhất vào ngày 2/1",
@@ -94,7 +506,7 @@
    "vung": "vn",
    "src": "VnExpress Số hóa",
    "chude": [],
-   "first": "2027-01-01T03:50:09.795Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Cân đối hiệu quả chuyển đổi kép để tăng sức cạnh tranh",
@@ -104,7 +516,7 @@
    "vung": "vn",
    "src": "Google Tin tức: chuyển đổi số",
    "chude": [],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "ASOFT ra mắt nền tảng AI-Native ERP đầu tiên tại Việt Nam",
@@ -128,7 +540,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Tập trung triển khai các nhiệm vụ trọng tâm để nâng cao chỉ số chuyển đổi số",
@@ -140,7 +552,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Firefox từng được người Việt đua nhau cài đặt, nay văng khỏi top 6: Vì sao Mozilla vẫn ung dung thu hơn 20.000 tỷ đồng mỗi năm?",
@@ -150,7 +562,7 @@
    "vung": "vn",
    "src": "Genk",
    "chude": [],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Laptop vẫn chạy ngon lành, ASUS khuyên người dùng cho 239 mẫu máy nghỉ hưu chỉ vì… bàn di chuột",
@@ -163,7 +575,7 @@
     "baomat",
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Cựu Đại sứ Mỹ Marc Knapper: Nhà đầu tư mong đợi gì ở Việt Nam 2027",
@@ -210,7 +622,7 @@
     "baomat",
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Miễn phí tên miền '.vn' cho người trẻ, doanh nghiệp từ ngày 1.1",
@@ -220,7 +632,7 @@
    "vung": "vn",
    "src": "Thanh Niên Công nghệ",
    "chude": [],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "Khát vọng Đồng bằng sông Cửu Long với Tổ hợp Công nghiệp Công nghệ số CT Group Hi-Tech",
@@ -230,7 +642,7 @@
    "vung": "vn",
    "src": "Genk",
    "chude": [],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Những cách giúp Google Chrome giảm ngốn RAM trên Windows 11",
@@ -242,7 +654,7 @@
    "chude": [
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "AI isn't out of control. Its CEOs are",
@@ -265,7 +677,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Elon Musk khoe robot hình người tự chơi bóng, bê sofa",
@@ -275,7 +687,7 @@
    "vung": "vn",
    "src": "VnExpress Số hóa",
    "chude": [],
-   "first": "2027-01-01T03:50:09.796Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Năm AI thông minh nhất lịch sử, người trẻ lại đi mua tai nghe có dây",
@@ -288,7 +700,7 @@
     "ai",
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Acer khởi động tuần lễ ưu đãi laptop gaming hướng đến Predator League 2027",
@@ -300,7 +712,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Khi AI thông minh hơn con người: Học gì, học thế nào từ năm 2027?",
@@ -312,7 +724,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Cục Khoa học, Công nghệ và Chuyển đổi số mở dư địa tăng trưởng cho ngành Công Thương",
@@ -324,7 +736,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Bệnh viện Tâm Anh đầu tư hàng nghìn tỷ đồng cho y tế công nghệ cao",
@@ -334,7 +746,7 @@
    "vung": "vn",
    "src": "VnExpress Số hóa",
    "chude": [],
-   "first": "2027-01-01T03:50:09.796Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "The government squeezes in one more startup stake before 2027",
@@ -347,7 +759,7 @@
     "ai",
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Cảnh giác lừa đảo trực tuyến dịp Tết",
@@ -359,7 +771,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "15 dự báo về trí tuệ nhân tạo năm 2027",
@@ -371,7 +783,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Hàng nghìn người sập bẫy “đọc lệnh”, “kéo kèo” của nhóm đối tượng lừa đảo qua mạng",
@@ -383,7 +795,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Ngành Hải quan làm sạch dữ liệu cho gần 95.000 doanh nghiệp trong năm 2026",
@@ -393,7 +805,7 @@
    "vung": "vn",
    "src": "Google Tin tức: chuyển đổi số",
    "chude": [],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Điểm lại một số chính sách tài chính mới sẽ có hiệu lực từ quý I/2027",
@@ -404,6 +816,16 @@
    "src": "Google Tin tức: chuyển đổi số",
    "chude": [],
    "first": "2027-01-01T03:50:09.803Z"
+  },
+  {
+   "title": "EMAGAZINE: Chào năm mới 2027, Việt Nam mở cửa đón vận hội mới",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQYWwzZWxQWGsxb0Z4OS1OQzZFNGZUc24xMW1nRy1wV2NzNjVYS2pSQUdQOGdxMVYyamhqUjZWS2pXck5RWVlCZFotd0tiYmtQSTZUa293M0tORUNUbWM4UVFXZFh6NzZYZk9Pc3Zsa0I1c0FkREtQbk5xRGRPVmxvdWxTRHhDWTl2cG1rcjM4a0RhV2VmMGVIOUZ5dmd3cHd2RkRMMUln?oc=5",
+   "t": "2027-01-01T00:08:55.000Z",
+   "bao": "Tạp chí Kinh tế - Tài chính Online",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Chào năm mới 2027, Việt Nam mở cửa đón vận hội mới",
@@ -423,7 +845,7 @@
    "vung": "vn",
    "src": "VnExpress Số hóa",
    "chude": [],
-   "first": "2027-01-01T03:50:09.796Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Chung khát vọng, niềm tin và hành động vì một Việt Nam hùng cường",
@@ -433,7 +855,17 @@
    "vung": "vn",
    "src": "Google Tin tức: trí tuệ nhân tạo",
    "chude": [],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
+  },
+  {
+   "title": "Phó Chủ tịch VCCI Nguyễn Quang Vinh: Khơi thông nguồn lực, tạo đà cho doanh nghiệp phát triển",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQQzlqcklHbldQSEpwUV9iUTZjaUNLQVFpdElyRmI2TFFkanVRbGVoTHQ0YWVuY0o5MFRiMVRkSnV6ZUV4NDVUSklvdFN0WG5pWjBXZVl3X1Bob2pLU05HSFdtWHNDejR5dTZ4cWE3WE50elY5WlY3aWt1MjlCVXYxaEx6SDNwU3V0NFByaVpGaGpmUURNcFM5VG56Xy1RX3BMemhuQXhod3VrOHpfM1ZmYWp0UjQ1VkdQYm5LSlBMcFRhXzdNakx1VFpGUGpQWkRPUlJxVTRrNA?oc=5",
+   "t": "2027-01-01T00:00:00.000Z",
+   "bao": "Thuonghieucongluan.com.vn",
+   "vung": "vn",
+   "src": "Google Tin tức: chuyển đổi số",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Năm 2027: AI, y học cá thể hóa phát triển vì sức khỏe phụ nữ, trẻ em",
@@ -446,16 +878,6 @@
     "ai"
    ],
    "first": "2027-01-01T03:50:09.801Z"
-  },
-  {
-   "title": "Phó Chủ tịch VCCI Nguyễn Quang Vinh: Khơi thông nguồn lực, tạo đà cho doanh nghiệp phát triển",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQQzlqcklHbldQSEpwUV9iUTZjaUNLQVFpdElyRmI2TFFkanVRbGVoTHQ0YWVuY0o5MFRiMVRkSnV6ZUV4NDVUSklvdFN0WG5pWjBXZVl3X1Bob2pLU05HSFdtWHNDejR5dTZ4cWE3WE50elY5WlY3aWt1MjlCVXYxaEx6SDNwU3V0NFByaVpGaGpmUURNcFM5VG56Xy1RX3BMemhuQXhod3VrOHpfM1ZmYWp0UjQ1VkdQYm5LSlBMcFRhXzdNakx1VFpGUGpQWkRPUlJxVTRrNA?oc=5",
-   "t": "2027-01-01T00:00:00.000Z",
-   "bao": "Thuonghieucongluan.com.vn",
-   "vung": "vn",
-   "src": "Google Tin tức: chuyển đổi số",
-   "chude": [],
-   "first": "2027-01-01T03:50:09.803Z"
   },
   {
    "title": "Chuyển đổi xanh giúp ngành phân bón phát triển bền vững",
@@ -498,7 +920,7 @@
     "ai",
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Tạo sức bật cho nhân lực Việt Nam trong năm 2027",
@@ -508,7 +930,7 @@
    "vung": "vn",
    "src": "Google Tin tức: trí tuệ nhân tạo",
    "chude": [],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Khơi thông nguồn lực cho tăng trưởng 2 con số",
@@ -518,7 +940,7 @@
    "vung": "vn",
    "src": "Google Tin tức: chuyển đổi số",
    "chude": [],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Đón Xuân Đinh Mùi 2027: Nhìn về vận hội mới của khoa học xã hội và nhân văn",
@@ -538,7 +960,7 @@
    "vung": "vn",
    "src": "Thanh Niên Công nghệ",
    "chude": [],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "Nguy cơ lộ, lọt dữ liệu cá nhân từ trào lưu tạo ảnh AI cùng thú cưng đang gây sốt mạng xã hội",
@@ -550,7 +972,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Bộ Công an nói về việc sử dụng AI phát hiện, phân tích hành vi nguy hiểm của lái xe",
@@ -562,7 +984,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Tattle HN: Opus 5.5 is aggressivly checking licenses",
@@ -625,7 +1047,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Ask HN: Good Alternatives to Claude?",
@@ -638,6 +1060,16 @@
     "ai"
    ],
    "first": "2027-01-01T03:50:09.804Z"
+  },
+  {
+   "title": "Nguyên Đại sứ Mỹ Marc Knapper: Nhà đầu tư mong đợi gì ở Việt Nam 2027",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOUktTY1IxU3l3aWxQeFk0azhRNXdWRkpaT2RWRF9nR2x1TmhhNUMybTlnRDJGYWF1blpydGxkaWhDMWcwdVhIU0ZTWl9qZW9fOGxSS2xVa3RfY19kYWcxQ0dwcFhWUWU5dUZyeENaMnpvazJYNlFSNDltSHB2QXhxekJZYUsxSmxMejBjUHNXdi1aZEcwZzRFdENKdnRBVDdZWjB3VS1NTQ?oc=5",
+   "t": "2026-12-31T22:00:00.000Z",
+   "bao": "Tia Sáng",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [],
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Fil-C Forks",
@@ -656,7 +1088,7 @@
    "vung": "vn",
    "src": "Google Tin tức: chuyển đổi số",
    "chude": [],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Virginia declares state of emergency over escalating AI cyberattacks",
@@ -670,7 +1102,7 @@
     "baomat",
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.806Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "Grok 5",
@@ -693,7 +1125,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "What made California storms bad enough to postpone the Rose Parade",
@@ -703,7 +1135,7 @@
    "vung": "tg",
    "src": "The Verge",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "River-1-Base: 2.66T-parameter open-weight model",
@@ -725,7 +1157,7 @@
     "ai",
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Elizabeth Holmes heads into 2027 still fighting her conviction",
@@ -735,7 +1167,7 @@
    "vung": "tg",
    "src": "TechCrunch",
    "chude": [],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Most frontier labs are tracking you, and you cannot stop them",
@@ -756,7 +1188,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Thế giới công nghệ sẽ thay đổi ra sao năm 2027?",
@@ -769,7 +1201,7 @@
     "ai",
     "vienthong"
    ],
-   "first": "2027-01-01T03:50:09.796Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Nimony 6.0.0 – The final evolution of Nim",
@@ -804,7 +1236,7 @@
     "ai",
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.806Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "Chủ tịch Trung Quốc Tập Cận Bình nhấn mạnh phát triển AI trong thông điệp năm mới",
@@ -829,7 +1261,7 @@
     "ai",
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "An Giang đưa trí tuệ nhân tạo vào quản trị và đời sống",
@@ -854,7 +1286,7 @@
     "ai",
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
@@ -866,7 +1298,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.806Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "APEC 2027 mở dư địa kết nối thị trường cho doanh nghiệp Việt",
@@ -888,7 +1320,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "ChatGPT Desktop uploads local code with training and analytics off",
@@ -922,7 +1354,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Home Assistant, beyond the light switch",
@@ -952,7 +1384,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.806Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "10 dấu ấn nổi bật Kinh tế - Xã hội năm 2026",
@@ -962,7 +1394,7 @@
    "vung": "vn",
    "src": "Google Tin tức: bán dẫn",
    "chude": [],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Đồng hành, hỗ trợ doanh nghiệp trong quá trình chuyển đổi số",
@@ -974,7 +1406,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Hải quan hoàn thành làm sạch dữ liệu cho 94.872 doanh nghiệp",
@@ -1018,7 +1450,7 @@
     "ai",
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "9,502 programming languages in one self-reproducing loop",
@@ -1049,7 +1481,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Màn hình khách sạn Samsung kiến tạo trải nghiệm nghỉ dưỡng sang trọng tại The Apurva Kempinski Bali",
@@ -1062,7 +1494,7 @@
     "dienthoai",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Có 96GB VRAM, gấp 3 lần RTX 5090, nhưng hiệu năng GPU Trung Quốc lại tràn trề thất vọng",
@@ -1075,7 +1507,7 @@
     "chip",
     "vienthong"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Chọn phụ kiện từ Anker, Baseus, Ugreen, Xiaomi: Đây là 8 món đáng mua dịp sale đôi",
@@ -1087,7 +1519,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Một năm chao đảo của tiền số với hơn 10 tỉ USD 'bốc hơi'",
@@ -1097,7 +1529,7 @@
    "vung": "vn",
    "src": "Thanh Niên Công nghệ",
    "chude": [],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "Amazon's “indigenous breads,” thought to be a fungus, were actually bread",
@@ -1107,7 +1539,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Công ty Mỹ - Na Uy bắt đầu giao robot hình người giúp việc",
@@ -1117,7 +1549,7 @@
    "vung": "vn",
    "src": "VnExpress Số hóa",
    "chude": [],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Samsung giới thiệu loa thanh cao cấp trước thềm CES 2027",
@@ -1129,7 +1561,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "vivo Y32 dùng liên tục 12 giờ còn 20% pin: Có đủ cho một ngày chạy xe?",
@@ -1139,7 +1571,7 @@
    "vung": "vn",
    "src": "Genk",
    "chude": [],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "2026: a year in art on The Verge",
@@ -1152,7 +1584,7 @@
     "ai",
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Lỗi chuông báo khiến nhiều smartkey tại Bắc Ninh tê liệt",
@@ -1162,7 +1594,7 @@
    "vung": "vn",
    "src": "VnExpress Số hóa",
    "chude": [],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Thúc đẩy khoa học, công nghệ thành động lực tăng trưởng",
@@ -1194,7 +1626,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Tạo đột phá thực chất từ khoa học công nghệ và chuyển đổi số",
@@ -1216,7 +1648,7 @@
    "vung": "vn",
    "src": "Thanh Niên Công nghệ",
    "chude": [],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "Phòng An ninh mạng tuyên truyền, phổ biến pháp luật về an ninh mạng cho sinh viên trường bổ túc văn hóa Pali trung cấp Nam bộ",
@@ -1228,7 +1660,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Xây dựng thế trận an ninh mạng vững chắc đáp ứng yêu cầu nhiệm vụ trong tình hình mới",
@@ -1240,7 +1672,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Performance Prompts",
@@ -1259,7 +1691,7 @@
    "vung": "vn",
    "src": "Google Tin tức: an ninh mạng",
    "chude": [],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Ít nhất 500.000 doanh nghiệp nhỏ và vừa sẽ được hỗ trợ chuyển đổi số",
@@ -1271,7 +1703,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Không thể \"giao khoán\" trách nhiệm công vụ cho AI",
@@ -1293,7 +1725,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "iPhone 20 Pro dự kiến nâng cấp màn hình, quay lại vỏ titan",
@@ -1305,7 +1737,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Samsung hé lộ TV thế hệ mới trước thềm CES 2027",
@@ -1317,7 +1749,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "2026’s biggest power play",
@@ -1329,7 +1761,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Mercedes-AMG GT 55 sounds like a V8, shifts like a supercar, and burns zero gas",
@@ -1339,7 +1771,7 @@
    "vung": "tg",
    "src": "The Verge",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Cảnh báo lừa đảo đặt vé máy bay Tết",
@@ -1387,7 +1819,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Samsung thắng lớn với thiết kế đột phá trên smartphone gập Galaxy Z8 series",
@@ -1399,7 +1831,19 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
+  },
+  {
+   "title": "Đằng sau giải thưởng trí tuệ nhân tạo trị giá 26 tỷ đồng dành cho người Việt",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZ0VqVVU0S01FMlBFamFfbC1MdG9QNkZLWmlPbUtCNlZmMlo5Vi1NUmlJbVdia1BzeUtjQmZpVTQxZGYyX2FDRGZ4bUV2TWhPVUg5d0VMR3E0Q1plSWtUclRZVGpuZkN5cGhMWEhCWkxUMlJ1T1pWOVJGVUdBLTJCbkN4V1BER1l2cnJSbFM0N0Z5V3p2R1V6VFRaOTZBY01ucTlZQjNmWGhRdV9aMkxBWWVn?oc=5",
+   "t": "2026-12-31T11:13:22.000Z",
+   "bao": "Báo Nhân Dân điện tử",
+   "vung": "vn",
+   "src": "Google Tin tức: trí tuệ nhân tạo",
+   "chude": [
+    "ai"
+   ],
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "I just stole $960 from the lemmy.1095.me spambots",
@@ -1421,7 +1865,7 @@
     "dienthoai",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "Samsung Spatial Signage giúp thương hiệu nổi bật tại giữa không gian đông đúc",
@@ -1433,7 +1877,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Từ chip bảo mật đến kỳ tích y học, người Việt đang kiến tạo tương lai bằng công nghệ",
@@ -1446,7 +1890,7 @@
     "baomat",
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Sở Công Thương: Triển khai nhiệm vụ năm 2027",
@@ -1468,19 +1912,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
-  },
-  {
-   "title": "Người lao động đưa AI vào công việc, lan tỏa cách làm nông nghiệp xanh",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOT0xyU25aU2RZOWFERXhuS2R1YkRPc2FEdnRZUl82NGs2T1IxUERmcWJLSDMxbExLNHpKdlBlNndHcGtlLW80Q3lYVlozVFR3RWdfTlpkUWxPQm1CbmNJNXNvYVhCSmtTMlZPLU5OV3loWEZjbmNHelZZT2RPaURBeWRJTUFVY3d5NUVnVWYxTjdNbTlZNndYY2xsVjFLalFCNWx0YlFfcjNjYXJvN2Nj?oc=5",
-   "t": "2026-12-31T10:45:30.000Z",
-   "bao": "Laodong.vn",
-   "vung": "vn",
-   "src": "Google Tin tức: trí tuệ nhân tạo",
-   "chude": [
-    "ai"
-   ],
-   "first": "2026-12-31T21:25:27.514Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Thành lập Trung tâm An ninh mạng khu vực miền Trung tại Đà Nẵng",
@@ -1492,7 +1924,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Hà Nội dẫn đầu cả nước về Chỉ số chuyển đổi số",
@@ -1536,7 +1968,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Hai khát vọng lớn của người FPT trong gần ba thập kỷ",
@@ -1556,7 +1988,7 @@
    "vung": "vn",
    "src": "Google Tin tức: an ninh mạng",
    "chude": [],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Elon Musk phủ nhận được Nvidia giảm giá chip AI",
@@ -1569,7 +2001,7 @@
     "ai",
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Free Fire chơi lớn mừng 10 tuổi: Phát free súng nâng cấp cho cả server, ai cũng có phần!",
@@ -1581,7 +2013,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Năm 2026 khép lại với nhiều cuộc chiến, khủng hoảng khí hậu và lo ngại về trí tuệ nhân tạo",
@@ -1633,7 +2065,7 @@
    "vung": "vn",
    "src": "VnExpress Số hóa",
    "chude": [],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "Chi 1.500 USD thuê AI học hộ đại học suốt 16 tháng, lập trình viên Mỹ nhận bằng mà không cần học một ngày",
@@ -1646,7 +2078,7 @@
     "ai",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Mời tham gia khảo sát về tích hợp AI và chuyển đổi số bền vững trong doanh nghiệp vừa và nhỏ",
@@ -1659,7 +2091,7 @@
     "ai",
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Đổi mới toàn diện công tác tuyên giáo, đáp ứng yêu cầu nhiệm vụ trong tình hình mới",
@@ -1681,7 +2113,7 @@
    "chude": [
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Chương trình truyền hình tôn vinh người làm khoa học công nghệ",
@@ -1691,7 +2123,7 @@
    "vung": "vn",
    "src": "VnExpress Số hóa",
    "chude": [],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "TP Hồ Chí Minh bứt phá công nghệ số, chip bán dẫn",
@@ -1703,7 +2135,7 @@
    "chude": [
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Free Fire Awards 2026, Vinh danh hành trình tự hào",
@@ -1713,7 +2145,7 @@
    "vung": "vn",
    "src": "Genk",
    "chude": [],
-   "first": "2027-01-01T03:50:09.800Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Hải Phòng: Chuyển đổi số và cải cách thuế tạo “đòn bẩy” cho doanh nghiệp, hộ kinh doanh",
@@ -1725,7 +2157,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "New Vim flaw allows Linux, macOS command execution when opening files",
@@ -1738,7 +2170,7 @@
     "baomat",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.806Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "Sinh viên Đà Nẵng giành Giải nhất sinh viên Thế hệ mới 2026 với sáng kiến thu hẹp rào cản giao tiếp",
@@ -1770,10 +2202,10 @@
    "chude": [
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
-   "title": "Công an tỉnh Phú Thọ: Triệt phá đường dây lừa đảo qua website cá cược giả mạo, chiếm đoạt 3,5 tỷ đồng",
+   "title": "Triệt phá đường dây lừa đảo qua website cá cược giả mạo, chiếm đoạt 3,5 tỷ đồng",
    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZzZzd2lCbHFUc2ozSVR5OUpvVjlic0ppdGZ0Q0hJZEEwbGdBOFo4eVZoUkNpTWVoR1dQcUNfemFUcGVoajczYjVDOUNVZUZLV05rMDZmaGxhc3JENDhvXzk0b3J3NWVMR25OVDJNOXR1UXF0VldwNmx5QVZuRzloZW51V3FRS2dLc3dnRTBKTklrdkdvZ1ZZZw?oc=5",
    "t": "2026-12-31T08:06:50.000Z",
    "bao": "Công an tỉnh Phú Thọ",
@@ -1782,7 +2214,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "2026 và cái giá đắt đỏ của hai chữ “miễn phí”",
@@ -1795,7 +2227,7 @@
     "ai",
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Phát triển kinh tế số và Fintech: Từ công nghệ lõi đến quản trị trí tuệ nhân tạo",
@@ -1818,7 +2250,7 @@
    "vung": "vn",
    "src": "VnExpress Số hóa",
    "chude": [],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Niềm tin: Nền tảng của một người bạn đồng hành AI đích thực",
@@ -1830,7 +2262,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "Show HN: Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP",
@@ -1900,7 +2332,7 @@
    "vung": "vn",
    "src": "Genk",
    "chude": [],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "Quản lý ứng dụng trí tuệ nhân tạo trong giáo dục tiểu học ở Việt Nam: Từ quản lý Nhà nước đến quản trị Nhà trường",
@@ -1944,7 +2376,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "SpaceX bị tố lén dùng Claude dạy Grok suốt hơn một năm, Elon Musk đáp trả",
@@ -2002,7 +2434,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Chuyển đổi số để “gần dân, sát dân”",
@@ -2024,7 +2456,7 @@
    "vung": "vn",
    "src": "VnExpress Số hóa",
    "chude": [],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Việt Nam thúc đẩy chuyển đổi số ngành nông nghiệp và môi trường, tăng cường giám sát và cảnh báo thiên tai",
@@ -2048,7 +2480,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "3 đội vào chung khảo giải thưởng AI trị giá 26 tỷ đồng",
@@ -2092,7 +2524,7 @@
    "vung": "vn",
    "src": "Thanh Niên Công nghệ",
    "chude": [],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Không cần mua CPU mới, chip AMD đời cũ chạy nhanh gấp 6,5 lần nhờ một phát hiện của AI",
@@ -2117,18 +2549,6 @@
    "src": "Google Tin tức: chuyển đổi số",
    "chude": [],
    "first": "2026-12-31T07:53:58.148Z"
-  },
-  {
-   "title": "NSA cảnh báo 4 nhóm thuật toán mã hóa, yêu cầu khẩn trương nâng cấp bảo mật hậu lượng tử",
-   "link": "https://genk.vn/nsa-canh-bao-4-nhom-thuat-toan-ma-hoa-yeu-cau-khan-truong-nang-cap-bao-mat-hau-luong-tu-165261231105431384.chn",
-   "t": "2026-12-31T06:21:00.000Z",
-   "mo": "Nhiều công nghệ đang bảo vệ hoạt động duyệt web, VPN và đăng nhập trực tuyến có thể đối mặt với rủi ro từ máy tính lượng tử. NSA muốn các tổ chức đẩy nhanh quá trình chuyển đổi sang tiêu chuẩn bảo mật mới.",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [
-    "baomat"
-   ],
-   "first": "2026-12-31T21:25:27.513Z"
   },
   {
    "title": "Vươn tầm công nghệ, đồng hành cùng doanh nghiệp",
@@ -2211,7 +2631,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Samsung giới thiệu ba thiết bị gia dụng Bespoke AI tại CES 2027",
@@ -2237,16 +2657,6 @@
     "ai"
    ],
    "first": "2027-01-01T03:50:09.801Z"
-  },
-  {
-   "title": "Trung Quốc chế tạo và thử nghiệm xe chạy bằng từ trường được thiết kế để đạt tốc độ 200 km/h trên bề mặt Mặt Trăng",
-   "link": "https://genk.vn/trung-quoc-che-tao-va-thu-nghiem-xe-chay-bang-tu-truong-duoc-thiet-ke-de-dat-toc-do-200-km-h-tren-be-mat-mat-trang-165261231105024868.chn",
-   "t": "2026-12-31T05:37:00.000Z",
-   "mo": "Không cần bánh xe, không tiếp xúc trực tiếp với mặt đất, phương tiện đệm từ do Trung Quốc phát triển hứa hẹn thay đổi cách vận chuyển trên Mặt Trăng trong tương lai.",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [],
-   "first": "2026-12-31T21:25:27.513Z"
   },
   {
    "title": "Hành trình trí tuệ Việt từ di sản dân tộc đến kỷ nguyên AI",
@@ -2302,7 +2712,7 @@
     "baomat",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Hàng nghìn iPhone dính mã độc ẩn trên logo",
@@ -2315,7 +2725,7 @@
     "baomat",
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Chuyển đổi số ở cơ sở phải thực chất, hiệu quả và bền vững",
@@ -2407,7 +2817,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "4 đại lý ô tô Geely bất ngờ đóng cửa, hàng trăm khách hàng 'khóc dở mếu dở'",
@@ -2427,7 +2837,7 @@
    "vung": "vn",
    "src": "Thanh Niên Công nghệ",
    "chude": [],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Request Your Claude Data",
@@ -2472,7 +2882,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "We live in a poorly written sci-fi movie",
@@ -2503,7 +2913,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Xây dựng năng lực AI cho giai đoạn phát triển mới",
@@ -2539,7 +2949,7 @@
    "vung": "vn",
    "src": "Thanh Niên Công nghệ",
    "chude": [],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "TPBank được vinh danh Top 30 Thương hiệu tiên phong tại Sao Vàng Đất Việt 2026",
@@ -2623,7 +3033,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "[TRỰC TIẾP] Tọa đàm “Đồng hành chuyển đổi số cùng doanh nghiệp, hộ kinh doanh Thủ đô”",
@@ -2635,7 +3045,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Tổng kết hóa đơn 2026: Một năm làm người trong thế giới số tốn bao nhiêu tiền?",
@@ -2646,19 +3056,6 @@
    "src": "Genk",
    "chude": [],
    "first": "2026-12-31T07:53:58.145Z"
-  },
-  {
-   "title": "Vụ Google bị tin tặc tấn công làm dấy lên lo ngại về an ninh AI",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOc3lncjZWa1RXQ1ZDSWYzN3l4MzBHMXRvZkFJemNkYlVlM2ZubEVEYVdtb2VxdDNudjR4cl9tbUZKZG1ER2hZYjRaV3prd0RCdU84dm84alpxWWpWTk9Pc2I0UUxIaHpXcGIzWW5iak5JVFAxMmVET3pmS1ZZOWh6WFhyLWVrX2lGX0VNaUlQR2xfZUlVODBMOWc3TlJNWldZ?oc=5",
-   "t": "2026-12-31T02:45:28.000Z",
-   "bao": "Tia Sáng",
-   "vung": "vn",
-   "src": "Google Tin tức: an ninh mạng",
-   "chude": [
-    "ai",
-    "baomat"
-   ],
-   "first": "2027-01-01T03:50:09.802Z"
   },
   {
    "title": "2026 - Một năm của những lần đầu tiên đến từ Apple",
@@ -2705,7 +3102,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Ra mắt pin dự phòng Cuktech mới 20.000mAh, sạc nhanh 55W, tích hợp sẵn dây cáp, giá chưa đến 700.000đ",
@@ -2773,7 +3170,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Elon Musk lên tiếng về cáo buộc dùng AI đối thủ để đào tạo AI của mình",
@@ -2921,7 +3318,7 @@
    "chude": [
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Nhìn lại những điểm nhấn đáng chú ý của Giáo dục Việt Nam năm 2026",
@@ -2988,7 +3385,7 @@
     "baomat",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Trực thăng do Việt Nam chế tạo lần đầu bay thử thành công",
@@ -3000,7 +3397,7 @@
    "chude": [
     "vienthong"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Đà Nẵng 2026 – Một năm nhìn lại - Bài 5: Quyết liệt cải cách, chủ động phục vụ",
@@ -3060,7 +3457,7 @@
    "vung": "tg",
    "src": "The Verge",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Cryptographic Algorithm Transitions",
@@ -3083,7 +3480,7 @@
     "ai",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "When models prefer what humans strongly reject: Revision in open-ended domains",
@@ -3122,7 +3519,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
@@ -3132,7 +3529,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Ấn Độ gia tăng sức cạnh tranh trong chuỗi cung ứng AI",
@@ -3166,7 +3563,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "RSS is the modern web at a more sensible pace",
@@ -3213,7 +3610,7 @@
    "vung": "tg",
    "src": "TechCrunch",
    "chude": [],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "MISA xuất sắc được vinh danh là thương hiệu tiên phong Sao Vàng Đất Việt 2026",
@@ -3233,7 +3630,7 @@
    "vung": "tg",
    "src": "The Verge",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "SpaceX covertly used Anthropic AI to train Grok",
@@ -3295,7 +3692,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Giới đầu tư săn tìm doanh nghiệp tăng năng suất nhờ AI",
@@ -3329,7 +3726,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.797Z"
+   "first": "2027-01-01T08:02:12.707Z"
   },
   {
    "title": "Ladybird is now available for Windows",
@@ -3350,7 +3747,7 @@
    "vung": "tg",
    "src": "TechCrunch",
    "chude": [],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Vegetables are now half as nutritious than 60 years ago?",
@@ -3391,7 +3788,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "TAND triển khai đồng bộ các nhiệm vụ chuyển đổi số, quyết tâm hoàn thành trong 6 tháng đầu năm 2027",
@@ -3415,7 +3812,7 @@
    "chude": [
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "Thứ trưởng Nguyễn Huy Dũng đặt vấn đề nguồn lực cho báo chí trong kỷ nguyên AI",
@@ -3449,7 +3846,7 @@
    "vung": "tg",
    "src": "TechCrunch",
    "chude": [],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "AI trước thách thức niềm tin",
@@ -3473,7 +3870,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "Việt Nam có thể tăng công suất trung tâm dữ liệu lên gấp 2,7 lần",
@@ -3495,7 +3892,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
@@ -3508,7 +3905,7 @@
     "baomat",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "Văn phòng không giấy tờ: Từ làm chủ dữ liệu đến quản trị dòng tiền",
@@ -3528,7 +3925,7 @@
    "vung": "tg",
    "src": "The Verge",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Nhìn lại 2026: Năm buồn của hàng loạt tên tuổi công nghệ lừng danh, bị AI thổi bay hàng trăm tỷ USD vốn hóa",
@@ -3553,7 +3950,7 @@
     "phanmem",
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Debunking the cats vs. snakes response time myth",
@@ -3575,7 +3972,7 @@
     "ai",
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "'I'd like to speak to a human.' In California, that will soon be a right",
@@ -3596,7 +3993,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Nếu không có Apple, 2026 đã là một năm buồn của điện thoại gập",
@@ -3621,7 +4018,7 @@
     "baomat",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "Chuyển hóa cam kết thành động lực thực sự cho doanh nghiệp và người dân",
@@ -3694,7 +4091,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "Customers paid the price for smart gadget companies’ growing pains in 2026",
@@ -3706,7 +4103,7 @@
    "chude": [
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
@@ -3720,7 +4117,7 @@
     "chip",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Tổng giá trị M&A toàn cầu vượt 5.100 tỷ USD",
@@ -3743,7 +4140,7 @@
     "baomat",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "Lần đầu triển khai 2 giải pháp tài chính mới hỗ trợ doanh nghiệp công nghệ",
@@ -3821,7 +4218,7 @@
     "baomat",
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "RAM, SSD tăng giá đến mức nhân viên quay sang trộm linh kiện của chính công ty mình",
@@ -3841,7 +4238,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Alexandr Wang xin lỗi vì nói con người 'ngu ngốc'",
@@ -3890,7 +4287,7 @@
     "baomat",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "Gắn ứng dụng công nghệ số với chức năng giám sát của MTTQ Việt Nam",
@@ -4037,7 +4434,7 @@
    "chude": [
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Phó Chủ tịch UBND tỉnh Cao Văn Cường: Đưa khoa học, công nghệ và chuyển đổi số trở thành động lực phát triển",
@@ -4112,7 +4509,7 @@
    "vung": "tg",
    "src": "BleepingComputer",
    "chude": [],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "Công an phường Long Phú 1 tổ chức Hội nghị tổng kết công tác Công an năm 2026 và triển khai nhiệm vụ năm 2027",
@@ -4122,7 +4519,7 @@
    "vung": "vn",
    "src": "Google Tin tức: an ninh mạng",
    "chude": [],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "80 năm ngày toàn quốc kháng chiến: Từ lời thề độc lập đến bản lĩnh giữ bình yên tây đô của tuổi trẻ Công an Cần Thơ",
@@ -4132,7 +4529,7 @@
    "vung": "vn",
    "src": "Google Tin tức: an ninh mạng",
    "chude": [],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Hội Nghệ sĩ Nhiếp ảnh Việt Nam đẩy mạnh chuyển đổi số, nâng cao chất lượng sáng tác",
@@ -4180,7 +4577,7 @@
    "chude": [
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Hà Tĩnh thúc đẩy khoa học công nghệ, đổi mới sáng tạo và kinh tế số năm 2027",
@@ -4203,7 +4600,7 @@
     "ai",
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "NEU tổ chức chuỗi hoạt động kỷ niệm 77 năm Ngày Truyền thống Học sinh - Sinh viên",
@@ -4257,7 +4654,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Các mô hình AI hiểu luật và hành chính công Việt Nam đến đâu?",
@@ -4292,7 +4689,7 @@
     "baomat",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "Chuyển đổi số, thực hành logistics xanh và hiệu quả bền vững của doanh nghiệp logistics Việt Nam",
@@ -4304,7 +4701,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "AI là công cụ đắc lực nhưng không thay trách nhiệm của con người",
@@ -4374,7 +4771,7 @@
    "chude": [
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "SpaceX muốn triển khai 605 vệ tinh phủ sóng Mặt Trăng",
@@ -4469,7 +4866,7 @@
     "dienthoai",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Xây dựng Mặt trận số hiện đại, gần dân",
@@ -4558,7 +4955,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Triển vọng thị trường trung tâm dữ liệu APAC đến năm 2030",
@@ -4646,16 +5043,6 @@
    "first": "2026-12-31T21:25:27.512Z"
   },
   {
-   "title": "Từng ngã sấp mặt thành trò cười, robot hình người Nga tái xuất, thách thức Mỹ và Trung Quốc?",
-   "link": "https://genk.vn/tung-nga-sap-mat-thanh-tro-cuoi-robot-hinh-nguoi-nga-tai-xuat-thach-thuc-my-va-trung-quoc-165261230114153884.chn",
-   "t": "2026-12-30T05:35:00.000Z",
-   "mo": "Một năm sau cú ngã sấp mặt thành trò cười toàn cầu tại Moscow, Nga đang xoay chuyển cục diện đua robot hình người bằng loạt bước đi táo bạo: lập kỳ tích trên vũ trụ, ngân hàng lớn nhất nước nhập cuộc và màn tái xuất của AIDOL.",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [],
-   "first": "2026-12-31T03:44:30.907Z"
-  },
-  {
    "title": "VinMotion nhận giải thưởng nhờ công nghệ điều khiển robot xuyên lục địa",
    "link": "https://vnexpress.net/vinmotion-nhan-giai-thuong-nho-cong-nghe-dieu-khien-robot-xuyen-luc-dia-5161578.html",
    "t": "2026-12-30T05:30:00.000Z",
@@ -4725,19 +5112,6 @@
    "src": "Hacker News",
    "chude": [],
    "first": "2026-12-30T16:19:47.396Z"
-  },
-  {
-   "title": "Cuộc chiến robot bí mật trước 2027: Nvidia chao đảo, Meta bắt tay Trung Quốc, Big Tech tăng tốc",
-   "link": "https://genk.vn/cuoc-chien-robot-bi-mat-truoc-2027-nvidia-chao-dao-meta-bat-tay-trung-quoc-big-tech-tang-toc-165261230120341178.chn",
-   "t": "2026-12-30T05:03:00.000Z",
-   "mo": "Trước thềm 2027, cuộc chiến robot của Big Tech leo thang đầy kịch tính. Khi biến cố lãnh đạo tại Nvidia đe dọa đà tăng trưởng toàn ngành, Meta âm thầm bắt tay đối tác Thượng Hải, còn Apple, Amazon, OpenAI, Anthropic và Google đồng loạt phô diễn quân bài mới.",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [
-    "ai",
-    "chip"
-   ],
-   "first": "2026-12-30T21:23:04.879Z"
   },
   {
    "title": "AI 'khuấy đảo' làng sách quốc tế 2026",
@@ -4862,7 +5236,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Đào tạo công nhân làm chủ công nghệ: Từ đôi tay khéo léo đến tư duy vận hành thông minh",
@@ -4894,7 +5268,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Sinh viên Đại học Duy Tân giành giải nhất cuộc thi AI4Industry Challenge 2026",
@@ -4995,7 +5369,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Triển vọng ngành an ninh mạng toàn cầu trong kỷ nguyên AI",
@@ -5077,7 +5451,7 @@
    "chude": [
     "vienthong"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Google bị đánh cắp ngay trong đêm Giáng sinh",
@@ -5210,7 +5584,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Cổng hỗ trợ chuyển đổi số hỗ trợ doanh nghiệp mọi lúc, mọi nơi",
@@ -5222,7 +5596,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Phó Thủ tướng Thường trực Phạm Gia Túc: Năm 2027, củng cố và phát triển doanh nghiệp trong nước",
@@ -5411,7 +5785,7 @@
    "vung": "vn",
    "src": "Google Tin tức: an ninh mạng",
    "chude": [],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Khoa học, công nghệ và chuyển đổi số: Tạo đà bứt phá",
@@ -5433,7 +5807,7 @@
    "vung": "vn",
    "src": "Thanh Niên Công nghệ",
    "chude": [],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Đổi mới công tác tuyên truyền, vận động, tập hợp các tầng lớp nhân dân, phát huy hiệu quả sức mạnh khối đại đoàn kết toàn dân tộc, góp phần thực hiện thắng lợi nhiệm vụ chính trị trong năm 2026 và giai đoạn 2026 - 2031",
@@ -5455,7 +5829,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Đưa hộ kinh doanh vào chuỗi giá trị của các doanh nghiệp lớn",
@@ -5545,7 +5919,7 @@
     "ai",
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Trí tuệ nhân tạo: Anthropic dừng thử nghiệm thu thập dữ liệu người dùng do lo ngại về quyền riêng tư",
@@ -5654,7 +6028,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "PaperCut patches seven flaws exploited in zero-day attacks",
@@ -5668,7 +6042,7 @@
     "phanmem",
     "vienthong"
    ],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
@@ -5689,7 +6063,7 @@
    "vung": "tg",
    "src": "TechCrunch",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "5.4M Solar Panels",
@@ -5731,7 +6105,7 @@
    "chude": [
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
@@ -5744,7 +6118,7 @@
     "ai",
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "We have forgotten that privacy is a means, not a goal [video]",
@@ -5797,7 +6171,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "The First Collisions for MD5 + SHA-1 and MD5 + SHA-0",
@@ -5888,7 +6262,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Tăng cường ngoại giao công nghệ góp phần triển khai Nghị quyết 57-NQ/TW",
@@ -5912,7 +6286,7 @@
     "chip",
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Wooting’s 100HE is its next full-size keyboard, coming in 2027",
@@ -5935,7 +6309,7 @@
     "phanmem",
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
@@ -5948,7 +6322,7 @@
     "ai",
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
@@ -5970,7 +6344,7 @@
     "ai",
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "The next wave of software innovation will come from removing layers",
@@ -6286,7 +6660,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Claude’s office suite is a logical step toward workplace slopification",
@@ -6383,7 +6757,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Giải pháp nâng tầm doanh nghiệp và hộ kinh doanh bước vào chu kỳ 2027–2030",
@@ -6403,7 +6777,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Hai sinh viên hack thành công ăng-ten Starlink",
@@ -6503,7 +6877,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Anthropic removes Claude feature that silently scanned your devices",
@@ -6551,7 +6925,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Bẫy vé máy bay giá rẻ giăng kịch bản lừa đảo nhiều tầng dịp cuối năm",
@@ -6609,7 +6983,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "Trung tâm dữ liệu, sản xuất sạch: Hai hướng thu hút đầu tư của MEYINPARK Hưng Yên",
@@ -6700,7 +7074,7 @@
     "chip",
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Tăng trưởng hai con số: Doanh nghiệp nhỏ và vừa phải thoát khỏi \"rìa\" chuỗi giá trị",
@@ -6745,7 +7119,7 @@
    "chude": [
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "CISA confirms SonicWall auth bypass now exploited in attacks",
@@ -6821,7 +7195,7 @@
    "vung": "vn",
    "src": "Google Tin tức: bán dẫn",
    "chude": [],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "8 dấu mốc công nghệ định hình bức tranh khoa học và chuyển đổi số Việt Nam năm 2026",
@@ -6855,7 +7229,7 @@
    "vung": "vn",
    "src": "Google Tin tức: bán dẫn",
    "chude": [],
-   "first": "2027-01-01T03:50:09.804Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Việt Nam vào top 45 thế giới về sẵn sàng ứng dụng AI, đứng thứ 4 Đông Nam Á",
@@ -6960,7 +7334,7 @@
    "vung": "vn",
    "src": "Google Tin tức: an ninh mạng",
    "chude": [],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Chưa tới 24.000đ mỗi ngày: Bài toán mua vivo Y32 làm đồ nghề của tài xế công nghệ",
@@ -7021,7 +7395,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Huawei sắp ra mắt đồng hồ thông minh siêu mỏng tại Việt Nam: Thân titan mỏng 6,9mm, pin 5 ngày",
@@ -7045,7 +7419,7 @@
    "chude": [
     "dienthoai"
    ],
-   "first": "2027-01-01T03:50:09.799Z"
+   "first": "2027-01-01T08:02:12.709Z"
   },
   {
    "title": "Văn phòng UBND tỉnh và phường Việt Trì dẫn đầu chuyển đổi số ở Phú Thọ",
@@ -7487,7 +7861,7 @@
    "chude": [
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.712Z"
   },
   {
    "title": "Việt Nam ghi dấu nhiều bước tiến về công nghệ số, AI và đổi mới sáng tạo trong năm 2026",
@@ -8200,7 +8574,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Fraude – Anthropic Wall of Shame",
@@ -8326,7 +8700,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "How Hinge is courting an AI-wary Gen Z",
@@ -8348,7 +8722,7 @@
    "vung": "vn",
    "src": "Tuổi Trẻ Nhịp sống số",
    "chude": [],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "The Apple Watch Series 12 is back to its best price ahead of the new year",
@@ -8368,7 +8742,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Chứng khoán Châu Á 2026: Nơi thăng hoa, nơi chìm sâu, Việt Nam ở đâu?",
@@ -8412,7 +8786,7 @@
     "ai",
     "vienthong"
    ],
-   "first": "2027-01-01T03:50:09.798Z"
+   "first": "2027-01-01T08:02:12.708Z"
   },
   {
    "title": "Claymation with Three.js",
@@ -8446,7 +8820,7 @@
    "chude": [
     "phanmem"
    ],
-   "first": "2027-01-01T03:50:09.807Z"
+   "first": "2027-01-01T08:02:12.714Z"
   },
   {
    "title": "Ra mắt trung tâm nghiên cứu năng lượng tương lai tại TP HCM",
@@ -8554,7 +8928,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.805Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Cục Khoa học, Công nghệ và Chuyển đổi số triển khai nhiệm vụ năm 2027 hướng tới hiệu quả thực tiễn",
@@ -8690,7 +9064,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.806Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "With the Echo Show 16, Amazon finally put a computer in my kitchen",
@@ -8801,7 +9175,7 @@
    "chude": [
     "ai"
    ],
-   "first": "2027-01-01T03:50:09.801Z"
+   "first": "2027-01-01T08:02:12.710Z"
   },
   {
    "title": "2026 was the year that AI changed security forever",
@@ -8814,7 +9188,7 @@
     "ai",
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.806Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "I’m ready to hand my inbox over to AI",
@@ -8906,7 +9280,7 @@
    "vung": "tg",
    "src": "Ars Technica",
    "chude": [],
-   "first": "2027-01-01T03:50:09.806Z"
+   "first": "2027-01-01T08:02:12.713Z"
   },
   {
    "title": "Robot 'sâu cát' tự động thám hiểm dưới lòng đất",
@@ -9380,7 +9754,7 @@
    "chude": [
     "baomat"
    ],
-   "first": "2027-01-01T03:50:09.802Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Lộ thời điểm Apple trình làng iPhone 18 bản tiêu chuẩn",
@@ -9405,7 +9779,7 @@
    "chude": [
     "kinhdoanh"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "US launches airstrikes on Cuba",
@@ -9674,7 +10048,7 @@
    "chude": [
     "chip"
    ],
-   "first": "2027-01-01T03:50:09.803Z"
+   "first": "2027-01-01T08:02:12.711Z"
   },
   {
    "title": "Phó thủ tướng: Không thể để công nghệ Việt làm ra lại đi nhập khẩu",
@@ -9707,386 +10081,6 @@
    "src": "Genk",
    "chude": [],
    "first": "2026-12-29T00:13:12.616Z"
-  },
-  {
-   "title": "Tôn vinh 60 sản phẩm công nghệ số Make in Viet Nam năm 2026",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOR3dCeVZHSl9pcmk0MWF1cU9vZzBHVmJ2RjhDc2l6WUwySmtKcGMtQTBkanBRRWNiQ2JZdU1YbmdwQ3hvZjBSVXBPaVJickxqeGRfOVVtOUlCeDhIdWVBUXZXMkZJUU1aVk5jNmRKOHFBbHBFMl9GN0QzcmRsMTkxNUZ3cW5JbVJjSE1mTkFLZUMyVmozeXNfYQ?oc=5",
-   "t": "2026-12-28T05:35:01.000Z",
-   "bao": "Báo Đà Nẵng",
-   "vung": "vn",
-   "src": "Google Tin tức: trí tuệ nhân tạo",
-   "chude": [],
-   "first": "2026-12-28T07:57:23.498Z"
-  },
-  {
-   "title": "Chuyển đổi số - bước đột phá giải quyết thủ tục hành chính",
-   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQNEtpYTB4dURpYUdsZ21fb3FjdlR2UmpJclhoSUtscGFQWDh5VmlTYUV3S3UwX0pjbDJjSG9XakduY0hMaENlenBhVkk0dzMwTUtwTm1na2lSN3hha054aFhrZkdJdk9Fb01OX1pBY2VOeXhzajdsYi1MNUpHSHlJclJ2Q1VtSGhvUlBnc1VaOXdxVjhBQmc?oc=5",
-   "t": "2026-12-28T05:34:34.000Z",
-   "bao": "Báo Hưng Yên",
-   "vung": "vn",
-   "src": "Google Tin tức: chuyển đổi số",
-   "chude": [
-    "kinhdoanh"
-   ],
-   "first": "2026-12-29T21:52:03.838Z"
-  },
-  {
-   "title": "Phòng An ninh kinh tế tăng cường tuyên truyền pháp luật, đồng hành cùng doanh nghiệp bảo đảm an ninh, an toàn trong chuyển đổi số",
-   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOYnV1XzdOcThjcEVNQ3hoX2ZvYV9XMXNoQ2I5aG02N1lMbkVKYU1ZMnNJOE0tZXo0Y1dCYUNrS3VhRzVJeF9UUDhweHRYXzhwdWREM3JPY09KWDYyS1hQMkcyVnlvczlqcDBfam9wVnV1ZHBBVEJmOV90QU5mN2Nua3FRRUNGemk2MTdDQWU4RWd2aWVoUFFqQW9zNWxraXRQellaY25PaVRvS2FXS1ZNU18zMWc0QUZyN0hGeEFYeEJFSHlYYXd3WnZUc3YwS2c1ZGVWX0lPNVdxY28?oc=5",
-   "t": "2026-12-28T05:30:40.000Z",
-   "bao": "Công an Hưng Yên",
-   "vung": "vn",
-   "src": "Google Tin tức: an ninh mạng",
-   "chude": [
-    "kinhdoanh"
-   ],
-   "first": "2026-12-31T03:44:30.908Z"
-  },
-  {
-   "title": "Doanh nghiệp công nghệ số Việt Nam kiến tạo không gian phát triển mới",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTVdqbC1QSnJKYVFUempzTXVQTGppSjNVbmlYX0ROMnVaV2ZrcG5uQ3AzOUZMUFpTU2lvX2hKeWxuc0F6eW9BMHFJNTNaczBrSmt4Q0I2MXNZc0FGeFhFb1hFTmhfQnFOVDJIb21KQ21mTnNkaFVvOXdxelJWaHM1YWZzMzNWTFR1aENiYXAzeS1qMWVMdnNhNVEtVEJLQWswNDFrRWMxMUpWbWg4VkY3UA?oc=5",
-   "t": "2026-12-28T05:24:55.000Z",
-   "bao": "UBND thành phố Đà Nẵng",
-   "vung": "vn",
-   "src": "Google Tin tức: chuyển đổi số",
-   "chude": [],
-   "first": "2026-12-28T07:57:23.499Z"
-  },
-  {
-   "title": "Diễn đàn Kinh tế số Việt Nam 2026 tại Đà Nẵng: Chuyển dịch từ 'cài đặt' sang 'tạo giá trị thực'",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNVDNIQ3lJTnE4MVBKZTdsZk93LWpsUEpXRmVidGJ3YVZXYTMxTVd2NzQ2ZnU4WlBvRHhJc1J4dzBXRnMzSXdraktDVGNVTm5UZVVEVkdIYXBnUUc2TW1wT3oxUVhtdEJURTgzbEZqb2k5Q3BkaVlGcXRrVldCTmJQMWJtQTJ0N0RYVHNEMGxlYnVWN0lybWVVd2VGMTd0aW9DM0VvVWE3ZWh6T09HejRWNk9rdzZ0dlZ5aURiTldqR1BwamlY?oc=5",
-   "t": "2026-12-28T05:04:00.000Z",
-   "bao": "Báo Công An Đà Nẵng",
-   "vung": "vn",
-   "src": "Google Tin tức: chuyển đổi số",
-   "chude": [],
-   "first": "2026-12-28T07:57:23.499Z"
-  },
-  {
-   "title": "Mặt kính cong bốn cạnh của iPhone 20 Pro lộ diện",
-   "link": "https://vnexpress.net/mat-kinh-cong-bon-canh-cua-iphone-20-pro-lo-dien-5160787.html",
-   "t": "2026-12-28T05:00:00.000Z",
-   "mo": "Hình ảnh được cho là rò rỉ từ nhà máy Foxconn cho thấy mẫu iPhone kỷ niệm 20 năm sẽ có màn hình cong ở cả bốn cạnh nhằm loại bỏ viền hiển thị.",
-   "vung": "vn",
-   "src": "VnExpress Số hóa",
-   "chude": [
-    "baomat",
-    "dienthoai"
-   ],
-   "first": "2026-12-30T07:49:10.658Z"
-  },
-  {
-   "title": "Khách khen xe rộng, tài xế VF Limo Green nhận thêm đánh giá 5 sao",
-   "link": "https://genk.vn/khach-khen-xe-rong-tai-xe-vf-limo-green-nhan-them-danh-gia-5-sao-165261228113550542.chn",
-   "t": "2026-12-28T05:00:00.000Z",
-   "mo": "Khoang xe rộng, chỗ ngồi thoáng và xe chạy êm là những lời khen tài xế dịch vụ thường nghe từ khách đi VF Limo Green. Với người cầm lái, chuyển đổi “từ xăng sang điện” còn kéo theo thay đổi lớn trong chi phí vận hành.",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [],
-   "first": "2026-12-29T00:13:12.616Z"
-  },
-  {
-   "title": "‏Nghiệm thu Cloud Server cho ERP, CRM và Database‏",
-   "link": "https://genk.vn/nghiem-thu-cloud-server-cho-erp-crm-va-database-165261228113501067.chn",
-   "t": "2026-12-28T05:00:00.000Z",
-   "mo": "‏Cùng một cấu hình Cloud Server nhưng ERP, CRM và Database có thể cho hiệu quả vận hành khác nhau. Doanh nghiệp cần xây dựng tiêu chí nghiệm thu theo đặc điểm từng hệ thống để hạn chế rủi ro khi triển khai.‏",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [
-    "phanmem"
-   ],
-   "first": "2026-12-29T00:13:12.616Z"
-  },
-  {
-   "title": "Quản trị AI trong ASEAN và việc thi hành luật tại Việt Nam",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPNlZVYkVtdkJKMjBGczVqTlE1U0N4RkxabVVMZ2FnM2s0eWtBWXNYdG1WQnZsQXFQWGt5RFFXWk9KOUFzYlBQN2t2d0QyNXM4aUZpaEtrRnJySktEQnZNbjdUbGhzQ2UzeTV2aUFnQzVVM29JbHZEZ3pWeXo5WExZMEJFUTVXTGlQM0V5RTlWWjZGeHYzMDlPYXhyNHR4amNxMXc?oc=5",
-   "t": "2026-12-28T04:57:00.000Z",
-   "bao": "mst.gov.vn",
-   "vung": "vn",
-   "src": "Google Tin tức: trí tuệ nhân tạo",
-   "chude": [
-    "ai"
-   ],
-   "first": "2026-12-29T00:13:12.617Z"
-  },
-  {
-   "title": "Đưa giải pháp số đến gần doanh nghiệp nhỏ và vừa: Mở rộng cơ hội hợp tác từ ASEAN",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNall5OWIzRHRXYzVkX2k2Q2ZiVjlKME5wbDdndVlzYldabFlUUzZ3Rzlvb1BOdERqUEN3aUczazVwRWtGYWdUNzVaUDFndjFkS3hxcXZOQkRuUVJPd1pUMWRrU2NLS21LSm52TDB6SENwNVRlMEw0bW5qMzhsalFoRHZZa1hoRG5jbGxCb2N4aWt0X2VNR09fZnBmZTVRVGY2cTh6Vm9FNGxqWDFTRVItdlVTS1kyeXNxZGExN21iYw?oc=5",
-   "t": "2026-12-28T04:53:00.000Z",
-   "bao": "mst.gov.vn",
-   "vung": "vn",
-   "src": "Google Tin tức: chuyển đổi số",
-   "chude": [],
-   "first": "2026-12-29T00:13:12.618Z"
-  },
-  {
-   "title": "60 sản phẩm công nghệ số thắng giải 'Make in Vietnam 2026'",
-   "link": "https://vnexpress.net/60-san-pham-cong-nghe-so-thang-giai-make-in-vietnam-2026-5160953.html",
-   "t": "2026-12-28T04:47:39.000Z",
-   "mo": "7 giải vàng, 8 giải bạc và 8 giải đồng được trao cho các sản phẩm công nghệ số xuất sắc tại lễ trao giải Make in Vietnam 2026, sáng 28/12.",
-   "vung": "vn",
-   "src": "VnExpress Số hóa",
-   "chude": [],
-   "first": "2026-12-30T07:49:10.658Z"
-  },
-  {
-   "title": "Giữ khoảng một phần tám tê giác trắng toàn cầu, trang trại từng không ai trả giá nay ra sao?",
-   "link": "https://genk.vn/giu-khoang-mot-phan-tam-te-giac-trang-toan-cau-trang-trai-tung-khong-ai-tra-gia-nay-ra-sao-165261228113651585.chn",
-   "t": "2026-12-28T04:36:00.000Z",
-   "mo": "Từng không có người trả giá dù ngốn khoảng 150 triệu USD đầu tư, trang trại nuôi 2.000 tê giác trắng ở Nam Phi nay bước vào chiến dịch 10 năm đầy cam go nhằm đưa cả đàn về tự nhiên, có đợt phải nhờ tới máy bay Boeing 747.",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [
-    "ai"
-   ],
-   "first": "2026-12-29T00:13:12.616Z"
-  },
-  {
-   "title": "Châu Âu bước vào cuộc đua phát triển trợ lý AI cá nhân",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNcXVRbFhJSWg1X2hSOHVaQV9zU2JiQU93N0JCaEN6MEdaUGhKV1JpWllWMU1hOWJWc19sMGN6SGdRSEhtR3dtWEFZNmlaSm9pVDZJY1dWYkdMZzhCMDRidU5XdjNlMnoxeGVZQlFxOVhjRFV4ZzRBa0x5dy1ZUGpaNkxOSDZfLXFCaFZFZHJJMjJXZmxHcEFOTHM0QzQ0QQ?oc=5",
-   "t": "2026-12-28T04:31:14.000Z",
-   "bao": "Vietnam+ (VietnamPlus)",
-   "vung": "vn",
-   "src": "Google Tin tức: trí tuệ nhân tạo",
-   "chude": [
-    "ai"
-   ],
-   "first": "2026-12-28T07:57:23.498Z"
-  },
-  {
-   "title": "Thạc sĩ Mỹ về nước không xin được việc, phải đi phát tờ rơi, bán quần áo ở chợ đêm để kiếm tiền khởi nghiệp",
-   "link": "https://genk.vn/thac-si-my-ve-nuoc-khong-xin-duoc-viec-phai-di-phat-to-roi-ban-quan-ao-o-cho-dem-de-kiem-tien-khoi-nghiep-16526122811150105.chn",
-   "t": "2026-12-28T04:31:00.000Z",
-   "mo": "Từng tốt nghiệp Đại học Nam Khai, có bằng thạc sĩ kỹ thuật tại Mỹ và làm nghiên cứu viên tại phòng thí nghiệm vật lý hạt nhân lớn nhất thế giới, người đàn ông Trung Quốc về nước với kỳ vọng tìm được công việc thu nhập cao. Thế nhưng, thực tế lại khác xa mong đ",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [
-    "kinhdoanh"
-   ],
-   "first": "2026-12-29T00:13:12.616Z"
-  },
-  {
-   "title": "Chọn Cloud Server theo khả năng sao lưu và khôi phục",
-   "link": "https://genk.vn/chon-cloud-server-theo-kha-nang-sao-luu-va-khoi-phuc-165261228092442993.chn",
-   "t": "2026-12-28T04:30:00.000Z",
-   "mo": "Sự cố hạ tầng, lỗi phần mềm hoặc thao tác nhầm có thể khiến doanh nghiệp mất dữ liệu và gián đoạn hoạt động. Vì vậy, khả năng sao lưu và khôi phục cần được xem xét ngay khi lựa chọn Cloud Server.",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [
-    "phanmem"
-   ],
-   "first": "2026-12-29T00:13:12.616Z"
-  },
-  {
-   "title": "Luật Phát triển đô thị: Đòn bẩy cho doanh nghiệp tăng trưởng",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNUcxQXJGTWF2UkM2X012Qm1TdUxxUk5MQ2lJOWR3U3RkUU9feGYxMVpuYWpFTWhhZV9UVXQ3OV9EOWtiay1FaklXcXNDT1NYaTI0QXIzempFblpSYkt3WnA2b3hmUWtKNGhkTkhSTjhjM2ppUkdYZnRNSGVSSGFHRDM3N213ZHpZU3JrSFhqOGxRRkpoUXJVc2xyVWtHUQ?oc=5",
-   "t": "2026-12-28T04:27:00.000Z",
-   "bao": "HTV",
-   "vung": "vn",
-   "src": "Google Tin tức: chuyển đổi số",
-   "chude": [],
-   "first": "2026-12-28T07:57:23.499Z"
-  },
-  {
-   "title": "Gmail sắp bị Google gỡ bỏ hai tính năng quan trọng",
-   "link": "https://thanhnien.vn/gmail-sap-bi-google-go-bo-hai-tinh-nang-quan-trong-185261228103428169.htm",
-   "t": "2026-12-28T04:11:00.000Z",
-   "mo": "Google sẽ loại bỏ hai công cụ cho phép người dùng Gmail nhận và sắp xếp thư từ các nhà cung cấp email khác vào tháng 2 tới.",
-   "vung": "vn",
-   "src": "Thanh Niên Công nghệ",
-   "chude": [],
-   "first": "2026-12-31T03:44:30.906Z"
-  },
-  {
-   "title": "Apple hạ thấp kỳ vọng vào iPhone Air 2?",
-   "link": "https://thanhnien.vn/apple-ha-thap-ky-vong-vao-iphone-air-2-185261227141645255.htm",
-   "t": "2026-12-28T04:05:00.000Z",
-   "mo": "Apple được cho là chỉ lên kế hoạch xuất xưởng 9 triệu iPhone Air 2, thấp hơn đáng kể so với mẫu iPhone 18.",
-   "vung": "vn",
-   "src": "Thanh Niên Công nghệ",
-   "chude": [
-    "dienthoai"
-   ],
-   "first": "2026-12-30T21:23:04.878Z"
-  },
-  {
-   "title": "Nhiệt độ lao dốc bất ngờ, lục địa Australia bất ngờ đón Giáng sinh trắng hiếm thấy sau 20 năm dù đang là mùa hè",
-   "link": "https://genk.vn/nhiet-do-lao-doc-bat-ngo-luc-dia-australia-bat-ngo-don-giang-sinh-trang-hiem-thay-sau-20-nam-du-dang-la-mua-he-165261228110145174.chn",
-   "t": "2026-12-28T04:01:00.000Z",
-   "mo": "Chỉ vài ngày sau các đợt nắng nóng mùa hè, lục địa Australia bất ngờ đón Giáng sinh trắng trên vùng Snowy Mountains. Song đằng sau khung cảnh tuyết rơi chóng vánh ấy là thời tiết nguy hiểm kèm gió giật mạnh và mưa lớn tại bờ biển phía đông.",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [],
-   "first": "2026-12-29T00:13:12.616Z"
-  },
-  {
-   "title": "Sinh viên ĐH Duy Tân giành giải Nhất cuộc thi AI4Industry Challenge 2026",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPNjNqcDBGci02amlQTGw1ZXE0bG8tXzBCQ0pnOXJpenFIN2t2X2VzdjhlZ0cxWEI5Q2dBTFhsa0I2UFkzd0ZBLTVacWRveERyUk4wV2tDcFRmcXRkTDFmdXZVTnNOQzYyMDRISG5yVlJvRGVIQXpKcl9ZVGU2WWRlWXdXVUF5MXBqTENnMTYwNVg1RjFIRXNpbEJNaTBCX0lGN2JNY1F6aE5WZHc?oc=5",
-   "t": "2026-12-28T04:00:00.000Z",
-   "bao": "Báo VietNamNet",
-   "vung": "vn",
-   "src": "Google Tin tức: trí tuệ nhân tạo",
-   "chude": [],
-   "first": "2026-12-28T07:57:23.498Z"
-  },
-  {
-   "title": "Nhà khoa học đặt nền móng cho AI cảnh báo tương lai đen tối: Thất nghiệp hàng loạt, trí tuệ nhân tạo có thể vượt khỏi tầm kiểm soát",
-   "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNelpqUWE0NDR3aWNYNmlQRC1BWUhIME5oVzIySzFOOGNMMnlHTGRZSG53SndTUnp6V01fNFIwczUwRUFwT3YtWVRuUE14X2hrREpjNDBiNHpxZ2hpcU05UFRwS1VjVzVTMXo1dGNMaU1tdFJpWEY5RW9OaUZTblpFcDZHVWphNjBnYklWNHlRSmZBMURGaWMxTGFzMktOU1JIWFE2RkZqVGViUjRLZFpsc2Fyek9OSV94S3NaODlyNk9MMjBvLTdTdGdZbm5UN0NGSzEtMzNsdnUtYm1ST2RNdXpmeEJsVzM0NjJBWjJWTmVycFYtblhkTg?oc=5",
-   "t": "2026-12-28T03:48:01.000Z",
-   "bao": "Người Quan Sát",
-   "vung": "vn",
-   "src": "Google Tin tức: trí tuệ nhân tạo",
-   "chude": [
-    "ai"
-   ],
-   "first": "2026-12-28T07:57:23.498Z"
-  },
-  {
-   "title": "Samsung đối mặt vụ kiện tại Mỹ vì bếp điện gây cháy nhà",
-   "link": "https://thanhnien.vn/samsung-doi-mat-vu-kien-tai-my-vi-bep-dien-gay-chay-nha-185261228103335801.htm",
-   "t": "2026-12-28T03:48:00.000Z",
-   "mo": "Một vụ kiện tại Mỹ cáo buộc bếp điện Samsung có núm điều khiển tự bật, gây hỏa hoạn trước khi hãng tiến hành thu hồi sản phẩm.",
-   "vung": "vn",
-   "src": "Thanh Niên Công nghệ",
-   "chude": [
-    "dienthoai"
-   ],
-   "first": "2026-12-30T21:23:04.878Z"
-  },
-  {
-   "title": "ICTU ra mắt Trung tâm nghiên cứu và đổi mới sáng tạo AI, thúc đẩy phát triển sản phẩm công nghệ",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZkVOUzlHZWdmUXBYV3AyYzRlU09SbFVtTm5peFI5R085S1F1MlhsVS1qZERYc2dWU0RXNk45NTNHV2dRZEpoelU4bzc1NzlpN3RBLXlKOGNvRmY5aGN4TFdXN0ZBXzdUaXNvclIwOE4yeVhXYjgtbnk0UU56aEItQXZqbUVELTNWVzkwNkd3X1lTalFwV3BjQmx4LUllWWkxR19HcEtoSHpGOHdhZmRHSVhVZVI2OEJOeWZvMnhNMm5nSU9HMXVXQVF4cw?oc=5",
-   "t": "2026-12-28T03:47:39.000Z",
-   "bao": "Giáo dục Việt Nam",
-   "vung": "vn",
-   "src": "Google Tin tức: trí tuệ nhân tạo",
-   "chude": [
-    "ai"
-   ],
-   "first": "2026-12-28T07:57:23.498Z"
-  },
-  {
-   "title": "Mẫu iPhone sắp biến mất tại Việt Nam",
-   "link": "https://genk.vn/mau-iphone-sap-bien-mat-tai-viet-nam-16526122810333424.chn",
-   "t": "2026-12-28T03:47:00.000Z",
-   "mo": "Mẫu iPhone này từng là lựa chọn dành cho người dùng muốn sở hữu iPhone màn hình lớn với mức giá thấp hơn bản Pro Max.",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [
-    "dienthoai"
-   ],
-   "first": "2026-12-29T00:13:12.616Z"
-  },
-  {
-   "title": "University of Arizona Systems Down After Cybersecurity Incident",
-   "link": "https://it.arizona.edu/incident",
-   "t": "2026-12-28T03:45:35.000Z",
-   "vung": "tg",
-   "src": "Hacker News",
-   "chude": [
-    "baomat"
-   ],
-   "first": "2026-12-28T18:54:43.573Z"
-  },
-  {
-   "title": "Doanh nghiệp được tính chi phí nghiên cứu và phát triển công nghệ số đến 200% chi phí thực tế",
-   "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPSmdJTDJfeXBmNmlhVFJ6cW14WHd5YkxxX1hfSWtVcmtXMy1vZVl4SkJOT0NtZHp5RVVFNUswYnhNOFBkeG81bmtHNmprc1p3alZlQmt6TlVfblpTOXlmd1UtWEMzUjhydUFNajRfUVFXMmVNOHdYMFhTSlNlSjJMV3c1NGFoU09iR1YxbFNBZHExaVJBZlc4Y2tHNTVPSmxNaEF6OGRmX1NUODBHeVBiWTdrXzFtam5Vc1BBOGJlbGI5cXlVN0xLdldBQWswYTNOMG8zR0Z6eTc2a3pV?oc=5",
-   "t": "2026-12-28T03:43:01.000Z",
-   "bao": "Thế giới ảnh",
-   "vung": "vn",
-   "src": "Google Tin tức: chuyển đổi số",
-   "chude": [],
-   "first": "2026-12-28T07:57:23.499Z"
-  },
-  {
-   "title": "Hà Nội dẫn đầu bảng xếp hạng chuyển đổi số cả nước",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOcndaRThHMjF5aFRyXzhOUHNnT1dFNWJadlZETjRtdXJTdzVRZ25kSTEtYjVSdXE0RGxEek5paGVVVkd1V2Z2NlZ5QkR2dk1MSWNLblpEMm9lUU1nbGdORUV6TUlQd281QXhxd21vLU1HWTdSM3ItN0JPTENsRzYyY1kxQTJRSFBRWXpYUTVQcw?oc=5",
-   "t": "2026-12-28T03:30:01.000Z",
-   "bao": "Người Quan Sát",
-   "vung": "vn",
-   "src": "Google Tin tức: chuyển đổi số",
-   "chude": [
-    "kinhdoanh"
-   ],
-   "first": "2026-12-28T07:57:23.499Z"
-  },
-  {
-   "title": "Thuê 30 Cloud Server: Nghiệm thu hiệu năng thế nào?",
-   "link": "https://genk.vn/thue-30-cloud-server-nghiem-thu-hieu-nang-the-nao-165261228095457457.chn",
-   "t": "2026-12-28T03:30:00.000Z",
-   "mo": "Khi thuê Cloud Server số lượng lớn, cấu hình đúng cam kết chưa đủ để đảm bảo hiệu quả vận hành. Doanh nghiệp cần nghiệm thu hiệu năng thực tế trước khi đưa toàn bộ hệ thống vào khai thác.",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [
-    "phanmem"
-   ],
-   "first": "2026-12-29T00:13:12.616Z"
-  },
-  {
-   "title": "Đẩy mạnh chuyển đổi số trong quản lý thuốc và mỹ phẩm",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZ2xHVTNWUVZ5ay1CU3lnQVhwZWlDZ0NyeG9HYkczbnl6Mld5THRBSWRWQjJwaFd1QW85a202RmZkLWFzQko5NWRUVS1FM01kaWlTT3AtRlN2c0I3MVF5dV9PV05JbGthbUROUkY0eFJubGVFUURYMVBCVWJSQjQ3ZUhnWWZlWVlEelVrN1Zlc2l6Z3ZrZlBBZA?oc=5",
-   "t": "2026-12-28T03:28:14.000Z",
-   "bao": "Laodong.vn",
-   "vung": "vn",
-   "src": "Google Tin tức: chuyển đổi số",
-   "chude": [
-    "kinhdoanh"
-   ],
-   "first": "2026-12-28T07:57:23.499Z"
-  },
-  {
-   "title": "Tin cực vui cho toàn bộ người hưởng lương hưu, trợ cấp BHXH trên cả nước trước Tết Nguyên đán 2027",
-   "link": "https://genk.vn/tin-cuc-vui-cho-toan-bo-nguoi-huong-luong-huu-tro-cap-bhxh-tren-ca-nuoc-truoc-tet-nguyen-dan-2027-165261228002037413.chn",
-   "t": "2026-12-28T03:27:00.000Z",
-   "mo": "Thủ tướng Chính phủ Lê Minh Hưng vừa ký Chỉ thị số 43 ngày 26/12 về việc tổ chức Tết Nguyên đán Đinh Mùi năm 2027 vui tươi, lành mạnh, an toàn, tiết kiệm.",
-   "vung": "vn",
-   "src": "Genk",
-   "chude": [],
-   "first": "2026-12-29T00:13:12.616Z"
-  },
-  {
-   "title": "Hà Nội đứng đầu 34 tỉnh, thành phố về chuyển đổi số",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUG5JaDhsckJnVTJaVHdrWlYzZTFWcGx3Wm1uSk1DV0V6SXBZY2d0eEtOcDQzeTl6NXYtUHNEMmZ3OS1ZMGhqekY1RmhOakdaSC1WTGFEc0NYVEpobmpVTlRXeTM2d3RyQWZ0YjNmbHdKNmVVbXl2eWlmVEtYbDhMUFpTTDFKVk4xWi1F?oc=5",
-   "t": "2026-12-28T03:22:20.000Z",
-   "bao": "Báo Công Lý",
-   "vung": "vn",
-   "src": "Google Tin tức: chuyển đổi số",
-   "chude": [
-    "kinhdoanh"
-   ],
-   "first": "2026-12-29T21:52:03.837Z"
-  },
-  {
-   "title": "Phát triển không gian mạng phải song hành với giữ vững an ninh, an toàn",
-   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZEtUalk5SjV4anZ5Q3pMdkQ4aldxUUFMNXR5TFpBdk9QVktxRDFqN2ludFF0ck42cmQ3LXBNU0k3UldiTVhPYW44WlFhaWd0bFZLdURfbmhKdm41b1VnY2NSMEZsLTEyM3k3V1dJdUZXWlFyWEg4TFFBaFRQN0I2UmhPaUN2emNqM2l6TGJ3Y3VuM3h1UFV5amJLdmptNGlLVENlSjUyVQ?oc=5",
-   "t": "2026-12-28T03:16:00.000Z",
-   "bao": "Báo Thanh Hóa",
-   "vung": "vn",
-   "src": "Google Tin tức: an ninh mạng",
-   "chude": [],
-   "first": "2026-12-30T21:23:04.881Z"
-  },
-  {
-   "title": "Dẫn đầu cả nước về chuyển đổi số, Hà Nội vẫn còn những điểm nghẽn nào?",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNNzVJRU1xMTE0dFlVWkFocnBnVC1yV2xFVFZhVFdOc055Y0F0blNsTW9tbUJJQWVGck9wSGc3ZnRGZkFjZnFKYXA4R3FQNHdfU0Y0Z041ay01YmZmTEd2ZmdhVS1WS0UtcktUWHUxMkM5bEc1dUtXZ0NNbVlBaENVUjg4TGliZ1h5UTNqc2Z5SzB4R3lGRTFNWVJodHBLcVlDTXZ1SGVRSEJsMms2NlNCY1hCNTlNeEtGZmRRMEp4cTlsV1dSbmc?oc=5",
-   "t": "2026-12-28T03:07:50.000Z",
-   "bao": "dangcongsan.vn",
-   "vung": "vn",
-   "src": "Google Tin tức: chuyển đổi số",
-   "chude": [
-    "kinhdoanh"
-   ],
-   "first": "2026-12-28T07:57:23.499Z"
-  },
-  {
-   "title": "Vì sao mã QR đen trắng luôn vượt trội hơn mã có màu?",
-   "link": "https://thanhnien.vn/vi-sao-ma-qr-den-trang-luon-vuot-troi-hon-ma-co-mau-185261228091436858.htm",
-   "t": "2026-12-28T03:01:00.000Z",
-   "mo": "Dù việc thêm màu sắc giúp thiết kế bắt mắt hơn, nhưng mã QR đen trắng vẫn là lựa chọn tối ưu cho người quét.",
-   "vung": "vn",
-   "src": "Thanh Niên Công nghệ",
-   "chude": [],
-   "first": "2026-12-30T07:49:10.659Z"
   }
  ]
 }
